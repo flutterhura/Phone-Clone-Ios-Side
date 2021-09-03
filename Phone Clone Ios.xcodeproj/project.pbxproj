@@ -1,0 +1,598 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 50;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C49F326E231FC00590A56 /* AppDelegate.swift */; };
+		466C49F626E231FC00590A56 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C49F526E231FC00590A56 /* SceneDelegate.swift */; };
+		466C49F826E231FC00590A56 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C49F726E231FC00590A56 /* ViewController.swift */; };
+		466C49FB26E231FC00590A56 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 466C49F926E231FC00590A56 /* Main.storyboard */; };
+		466C49FD26E231FD00590A56 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 466C49FC26E231FD00590A56 /* Assets.xcassets */; };
+		466C4A0026E231FD00590A56 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 466C49FE26E231FD00590A56 /* LaunchScreen.storyboard */; };
+		466C4A0B26E231FE00590A56 /* Phone_Clone_IosTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C4A0A26E231FE00590A56 /* Phone_Clone_IosTests.swift */; };
+		466C4A1626E231FE00590A56 /* Phone_Clone_IosUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C4A1526E231FE00590A56 /* Phone_Clone_IosUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		466C4A0726E231FE00590A56 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 466C49E826E231FC00590A56 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 466C49EF26E231FC00590A56;
+			remoteInfo = "Phone Clone Ios";
+		};
+		466C4A1226E231FE00590A56 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 466C49E826E231FC00590A56 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 466C49EF26E231FC00590A56;
+			remoteInfo = "Phone Clone Ios";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		466C49F026E231FC00590A56 /* Phone Clone Ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Phone Clone Ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		466C49F326E231FC00590A56 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		466C49F526E231FC00590A56 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		466C49F726E231FC00590A56 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		466C49FA26E231FC00590A56 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		466C49FC26E231FD00590A56 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		466C49FF26E231FD00590A56 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		466C4A0126E231FD00590A56 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		466C4A0626E231FE00590A56 /* Phone Clone IosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Phone Clone IosTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		466C4A0A26E231FE00590A56 /* Phone_Clone_IosTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phone_Clone_IosTests.swift; sourceTree = "<group>"; };
+		466C4A0C26E231FE00590A56 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		466C4A1126E231FE00590A56 /* Phone Clone IosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Phone Clone IosUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		466C4A1526E231FE00590A56 /* Phone_Clone_IosUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phone_Clone_IosUITests.swift; sourceTree = "<group>"; };
+		466C4A1726E231FE00590A56 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		466C49ED26E231FC00590A56 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		466C4A0326E231FE00590A56 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		466C4A0E26E231FE00590A56 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		466C49E726E231FC00590A56 = {
+			isa = PBXGroup;
+			children = (
+				466C49F226E231FC00590A56 /* Phone Clone Ios */,
+				466C4A0926E231FE00590A56 /* Phone Clone IosTests */,
+				466C4A1426E231FE00590A56 /* Phone Clone IosUITests */,
+				466C49F126E231FC00590A56 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		466C49F126E231FC00590A56 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				466C49F026E231FC00590A56 /* Phone Clone Ios.app */,
+				466C4A0626E231FE00590A56 /* Phone Clone IosTests.xctest */,
+				466C4A1126E231FE00590A56 /* Phone Clone IosUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		466C49F226E231FC00590A56 /* Phone Clone Ios */ = {
+			isa = PBXGroup;
+			children = (
+				466C49F326E231FC00590A56 /* AppDelegate.swift */,
+				466C49F526E231FC00590A56 /* SceneDelegate.swift */,
+				466C49F726E231FC00590A56 /* ViewController.swift */,
+				466C49F926E231FC00590A56 /* Main.storyboard */,
+				466C49FC26E231FD00590A56 /* Assets.xcassets */,
+				466C49FE26E231FD00590A56 /* LaunchScreen.storyboard */,
+				466C4A0126E231FD00590A56 /* Info.plist */,
+			);
+			path = "Phone Clone Ios";
+			sourceTree = "<group>";
+		};
+		466C4A0926E231FE00590A56 /* Phone Clone IosTests */ = {
+			isa = PBXGroup;
+			children = (
+				466C4A0A26E231FE00590A56 /* Phone_Clone_IosTests.swift */,
+				466C4A0C26E231FE00590A56 /* Info.plist */,
+			);
+			path = "Phone Clone IosTests";
+			sourceTree = "<group>";
+		};
+		466C4A1426E231FE00590A56 /* Phone Clone IosUITests */ = {
+			isa = PBXGroup;
+			children = (
+				466C4A1526E231FE00590A56 /* Phone_Clone_IosUITests.swift */,
+				466C4A1726E231FE00590A56 /* Info.plist */,
+			);
+			path = "Phone Clone IosUITests";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		466C49EF26E231FC00590A56 /* Phone Clone Ios */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 466C4A1A26E231FE00590A56 /* Build configuration list for PBXNativeTarget "Phone Clone Ios" */;
+			buildPhases = (
+				466C49EC26E231FC00590A56 /* Sources */,
+				466C49ED26E231FC00590A56 /* Frameworks */,
+				466C49EE26E231FC00590A56 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Phone Clone Ios";
+			productName = "Phone Clone Ios";
+			productReference = 466C49F026E231FC00590A56 /* Phone Clone Ios.app */;
+			productType = "com.apple.product-type.application";
+		};
+		466C4A0526E231FE00590A56 /* Phone Clone IosTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 466C4A1D26E231FE00590A56 /* Build configuration list for PBXNativeTarget "Phone Clone IosTests" */;
+			buildPhases = (
+				466C4A0226E231FE00590A56 /* Sources */,
+				466C4A0326E231FE00590A56 /* Frameworks */,
+				466C4A0426E231FE00590A56 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				466C4A0826E231FE00590A56 /* PBXTargetDependency */,
+			);
+			name = "Phone Clone IosTests";
+			productName = "Phone Clone IosTests";
+			productReference = 466C4A0626E231FE00590A56 /* Phone Clone IosTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		466C4A1026E231FE00590A56 /* Phone Clone IosUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 466C4A2026E231FE00590A56 /* Build configuration list for PBXNativeTarget "Phone Clone IosUITests" */;
+			buildPhases = (
+				466C4A0D26E231FE00590A56 /* Sources */,
+				466C4A0E26E231FE00590A56 /* Frameworks */,
+				466C4A0F26E231FE00590A56 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				466C4A1326E231FE00590A56 /* PBXTargetDependency */,
+			);
+			name = "Phone Clone IosUITests";
+			productName = "Phone Clone IosUITests";
+			productReference = 466C4A1126E231FE00590A56 /* Phone Clone IosUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		466C49E826E231FC00590A56 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1250;
+				LastUpgradeCheck = 1250;
+				TargetAttributes = {
+					466C49EF26E231FC00590A56 = {
+						CreatedOnToolsVersion = 12.5.1;
+					};
+					466C4A0526E231FE00590A56 = {
+						CreatedOnToolsVersion = 12.5.1;
+						TestTargetID = 466C49EF26E231FC00590A56;
+					};
+					466C4A1026E231FE00590A56 = {
+						CreatedOnToolsVersion = 12.5.1;
+						TestTargetID = 466C49EF26E231FC00590A56;
+					};
+				};
+			};
+			buildConfigurationList = 466C49EB26E231FC00590A56 /* Build configuration list for PBXProject "Phone Clone Ios" */;
+			compatibilityVersion = "Xcode 9.3";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 466C49E726E231FC00590A56;
+			productRefGroup = 466C49F126E231FC00590A56 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				466C49EF26E231FC00590A56 /* Phone Clone Ios */,
+				466C4A0526E231FE00590A56 /* Phone Clone IosTests */,
+				466C4A1026E231FE00590A56 /* Phone Clone IosUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		466C49EE26E231FC00590A56 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				466C4A0026E231FD00590A56 /* LaunchScreen.storyboard in Resources */,
+				466C49FD26E231FD00590A56 /* Assets.xcassets in Resources */,
+				466C49FB26E231FC00590A56 /* Main.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		466C4A0426E231FE00590A56 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		466C4A0F26E231FE00590A56 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		466C49EC26E231FC00590A56 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				466C49F826E231FC00590A56 /* ViewController.swift in Sources */,
+				466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */,
+				466C49F626E231FC00590A56 /* SceneDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		466C4A0226E231FE00590A56 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				466C4A0B26E231FE00590A56 /* Phone_Clone_IosTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		466C4A0D26E231FE00590A56 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				466C4A1626E231FE00590A56 /* Phone_Clone_IosUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		466C4A0826E231FE00590A56 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 466C49EF26E231FC00590A56 /* Phone Clone Ios */;
+			targetProxy = 466C4A0726E231FE00590A56 /* PBXContainerItemProxy */;
+		};
+		466C4A1326E231FE00590A56 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 466C49EF26E231FC00590A56 /* Phone Clone Ios */;
+			targetProxy = 466C4A1226E231FE00590A56 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		466C49F926E231FC00590A56 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				466C49FA26E231FC00590A56 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+		466C49FE26E231FD00590A56 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				466C49FF26E231FD00590A56 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		466C4A1826E231FE00590A56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		466C4A1926E231FE00590A56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		466C4A1B26E231FE00590A56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JRCJLRWCZ9;
+				INFOPLIST_FILE = "Phone Clone Ios/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hura.phonecloneios.Phone-Clone-Ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		466C4A1C26E231FE00590A56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JRCJLRWCZ9;
+				INFOPLIST_FILE = "Phone Clone Ios/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hura.phonecloneios.Phone-Clone-Ios";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		466C4A1E26E231FE00590A56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JRCJLRWCZ9;
+				INFOPLIST_FILE = "Phone Clone IosTests/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hura.phonecloneios.Phone-Clone-IosTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Phone Clone Ios.app/Phone Clone Ios";
+			};
+			name = Debug;
+		};
+		466C4A1F26E231FE00590A56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JRCJLRWCZ9;
+				INFOPLIST_FILE = "Phone Clone IosTests/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hura.phonecloneios.Phone-Clone-IosTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Phone Clone Ios.app/Phone Clone Ios";
+			};
+			name = Release;
+		};
+		466C4A2126E231FE00590A56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JRCJLRWCZ9;
+				INFOPLIST_FILE = "Phone Clone IosUITests/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hura.phonecloneios.Phone-Clone-IosUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Phone Clone Ios";
+			};
+			name = Debug;
+		};
+		466C4A2226E231FE00590A56 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JRCJLRWCZ9;
+				INFOPLIST_FILE = "Phone Clone IosUITests/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.hura.phonecloneios.Phone-Clone-IosUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Phone Clone Ios";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		466C49EB26E231FC00590A56 /* Build configuration list for PBXProject "Phone Clone Ios" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				466C4A1826E231FE00590A56 /* Debug */,
+				466C4A1926E231FE00590A56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		466C4A1A26E231FE00590A56 /* Build configuration list for PBXNativeTarget "Phone Clone Ios" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				466C4A1B26E231FE00590A56 /* Debug */,
+				466C4A1C26E231FE00590A56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		466C4A1D26E231FE00590A56 /* Build configuration list for PBXNativeTarget "Phone Clone IosTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				466C4A1E26E231FE00590A56 /* Debug */,
+				466C4A1F26E231FE00590A56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		466C4A2026E231FE00590A56 /* Build configuration list for PBXNativeTarget "Phone Clone IosUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				466C4A2126E231FE00590A56 /* Debug */,
+				466C4A2226E231FE00590A56 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 466C49E826E231FC00590A56 /* Project object */;
+}
