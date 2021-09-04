@@ -15,6 +15,25 @@
 		466C4A0026E231FD00590A56 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 466C49FE26E231FD00590A56 /* LaunchScreen.storyboard */; };
 		466C4A0B26E231FE00590A56 /* Phone_Clone_IosTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C4A0A26E231FE00590A56 /* Phone_Clone_IosTests.swift */; };
 		466C4A1626E231FE00590A56 /* Phone_Clone_IosUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C4A1526E231FE00590A56 /* Phone_Clone_IosUITests.swift */; };
+		46725D2126E360A70073768F /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D0F26E360A70073768F /* Poppins-ExtraLight.ttf */; };
+		46725D2226E360A70073768F /* Poppins-ThinItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1026E360A70073768F /* Poppins-ThinItalic.ttf */; };
+		46725D2326E360A70073768F /* Poppins-ExtraLightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1126E360A70073768F /* Poppins-ExtraLightItalic.ttf */; };
+		46725D2426E360A70073768F /* Poppins-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1226E360A70073768F /* Poppins-BoldItalic.ttf */; };
+		46725D2526E360A70073768F /* Poppins-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1326E360A70073768F /* Poppins-Light.ttf */; };
+		46725D2626E360A70073768F /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1426E360A70073768F /* Poppins-Medium.ttf */; };
+		46725D2726E360A70073768F /* Poppins-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1526E360A70073768F /* Poppins-SemiBoldItalic.ttf */; };
+		46725D2826E360A70073768F /* Poppins-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1626E360A70073768F /* Poppins-ExtraBoldItalic.ttf */; };
+		46725D2926E360A70073768F /* Poppins-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1726E360A70073768F /* Poppins-ExtraBold.ttf */; };
+		46725D2A26E360A70073768F /* Poppins-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1826E360A70073768F /* Poppins-BlackItalic.ttf */; };
+		46725D2B26E360A70073768F /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1926E360A70073768F /* Poppins-Regular.ttf */; };
+		46725D2C26E360A70073768F /* Poppins-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1A26E360A70073768F /* Poppins-LightItalic.ttf */; };
+		46725D2D26E360A70073768F /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1B26E360A70073768F /* Poppins-Bold.ttf */; };
+		46725D2E26E360A70073768F /* Poppins-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1C26E360A70073768F /* Poppins-Black.ttf */; };
+		46725D2F26E360A70073768F /* Poppins-Thin.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1D26E360A70073768F /* Poppins-Thin.ttf */; };
+		46725D3026E360A70073768F /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1E26E360A70073768F /* Poppins-SemiBold.ttf */; };
+		46725D3126E360A70073768F /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1F26E360A70073768F /* Poppins-Italic.ttf */; };
+		46725D3226E360A70073768F /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */; };
+		46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,6 +68,25 @@
 		466C4A1126E231FE00590A56 /* Phone Clone IosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Phone Clone IosUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		466C4A1526E231FE00590A56 /* Phone_Clone_IosUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phone_Clone_IosUITests.swift; sourceTree = "<group>"; };
 		466C4A1726E231FE00590A56 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		46725D0F26E360A70073768F /* Poppins-ExtraLight.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-ExtraLight.ttf"; sourceTree = "<group>"; };
+		46725D1026E360A70073768F /* Poppins-ThinItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-ThinItalic.ttf"; sourceTree = "<group>"; };
+		46725D1126E360A70073768F /* Poppins-ExtraLightItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-ExtraLightItalic.ttf"; sourceTree = "<group>"; };
+		46725D1226E360A70073768F /* Poppins-BoldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-BoldItalic.ttf"; sourceTree = "<group>"; };
+		46725D1326E360A70073768F /* Poppins-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Light.ttf"; sourceTree = "<group>"; };
+		46725D1426E360A70073768F /* Poppins-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Medium.ttf"; sourceTree = "<group>"; };
+		46725D1526E360A70073768F /* Poppins-SemiBoldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		46725D1626E360A70073768F /* Poppins-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
+		46725D1726E360A70073768F /* Poppins-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-ExtraBold.ttf"; sourceTree = "<group>"; };
+		46725D1826E360A70073768F /* Poppins-BlackItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-BlackItalic.ttf"; sourceTree = "<group>"; };
+		46725D1926E360A70073768F /* Poppins-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Regular.ttf"; sourceTree = "<group>"; };
+		46725D1A26E360A70073768F /* Poppins-LightItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-LightItalic.ttf"; sourceTree = "<group>"; };
+		46725D1B26E360A70073768F /* Poppins-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Bold.ttf"; sourceTree = "<group>"; };
+		46725D1C26E360A70073768F /* Poppins-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Black.ttf"; sourceTree = "<group>"; };
+		46725D1D26E360A70073768F /* Poppins-Thin.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Thin.ttf"; sourceTree = "<group>"; };
+		46725D1E26E360A70073768F /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
+		46725D1F26E360A70073768F /* Poppins-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Italic.ttf"; sourceTree = "<group>"; };
+		46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
+		46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAllFilesController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +137,8 @@
 		466C49F226E231FC00590A56 /* Phone Clone Ios */ = {
 			isa = PBXGroup;
 			children = (
+				46725D0E26E360A70073768F /* Poppins */,
+				46BB141B26E250F700CA4F69 /* Connectivity */,
 				466C49F326E231FC00590A56 /* AppDelegate.swift */,
 				466C49F526E231FC00590A56 /* SceneDelegate.swift */,
 				466C49F726E231FC00590A56 /* ViewController.swift */,
@@ -126,6 +166,40 @@
 				466C4A1726E231FE00590A56 /* Info.plist */,
 			);
 			path = "Phone Clone IosUITests";
+			sourceTree = "<group>";
+		};
+		46725D0E26E360A70073768F /* Poppins */ = {
+			isa = PBXGroup;
+			children = (
+				46725D0F26E360A70073768F /* Poppins-ExtraLight.ttf */,
+				46725D1026E360A70073768F /* Poppins-ThinItalic.ttf */,
+				46725D1126E360A70073768F /* Poppins-ExtraLightItalic.ttf */,
+				46725D1226E360A70073768F /* Poppins-BoldItalic.ttf */,
+				46725D1326E360A70073768F /* Poppins-Light.ttf */,
+				46725D1426E360A70073768F /* Poppins-Medium.ttf */,
+				46725D1526E360A70073768F /* Poppins-SemiBoldItalic.ttf */,
+				46725D1626E360A70073768F /* Poppins-ExtraBoldItalic.ttf */,
+				46725D1726E360A70073768F /* Poppins-ExtraBold.ttf */,
+				46725D1826E360A70073768F /* Poppins-BlackItalic.ttf */,
+				46725D1926E360A70073768F /* Poppins-Regular.ttf */,
+				46725D1A26E360A70073768F /* Poppins-LightItalic.ttf */,
+				46725D1B26E360A70073768F /* Poppins-Bold.ttf */,
+				46725D1C26E360A70073768F /* Poppins-Black.ttf */,
+				46725D1D26E360A70073768F /* Poppins-Thin.ttf */,
+				46725D1E26E360A70073768F /* Poppins-SemiBold.ttf */,
+				46725D1F26E360A70073768F /* Poppins-Italic.ttf */,
+				46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */,
+			);
+			name = Poppins;
+			path = ../../../Downloads/Poppins;
+			sourceTree = "<group>";
+		};
+		46BB141B26E250F700CA4F69 /* Connectivity */ = {
+			isa = PBXGroup;
+			children = (
+				46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */,
+			);
+			path = Connectivity;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -231,8 +305,26 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				46725D2326E360A70073768F /* Poppins-ExtraLightItalic.ttf in Resources */,
+				46725D2E26E360A70073768F /* Poppins-Black.ttf in Resources */,
+				46725D2C26E360A70073768F /* Poppins-LightItalic.ttf in Resources */,
+				46725D2F26E360A70073768F /* Poppins-Thin.ttf in Resources */,
+				46725D2A26E360A70073768F /* Poppins-BlackItalic.ttf in Resources */,
+				46725D3026E360A70073768F /* Poppins-SemiBold.ttf in Resources */,
+				46725D2D26E360A70073768F /* Poppins-Bold.ttf in Resources */,
+				46725D2126E360A70073768F /* Poppins-ExtraLight.ttf in Resources */,
+				46725D2426E360A70073768F /* Poppins-BoldItalic.ttf in Resources */,
+				46725D2526E360A70073768F /* Poppins-Light.ttf in Resources */,
+				46725D2926E360A70073768F /* Poppins-ExtraBold.ttf in Resources */,
 				466C4A0026E231FD00590A56 /* LaunchScreen.storyboard in Resources */,
+				46725D2726E360A70073768F /* Poppins-SemiBoldItalic.ttf in Resources */,
+				46725D2826E360A70073768F /* Poppins-ExtraBoldItalic.ttf in Resources */,
+				46725D2B26E360A70073768F /* Poppins-Regular.ttf in Resources */,
+				46725D2226E360A70073768F /* Poppins-ThinItalic.ttf in Resources */,
+				46725D2626E360A70073768F /* Poppins-Medium.ttf in Resources */,
 				466C49FD26E231FD00590A56 /* Assets.xcassets in Resources */,
+				46725D3126E360A70073768F /* Poppins-Italic.ttf in Resources */,
+				46725D3226E360A70073768F /* Poppins-MediumItalic.ttf in Resources */,
 				466C49FB26E231FC00590A56 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -260,6 +352,7 @@
 			files = (
 				466C49F826E231FC00590A56 /* ViewController.swift in Sources */,
 				466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */,
+				46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */,
 				466C49F626E231FC00590A56 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
