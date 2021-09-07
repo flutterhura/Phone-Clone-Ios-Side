@@ -6,9 +6,13 @@
 //
 
 import UIKit
+import Photos
+import Contacts
+import MobileCoreServices
+import UniformTypeIdentifiers
 
-class GetAllFilesController: UIViewController {
-
+class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
+    
     @IBOutlet weak var buttonSent: UIButton!
     @IBOutlet weak var imageView: UIView!
     @IBOutlet weak var videosView: UIView!
@@ -31,14 +35,193 @@ class GetAllFilesController: UIViewController {
     @IBOutlet weak var audioSizeText: UILabel!
     @IBOutlet weak var contactSizeText: UILabel!
     
-  
+    var images = [UIImage]()
+    
+    var ImageList : Array<FileDetailsModel>?
+    var VideoList : Array<FileDetailsModel>?
+    var AudioList : Array<FileDetailsModel>?
+    var DocumnetList : Array<FileDetailsModel>?
+    var ContactList : Array<FileDetailsModel>?
     
     override func viewDidLoad() {
         super.viewDidLoad()
-       
+        
         setFontSizeMultiScreen()
+        getPhotos()
+        getAllContects()
+        //fetchAllVideos()
         // Do any additional setup after loading the view.
+        
     }
+    
+    @IBAction func documnetsUploadButton(_ sender: UIButton) {
+        selectFiles()
+        
+    }
+    @IBAction func checkBoxSelected(_ sender: UIButton) {
+        if sender.isSelected {
+            sender.isSelected=false
+        }else{
+            sender.isSelected=true
+        }
+    }
+    @IBAction func checkBoxImage(_ sender: UIButton) {
+        if sender.isSelected {
+            sender.isSelected=false
+        }else{
+            sender.isSelected=true
+        }
+    }
+    
+    @IBAction func chekBoxVideo(_ sender: UIButton) {
+        if sender.isSelected {
+            sender.isSelected=false
+        }else{
+            sender.isSelected=true
+        }
+    }
+    
+    @IBAction func checkBoxDocument(_ sender: UIButton) {
+        if sender.isSelected {
+            sender.isSelected=false
+        }else{
+            sender.isSelected=true
+        }
+    }
+    
+    @IBAction func checkBoxAudio(_ sender: UIButton) {
+        if sender.isSelected {
+            sender.isSelected=false
+        }else{
+            sender.isSelected=true
+        }
+    }
+    
+    @IBAction func checkBoxContacts(_ sender: UIButton) {
+        if sender.isSelected {
+            sender.isSelected=false
+        }else{
+            sender.isSelected=true
+        }
+    }
+    func selectFiles() {
+//        let types = UTType.types(tag: "json",
+//                                 tagClass: UTTagClass.filenameExtension,
+//                                 conformingTo: nil)
+//        let documentPickerController = UIDocumentPickerViewController(forOpeningContentTypes: types)
+
+        let documentPickerController = UIDocumentPickerViewController(documentTypes: ["com.apple.iwork.pages.pages", "com.apple.iwork.numbers.numbers", "com.apple.iwork.keynote.key","public.image", "com.apple.application", "public.item", "public.content", "public.audiovisual-content", "public.movie", "public.audiovisual-content", "public.video", "public.audio", "public.text", "public.data", "public.zip-archive", "com.pkware.zip-archive", "public.composite-content"], in: .import)
+        documentPickerController.delegate = self
+        self.present(documentPickerController, animated: true, completion: nil)
+    }
+    public func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard let myURL = urls.first else {
+            return
+        }
+        print("import result : \(myURL)")
+    }
+    
+    
+    public func documentMenu(_ documentMenu:UIDocumentMenuViewController, didPickDocumentPicker documentPicker: UIDocumentPickerViewController) {
+        documentPicker.delegate = self
+        present(documentPicker, animated: true, completion: nil)
+    }
+    
+    
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        print("view was cancelled")
+        //        dismiss(animated: true, completion: nil)
+    }
+    func fetchAllVideos()
+    {
+        DispatchQueue.global(qos: .userInitiated).async {
+            //let albumName = "blah"
+            let fetchOptions = PHFetchOptions()
+            //        fetchOptions.predicate = NSPredicate(format: "title = %@", albumName)
+            //uncomment this if you want video from custom folder
+            fetchOptions.predicate = NSPredicate(format: "mediaType = %d ", PHAssetMediaType.video.rawValue )
+            
+            let allVideo = PHAsset.fetchAssets(with: .video, options: fetchOptions)
+            allVideo.enumerateObjects { (asset, index, bool) in
+                // videoAssets.append(asset)
+                let imageManager = PHCachingImageManager()
+                imageManager.requestAVAsset(forVideo: asset, options: nil, resultHandler: { (asset, audioMix, info) in
+                    if asset != nil {
+                        let avasset = asset as! AVURLAsset
+                        let urlVideo = avasset.url
+                        print(urlVideo)
+                        
+                    }
+                })
+                
+            }
+            DispatchQueue.main.async {
+                // Update UI
+                //                self.tableView.reloadData()
+            }
+        }
+        
+        
+    }
+    func getAllContects(){
+        DispatchQueue.global(qos: .userInitiated).async {
+            var contacts = [CNContact]()
+            let keys = [CNContactFormatter.descriptorForRequiredKeys(for: .fullName)]
+            let request = CNContactFetchRequest(keysToFetch: keys)
+            
+            let contactStore = CNContactStore()
+            do {
+                try contactStore.enumerateContacts(with: request) {
+                    (contact, stop) in
+                    // Array containing all unified contacts from everywhere
+                    contacts.append(contact)
+                    
+                    print("\(contacts.count) all contects")
+                }
+            }
+            catch {
+                print("unable to fetch contacts")
+            }
+            // Perform task
+            DispatchQueue.main.async {
+                // Update UI
+                //                self.tableView.reloadData()
+            }
+        }
+        
+    }
+    
+    
+    func getPhotos() {
+        DispatchQueue.global(qos: .userInitiated).async {
+            PHPhotoLibrary.requestAuthorization { (status) in
+                switch status {
+                case .authorized:
+                    print("You Are Authrized To Access")
+                    let fetchOptions = PHFetchOptions()
+                    let allPhotos = PHAsset.fetchAssets(with: .image, options: fetchOptions)
+                    print("Found number of:  \(allPhotos.count) images")
+                    
+                case .denied, .restricted:
+                    print("Not allowed")
+                case .notDetermined:
+                    print("Not determined yet")
+                case .limited:
+                    print("limited")
+                @unknown default:
+                    print("default")
+                }
+            }
+            
+            // Perform task
+            DispatchQueue.main.async {
+                // Update UI
+                //                self.tableView.reloadData()
+            }
+        }
+    }
+    
+    
     
     func makeCurveOfViews(buttonCurve:Float ,cornerRadius:Float,borderWidth:Float){
         buttonSent.layer.cornerRadius = CGFloat(buttonCurve)
@@ -65,12 +248,13 @@ class GetAllFilesController: UIViewController {
     }
     
     
+    
     func setFontSizeMultiScreen() {
         // iphone 5s,SE screen width 320
         if (self.view.frame.width == 320) {
             makeCurveOfViews(buttonCurve: 10,cornerRadius: 12,borderWidth: 4)
             toolbarSubTitle.font = UIFont(name: toolbarSubTitle.font.fontName, size: 12)
-           toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 20)
+            toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 20)
             fourSelectedText.font = UIFont(name: fourSelectedText.font.fontName, size: 18)
             
             imageText.font = UIFont(name: imageText.font.fontName, size: 16)
@@ -92,7 +276,7 @@ class GetAllFilesController: UIViewController {
         // iphone 6,6s,7,etc width 375 390 iphone 12
         else if (self.view.frame.width == 375 || self.view.frame.width == 390) {
             makeCurveOfViews(buttonCurve: 10,cornerRadius: 12,borderWidth: 4)
-           toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 20)
+            toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 20)
             
             toolbarSubTitle.font = UIFont(name: toolbarSubTitle.font.fontName, size: 12)
             
@@ -115,7 +299,7 @@ class GetAllFilesController: UIViewController {
         // iphone 7 plus, 8 plus, xs max,etc width 414
         else if (self.view.frame.width == 414 || self.view.frame.width == 428 || self.view.frame.width == 476) {
             makeCurveOfViews(buttonCurve: 10,cornerRadius: 12,borderWidth: 4)
-           toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 22)
+            toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 22)
             toolbarSubTitle.font = UIFont(name: toolbarSubTitle.font.fontName, size: 14)
             
             fourSelectedText.font = UIFont(name: fourSelectedText.font.fontName, size: 20)
@@ -138,7 +322,7 @@ class GetAllFilesController: UIViewController {
         // ipad pro 12.9
         else if (self.view.frame.width == 1024) {
             makeCurveOfViews(buttonCurve: 20,cornerRadius: 28,borderWidth: 10)
-           toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 30)
+            toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 30)
             toolbarSubTitle.font = UIFont(name: toolbarSubTitle.font.fontName, size: 22)
             fourSelectedText.font = UIFont(name: fourSelectedText.font.fontName, size: 28)
             
@@ -159,7 +343,7 @@ class GetAllFilesController: UIViewController {
         else if (self.view.frame.width == 834 || self.view.frame.width == 820 ||
                     self.view.frame.width == 810) {
             makeCurveOfViews(buttonCurve: 20,cornerRadius: 28,borderWidth: 10)
-           toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 28)
+            toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 28)
             
             toolbarSubTitle.font = UIFont(name: toolbarSubTitle.font.fontName, size: 20)
             
@@ -181,7 +365,7 @@ class GetAllFilesController: UIViewController {
         // ipad pro 9.7 , ipad air 2, ipad mini 4
         else if (self.view.frame.width == 768) {
             makeCurveOfViews(buttonCurve: 18,cornerRadius: 14,borderWidth: 8)
-           toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 28)
+            toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: 28)
             toolbarSubTitle.font = UIFont(name: toolbarSubTitle.font.fontName, size: 20)
             
             fourSelectedText.font = UIFont(name: fourSelectedText.font.fontName, size: 26)
@@ -203,18 +387,18 @@ class GetAllFilesController: UIViewController {
     
     func hexStringToUIColor (hex:String) -> UIColor {
         var cString:String = hex.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
-
+        
         if (cString.hasPrefix("#")) {
             cString.remove(at: cString.startIndex)
         }
-
+        
         if ((cString.count) != 6) {
             return UIColor.gray
         }
-
+        
         var rgbValue:UInt64 = 0
         Scanner(string: cString).scanHexInt64(&rgbValue)
-
+        
         return UIColor(
             red: CGFloat((rgbValue & 0xFF0000) >> 16) / 255.0,
             green: CGFloat((rgbValue & 0x00FF00) >> 8) / 255.0,
@@ -222,6 +406,6 @@ class GetAllFilesController: UIViewController {
             alpha: CGFloat(1.0)
         )
     }
-
-
+    
+    
 }

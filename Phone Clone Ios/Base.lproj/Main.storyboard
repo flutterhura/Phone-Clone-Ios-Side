@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
-    <device id="retina6_0" orientation="portrait" appearance="light"/>
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
@@ -28,11 +28,11 @@
             <objects>
                 <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Phone_Clone_Ios" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="083-gw-sEx">
-                                <rect key="frame" x="172" y="407" width="46" height="30"/>
+                                <rect key="frame" x="184" y="433" width="46" height="30"/>
                                 <state key="normal" title="Button"/>
                                 <connections>
                                     <action selector="openNewScren:" destination="BYZ-38-t0r" eventType="touchUpInside" id="oIh-eq-OnW"/>
@@ -59,24 +59,24 @@
             <objects>
                 <viewController id="inE-UU-JMo" customClass="GetAllFilesController" customModule="Phone_Clone_Ios" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="nDT-jO-Egg">
-                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="o50-eP-NQ1" userLabel="toolbarView">
-                                <rect key="frame" x="0.0" y="44" width="390" height="115"/>
+                                <rect key="frame" x="0.0" y="44" width="414" height="122.5"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="menu_image" translatesAutoresizingMaskIntoConstraints="NO" id="3qO-1V-p9r">
-                                        <rect key="frame" x="20" y="20" width="15.666666666666664" height="18"/>
+                                        <rect key="frame" x="20" y="20" width="16.5" height="19"/>
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select data" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QgG-6G-RWN">
-                                        <rect key="frame" x="137" y="43.333333333333329" width="116.33333333333331" height="28"/>
-                                        <fontDescription key="fontDescription" name="Poppins-Bold" family="Poppins" pointSize="20"/>
+                                        <rect key="frame" x="154.5" y="49" width="105" height="25"/>
+                                        <fontDescription key="fontDescription" name="Poppins-Bold" family="Poppins" pointSize="18"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select data which you want to transfer " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1ip-q4-ldb">
-                                        <rect key="frame" x="77.666666666666686" y="75.333333333333329" width="235" height="17"/>
-                                        <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="12"/>
+                                        <rect key="frame" x="109.5" y="78" width="195" height="14"/>
+                                        <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="10"/>
                                         <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
@@ -95,10 +95,10 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="0uc-ir-Q2T" userLabel="bottomView">
-                                <rect key="frame" x="0.0" y="759.66666666666663" width="390" height="84.333333333333371"/>
+                                <rect key="frame" x="0.0" y="806.5" width="414" height="89.5"/>
                                 <subviews>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IMu-KK-BU2" userLabel="buttonSend">
-                                        <rect key="frame" x="262.66666666666669" y="21.000000000000004" width="97.333333333333314" height="42.333333333333343"/>
+                                        <rect key="frame" x="280.5" y="22.5" width="103.5" height="44.5"/>
                                         <color key="backgroundColor" name="appMainColor"/>
                                         <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="14"/>
                                         <state key="normal" title="Sent">
@@ -115,53 +115,55 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZZV-iu-Cw2" userLabel="centerView">
-                                <rect key="frame" x="16" y="159" width="358" height="600.66666666666663"/>
+                                <rect key="frame" x="20" y="166.5" width="374" height="640"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bL9-Su-mej" userLabel="selectAllView">
-                                        <rect key="frame" x="0.0" y="0.0" width="358" height="102"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="374" height="109"/>
                                         <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="selected_box" translatesAutoresizingMaskIntoConstraints="NO" id="Q03-u9-QQ9" userLabel="allSelectedBox">
-                                                <rect key="frame" x="4" y="34.666666666666657" width="19.666666666666668" height="32.666666666666657"/>
-                                            </imageView>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="4 Selected " lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vZV-AS-RzS" userLabel="4SelectedLabels">
-                                                <rect key="frame" x="39.666666666666657" y="38.333333333333343" width="278.66666666666674" height="25.333333333333329"/>
-                                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="18"/>
+                                                <rect key="frame" x="40" y="43.5" width="294" height="22.5"/>
+                                                <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
                                                 <color key="textColor" name="appMainColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5kq-Rg-byQ" userLabel="checkBoxSelected4">
+                                                <rect key="frame" x="4" y="42" width="22" height="25.5"/>
+                                                <state key="normal" image="unselected_box"/>
+                                                <state key="selected" image="selected_box"/>
+                                                <connections>
+                                                    <action selector="checkBoxSelected:" destination="inE-UU-JMo" eventType="touchUpInside" id="BOy-AP-TwV"/>
+                                                </connections>
+                                            </button>
                                         </subviews>
                                         <color key="backgroundColor" name="appBackGround"/>
                                         <constraints>
-                                            <constraint firstItem="Q03-u9-QQ9" firstAttribute="leading" secondItem="bL9-Su-mej" secondAttribute="leading" constant="4" id="9vt-3w-SzZ"/>
-                                            <constraint firstItem="vZV-AS-RzS" firstAttribute="leading" secondItem="Q03-u9-QQ9" secondAttribute="trailing" constant="16" id="9wi-fs-OCU"/>
-                                            <constraint firstItem="Q03-u9-QQ9" firstAttribute="centerY" secondItem="bL9-Su-mej" secondAttribute="centerY" id="KDw-JQ-MyO"/>
+                                            <constraint firstItem="vZV-AS-RzS" firstAttribute="leading" secondItem="5kq-Rg-byQ" secondAttribute="trailing" constant="14" id="EUg-VD-zCz"/>
+                                            <constraint firstItem="5kq-Rg-byQ" firstAttribute="centerY" secondItem="bL9-Su-mej" secondAttribute="centerY" id="Pxr-YY-sAq"/>
+                                            <constraint firstItem="5kq-Rg-byQ" firstAttribute="leading" secondItem="bL9-Su-mej" secondAttribute="leading" constant="4" id="ZEi-aP-e4M"/>
                                             <constraint firstItem="vZV-AS-RzS" firstAttribute="centerX" secondItem="bL9-Su-mej" secondAttribute="centerX" id="a1W-yO-boQ"/>
+                                            <constraint firstItem="5kq-Rg-byQ" firstAttribute="height" secondItem="bL9-Su-mej" secondAttribute="height" multiplier="0.234043" id="q9s-lW-TbX"/>
                                             <constraint firstItem="vZV-AS-RzS" firstAttribute="centerY" secondItem="bL9-Su-mej" secondAttribute="centerY" id="r8w-IU-0ef"/>
-                                            <constraint firstItem="Q03-u9-QQ9" firstAttribute="height" secondItem="bL9-Su-mej" secondAttribute="height" multiplier="0.32" id="vwq-CY-Ef2"/>
-                                            <constraint firstItem="Q03-u9-QQ9" firstAttribute="width" secondItem="bL9-Su-mej" secondAttribute="width" multiplier="0.055" id="wLV-gb-neS"/>
+                                            <constraint firstItem="5kq-Rg-byQ" firstAttribute="width" secondItem="bL9-Su-mej" secondAttribute="width" multiplier="0.0588235" id="tGn-Kf-Tr4"/>
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GtY-Ob-FsC" userLabel="imageView">
-                                        <rect key="frame" x="0.0" y="102" width="358" height="102"/>
+                                        <rect key="frame" x="0.0" y="109" width="374" height="108.5"/>
                                         <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="selected_box" translatesAutoresizingMaskIntoConstraints="NO" id="wKF-JR-2Zj" userLabel="imageSelectedBox">
-                                                <rect key="frame" x="4" y="34.666666666666686" width="19.666666666666668" height="32.666666666666657"/>
-                                            </imageView>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AWe-1f-nWo" userLabel="innerViewImage">
-                                                <rect key="frame" x="37.666666666666657" y="16" width="310.33333333333337" height="70"/>
+                                                <rect key="frame" x="40" y="4" width="324" height="100.5"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="icon_image" translatesAutoresizingMaskIntoConstraints="NO" id="QcS-ys-FxU">
-                                                        <rect key="frame" x="4" y="14" width="62" height="42"/>
+                                                        <rect key="frame" x="4" y="20" width="64.5" height="60.5"/>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Images" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ymb-tu-DO4">
-                                                        <rect key="frame" x="76" y="24" width="62" height="22.333333333333329"/>
-                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="16"/>
+                                                        <rect key="frame" x="78.5" y="40.5" width="54" height="20"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="14"/>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="25 MB" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fUg-oH-3PK">
-                                                        <rect key="frame" x="263.33333333333331" y="26.666666666666686" width="35" height="17"/>
-                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                        <rect key="frame" x="282.5" y="43.5" width="29.5" height="14"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="10"/>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -169,49 +171,54 @@
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <constraints>
                                                     <constraint firstItem="ymb-tu-DO4" firstAttribute="centerY" secondItem="AWe-1f-nWo" secondAttribute="centerY" id="8ko-Mo-RbJ"/>
-                                                    <constraint firstItem="QcS-ys-FxU" firstAttribute="centerY" secondItem="AWe-1f-nWo" secondAttribute="centerY" id="BRW-hw-5OZ"/>
                                                     <constraint firstAttribute="trailing" secondItem="fUg-oH-3PK" secondAttribute="trailing" constant="12" id="D4o-Qz-iqh"/>
+                                                    <constraint firstItem="QcS-ys-FxU" firstAttribute="centerY" secondItem="AWe-1f-nWo" secondAttribute="centerY" id="GwN-Ak-asB"/>
+                                                    <constraint firstItem="QcS-ys-FxU" firstAttribute="width" secondItem="AWe-1f-nWo" secondAttribute="width" multiplier="0.2" id="HhE-n2-0G0"/>
                                                     <constraint firstItem="fUg-oH-3PK" firstAttribute="centerY" secondItem="AWe-1f-nWo" secondAttribute="centerY" id="QX4-cN-t78"/>
-                                                    <constraint firstItem="QcS-ys-FxU" firstAttribute="width" secondItem="AWe-1f-nWo" secondAttribute="width" multiplier="0.2" id="Xgq-ht-KRd"/>
-                                                    <constraint firstItem="QcS-ys-FxU" firstAttribute="leading" secondItem="AWe-1f-nWo" secondAttribute="leading" constant="4" id="ZiL-M6-kKY"/>
+                                                    <constraint firstItem="QcS-ys-FxU" firstAttribute="leading" secondItem="AWe-1f-nWo" secondAttribute="leading" constant="4" id="fvr-TB-YqW"/>
                                                     <constraint firstItem="ymb-tu-DO4" firstAttribute="leading" secondItem="QcS-ys-FxU" secondAttribute="trailing" constant="10" id="ncP-NT-8zU"/>
                                                     <constraint firstItem="QcS-ys-FxU" firstAttribute="height" secondItem="AWe-1f-nWo" secondAttribute="height" multiplier="0.6" id="tXS-Fs-C5H"/>
                                                 </constraints>
                                             </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1jM-qb-UOG" userLabel="checkBoxImage">
+                                                <rect key="frame" x="4" y="41.5" width="22" height="25.5"/>
+                                                <state key="normal" image="unselected_box"/>
+                                                <state key="selected" image="selected_box"/>
+                                                <connections>
+                                                    <action selector="checkBoxImage:" destination="inE-UU-JMo" eventType="touchUpInside" id="gbk-7u-Tzs"/>
+                                                </connections>
+                                            </button>
                                         </subviews>
                                         <color key="backgroundColor" name="appBackGround"/>
                                         <constraints>
-                                            <constraint firstItem="wKF-JR-2Zj" firstAttribute="height" secondItem="GtY-Ob-FsC" secondAttribute="height" multiplier="0.32" id="8Ku-sV-mk1"/>
-                                            <constraint firstItem="wKF-JR-2Zj" firstAttribute="width" secondItem="GtY-Ob-FsC" secondAttribute="width" multiplier="0.055" id="ATq-Dz-c2f"/>
-                                            <constraint firstItem="wKF-JR-2Zj" firstAttribute="leading" secondItem="GtY-Ob-FsC" secondAttribute="leading" constant="4" id="FK2-D5-pLu"/>
-                                            <constraint firstItem="wKF-JR-2Zj" firstAttribute="centerY" secondItem="GtY-Ob-FsC" secondAttribute="centerY" id="Nih-At-37B"/>
+                                            <constraint firstItem="AWe-1f-nWo" firstAttribute="leading" secondItem="1jM-qb-UOG" secondAttribute="trailing" constant="14" id="7wm-qQ-MzF"/>
                                             <constraint firstAttribute="trailing" secondItem="AWe-1f-nWo" secondAttribute="trailing" constant="10" id="SFy-4k-MgK"/>
-                                            <constraint firstItem="AWe-1f-nWo" firstAttribute="leading" secondItem="wKF-JR-2Zj" secondAttribute="trailing" constant="14" id="YQ5-75-tQE"/>
-                                            <constraint firstAttribute="bottom" secondItem="AWe-1f-nWo" secondAttribute="bottom" constant="16" id="h1k-J5-q45"/>
-                                            <constraint firstItem="AWe-1f-nWo" firstAttribute="top" secondItem="GtY-Ob-FsC" secondAttribute="top" constant="16" id="uJn-mR-1d9"/>
+                                            <constraint firstItem="1jM-qb-UOG" firstAttribute="height" secondItem="GtY-Ob-FsC" secondAttribute="height" multiplier="0.235294" id="ToA-jy-uP6"/>
+                                            <constraint firstItem="1jM-qb-UOG" firstAttribute="leading" secondItem="GtY-Ob-FsC" secondAttribute="leading" constant="4" id="gdk-Kr-Nd6"/>
+                                            <constraint firstAttribute="bottom" secondItem="AWe-1f-nWo" secondAttribute="bottom" constant="4" id="h1k-J5-q45"/>
+                                            <constraint firstItem="1jM-qb-UOG" firstAttribute="width" secondItem="GtY-Ob-FsC" secondAttribute="width" multiplier="0.058309" id="mQP-dU-rzK"/>
+                                            <constraint firstItem="AWe-1f-nWo" firstAttribute="top" secondItem="GtY-Ob-FsC" secondAttribute="top" constant="4" id="uJn-mR-1d9"/>
+                                            <constraint firstItem="1jM-qb-UOG" firstAttribute="centerY" secondItem="GtY-Ob-FsC" secondAttribute="centerY" id="yzW-dX-5cY"/>
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="j41-B0-deZ" userLabel="videoView">
-                                        <rect key="frame" x="0.0" y="204" width="358" height="102.33333333333331"/>
+                                        <rect key="frame" x="0.0" y="217.5" width="374" height="109"/>
                                         <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="selected_box" translatesAutoresizingMaskIntoConstraints="NO" id="3u4-vy-whJ" userLabel="videoSelectedBox">
-                                                <rect key="frame" x="4" y="35" width="19.666666666666668" height="32.666666666666657"/>
-                                            </imageView>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="v7Q-lp-lcP" userLabel="innerViewVideo">
-                                                <rect key="frame" x="37.666666666666657" y="16" width="310.33333333333337" height="70.333333333333329"/>
+                                                <rect key="frame" x="40" y="4" width="324" height="101"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="icon_video" translatesAutoresizingMaskIntoConstraints="NO" id="siG-KV-U2R">
-                                                        <rect key="frame" x="4" y="14.000000000000004" width="62" height="42.333333333333343"/>
+                                                        <rect key="frame" x="4" y="20.5" width="64.5" height="60.5"/>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Videos" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BoU-pY-Aug">
-                                                        <rect key="frame" x="76" y="24" width="55.333333333333343" height="22.666666666666671"/>
-                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="16"/>
+                                                        <rect key="frame" x="78.5" y="40.5" width="49" height="20"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="14"/>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="65 MB" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zi7-fm-gXo">
-                                                        <rect key="frame" x="262.33333333333331" y="26.666666666666686" width="36" height="17"/>
-                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                        <rect key="frame" x="282" y="43.5" width="30" height="14"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="10"/>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -219,7 +226,7 @@
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <constraints>
                                                     <constraint firstAttribute="trailing" secondItem="zi7-fm-gXo" secondAttribute="trailing" constant="12" id="Kow-pO-mqc"/>
-                                                    <constraint firstItem="siG-KV-U2R" firstAttribute="leading" secondItem="v7Q-lp-lcP" secondAttribute="leading" constant="4" id="M2t-b3-zrF"/>
+                                                    <constraint firstItem="siG-KV-U2R" firstAttribute="leading" secondItem="v7Q-lp-lcP" secondAttribute="leading" constant="4" id="OLv-m9-MXy"/>
                                                     <constraint firstItem="BoU-pY-Aug" firstAttribute="leading" secondItem="siG-KV-U2R" secondAttribute="trailing" constant="10" id="SdY-7w-MGe"/>
                                                     <constraint firstItem="siG-KV-U2R" firstAttribute="centerY" secondItem="v7Q-lp-lcP" secondAttribute="centerY" id="T84-7W-n61"/>
                                                     <constraint firstItem="BoU-pY-Aug" firstAttribute="centerY" secondItem="v7Q-lp-lcP" secondAttribute="centerY" id="VaU-c6-HOf"/>
@@ -228,90 +235,113 @@
                                                     <constraint firstItem="siG-KV-U2R" firstAttribute="height" secondItem="v7Q-lp-lcP" secondAttribute="height" multiplier="0.6" id="rhh-MK-V3O"/>
                                                 </constraints>
                                             </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xcV-wq-iD0" userLabel="checkBoxVideo">
+                                                <rect key="frame" x="4" y="42" width="22" height="25.5"/>
+                                                <state key="normal" image="unselected_box"/>
+                                                <state key="selected" image="selected_box"/>
+                                                <connections>
+                                                    <action selector="chekBoxVideo:" destination="inE-UU-JMo" eventType="touchUpInside" id="38g-QR-BgR"/>
+                                                </connections>
+                                            </button>
                                         </subviews>
                                         <color key="backgroundColor" name="appBackGround"/>
                                         <constraints>
-                                            <constraint firstItem="v7Q-lp-lcP" firstAttribute="leading" secondItem="3u4-vy-whJ" secondAttribute="trailing" constant="14" id="40j-Ah-EGu"/>
+                                            <constraint firstItem="xcV-wq-iD0" firstAttribute="height" secondItem="j41-B0-deZ" secondAttribute="height" multiplier="0.235294" id="0Zm-FA-lOD"/>
+                                            <constraint firstItem="xcV-wq-iD0" firstAttribute="width" secondItem="j41-B0-deZ" secondAttribute="width" multiplier="0.058309" id="3yu-Q2-TvC"/>
                                             <constraint firstAttribute="trailing" secondItem="v7Q-lp-lcP" secondAttribute="trailing" constant="10" id="Asd-ld-IpQ"/>
-                                            <constraint firstItem="3u4-vy-whJ" firstAttribute="height" secondItem="j41-B0-deZ" secondAttribute="height" multiplier="0.32" id="Bzt-gG-7wi"/>
-                                            <constraint firstItem="3u4-vy-whJ" firstAttribute="width" secondItem="j41-B0-deZ" secondAttribute="width" multiplier="0.055" id="Tsw-So-nrs"/>
-                                            <constraint firstItem="3u4-vy-whJ" firstAttribute="centerY" secondItem="j41-B0-deZ" secondAttribute="centerY" id="m6J-Fr-RGY"/>
-                                            <constraint firstItem="3u4-vy-whJ" firstAttribute="leading" secondItem="j41-B0-deZ" secondAttribute="leading" constant="4" id="mYx-tg-Ye6"/>
-                                            <constraint firstItem="v7Q-lp-lcP" firstAttribute="top" secondItem="j41-B0-deZ" secondAttribute="top" constant="16" id="zPP-s5-vMO"/>
-                                            <constraint firstAttribute="bottom" secondItem="v7Q-lp-lcP" secondAttribute="bottom" constant="16" id="zfH-K8-9ij"/>
+                                            <constraint firstItem="xcV-wq-iD0" firstAttribute="leading" secondItem="j41-B0-deZ" secondAttribute="leading" constant="4" id="Iu3-c3-089"/>
+                                            <constraint firstItem="xcV-wq-iD0" firstAttribute="centerY" secondItem="j41-B0-deZ" secondAttribute="centerY" id="ZBc-dr-0ZR"/>
+                                            <constraint firstItem="v7Q-lp-lcP" firstAttribute="leading" secondItem="xcV-wq-iD0" secondAttribute="trailing" constant="14" id="bSl-KS-G2z"/>
+                                            <constraint firstItem="v7Q-lp-lcP" firstAttribute="top" secondItem="j41-B0-deZ" secondAttribute="top" constant="4" id="zPP-s5-vMO"/>
+                                            <constraint firstAttribute="bottom" secondItem="v7Q-lp-lcP" secondAttribute="bottom" constant="4" id="zfH-K8-9ij"/>
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xE3-U8-vCb" userLabel="documnetView">
-                                        <rect key="frame" x="0.0" y="306.33333333333331" width="358" height="102"/>
+                                        <rect key="frame" x="0.0" y="326.5" width="374" height="108.5"/>
                                         <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="selected_box" translatesAutoresizingMaskIntoConstraints="NO" id="Bk5-6h-nko" userLabel="documnetSelectedBox">
-                                                <rect key="frame" x="4" y="34.666666666666686" width="19.666666666666668" height="32.666666666666657"/>
-                                            </imageView>
-                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KWG-De-Tkf" userLabel="innerViewVideo">
-                                                <rect key="frame" x="37.666666666666657" y="16" width="310.33333333333337" height="70"/>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KWG-De-Tkf" userLabel="innerViewDocument">
+                                                <rect key="frame" x="40" y="4" width="324" height="100.5"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="icon_documnet" translatesAutoresizingMaskIntoConstraints="NO" id="rAt-po-ZWf">
-                                                        <rect key="frame" x="4" y="14" width="62" height="42"/>
+                                                        <rect key="frame" x="4" y="20" width="64.5" height="60.5"/>
                                                     </imageView>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Documents" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FEC-Rj-2HM">
-                                                        <rect key="frame" x="76" y="23.666666666666686" width="94.333333333333314" height="22.333333333333329"/>
-                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="16"/>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" verticalHuggingPriority="251" text="Documents" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FEC-Rj-2HM">
+                                                        <rect key="frame" x="78.5" y="40.5" width="82.5" height="20"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="14"/>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="65 MB" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jJl-yO-coL">
-                                                        <rect key="frame" x="262.33333333333331" y="26.333333333333371" width="36" height="17"/>
-                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="65 MB" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jJl-yO-coL">
+                                                        <rect key="frame" x="161" y="43.5" width="128.5" height="14"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="10"/>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5U7-Se-Q7k" userLabel="buttonUpladFiles">
+                                                        <rect key="frame" x="289.5" y="35" width="22.5" height="30.5"/>
+                                                        <state key="normal" image="icon_upload_document"/>
+                                                        <connections>
+                                                            <action selector="documnetsUploadButton:" destination="inE-UU-JMo" eventType="touchUpInside" id="8sl-zy-VLN"/>
+                                                        </connections>
+                                                    </button>
                                                 </subviews>
                                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                 <constraints>
+                                                    <constraint firstItem="5U7-Se-Q7k" firstAttribute="leading" secondItem="jJl-yO-coL" secondAttribute="trailing" id="04r-Nr-V6l"/>
+                                                    <constraint firstItem="5U7-Se-Q7k" firstAttribute="centerY" secondItem="KWG-De-Tkf" secondAttribute="centerY" id="3wA-LB-8w5"/>
                                                     <constraint firstItem="FEC-Rj-2HM" firstAttribute="leading" secondItem="rAt-po-ZWf" secondAttribute="trailing" constant="10" id="GQT-c3-RVD"/>
-                                                    <constraint firstAttribute="trailing" secondItem="jJl-yO-coL" secondAttribute="trailing" constant="12" id="OdQ-BH-JKf"/>
                                                     <constraint firstItem="rAt-po-ZWf" firstAttribute="height" secondItem="KWG-De-Tkf" secondAttribute="height" multiplier="0.6" id="dFK-cc-v1m"/>
+                                                    <constraint firstAttribute="trailing" secondItem="5U7-Se-Q7k" secondAttribute="trailing" constant="12" id="eiz-H2-1V1"/>
                                                     <constraint firstItem="rAt-po-ZWf" firstAttribute="centerY" secondItem="KWG-De-Tkf" secondAttribute="centerY" id="fK1-cR-K9O"/>
                                                     <constraint firstItem="rAt-po-ZWf" firstAttribute="leading" secondItem="KWG-De-Tkf" secondAttribute="leading" constant="4" id="kX7-yF-BpV"/>
                                                     <constraint firstItem="rAt-po-ZWf" firstAttribute="width" secondItem="KWG-De-Tkf" secondAttribute="width" multiplier="0.2" id="pkS-M1-oic"/>
+                                                    <constraint firstItem="jJl-yO-coL" firstAttribute="leading" secondItem="FEC-Rj-2HM" secondAttribute="trailing" id="s3R-Ct-qzs"/>
+                                                    <constraint firstItem="5U7-Se-Q7k" firstAttribute="width" secondItem="KWG-De-Tkf" secondAttribute="width" multiplier="0.07" id="u11-Hm-YC6"/>
+                                                    <constraint firstItem="5U7-Se-Q7k" firstAttribute="height" secondItem="KWG-De-Tkf" secondAttribute="height" multiplier="0.3" id="ucm-7G-erg"/>
                                                     <constraint firstItem="FEC-Rj-2HM" firstAttribute="centerY" secondItem="KWG-De-Tkf" secondAttribute="centerY" id="vOM-NT-QZZ"/>
                                                     <constraint firstItem="jJl-yO-coL" firstAttribute="centerY" secondItem="KWG-De-Tkf" secondAttribute="centerY" id="xP7-jf-2VX"/>
+                                                    <constraint firstItem="jJl-yO-coL" firstAttribute="leading" secondItem="FEC-Rj-2HM" secondAttribute="trailing" id="xhc-vR-pk7"/>
                                                 </constraints>
                                             </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SGO-Ub-bXM" userLabel="checkBoxDocument">
+                                                <rect key="frame" x="4" y="41.5" width="22" height="25.5"/>
+                                                <state key="normal" image="unselected_box"/>
+                                                <state key="selected" image="selected_box"/>
+                                                <connections>
+                                                    <action selector="checkBoxDocument:" destination="inE-UU-JMo" eventType="touchUpInside" id="Zsu-rb-Kk5"/>
+                                                </connections>
+                                            </button>
                                         </subviews>
                                         <color key="backgroundColor" name="appBackGround"/>
                                         <constraints>
-                                            <constraint firstItem="KWG-De-Tkf" firstAttribute="leading" secondItem="Bk5-6h-nko" secondAttribute="trailing" constant="14" id="95w-X4-r6K"/>
+                                            <constraint firstItem="KWG-De-Tkf" firstAttribute="leading" secondItem="SGO-Ub-bXM" secondAttribute="trailing" constant="14" id="2YW-SS-qJE"/>
                                             <constraint firstAttribute="trailing" secondItem="KWG-De-Tkf" secondAttribute="trailing" constant="10" id="BGM-3w-Kjt"/>
-                                            <constraint firstItem="KWG-De-Tkf" firstAttribute="top" secondItem="xE3-U8-vCb" secondAttribute="top" constant="16" id="NPT-Al-Afq"/>
-                                            <constraint firstItem="Bk5-6h-nko" firstAttribute="leading" secondItem="xE3-U8-vCb" secondAttribute="leading" constant="4" id="eGm-0p-5yG"/>
-                                            <constraint firstItem="Bk5-6h-nko" firstAttribute="height" secondItem="xE3-U8-vCb" secondAttribute="height" multiplier="0.32" id="iFj-P1-ka7"/>
-                                            <constraint firstAttribute="bottom" secondItem="KWG-De-Tkf" secondAttribute="bottom" constant="16" id="jNy-cD-oUR"/>
-                                            <constraint firstItem="Bk5-6h-nko" firstAttribute="centerY" secondItem="xE3-U8-vCb" secondAttribute="centerY" id="kfp-HZ-bI8"/>
-                                            <constraint firstItem="Bk5-6h-nko" firstAttribute="width" secondItem="xE3-U8-vCb" secondAttribute="width" multiplier="0.055" id="utr-yZ-HZx"/>
+                                            <constraint firstItem="SGO-Ub-bXM" firstAttribute="width" secondItem="xE3-U8-vCb" secondAttribute="width" multiplier="0.058309" id="Faw-yr-Ulw"/>
+                                            <constraint firstItem="KWG-De-Tkf" firstAttribute="top" secondItem="xE3-U8-vCb" secondAttribute="top" constant="4" id="NPT-Al-Afq"/>
+                                            <constraint firstItem="SGO-Ub-bXM" firstAttribute="leading" secondItem="xE3-U8-vCb" secondAttribute="leading" constant="4" id="NiB-Bh-HGw"/>
+                                            <constraint firstItem="SGO-Ub-bXM" firstAttribute="centerY" secondItem="xE3-U8-vCb" secondAttribute="centerY" id="U8e-Zj-jI0"/>
+                                            <constraint firstAttribute="bottom" secondItem="KWG-De-Tkf" secondAttribute="bottom" constant="4" id="jNy-cD-oUR"/>
+                                            <constraint firstItem="SGO-Ub-bXM" firstAttribute="height" secondItem="xE3-U8-vCb" secondAttribute="height" multiplier="0.235294" id="mkW-ks-622"/>
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gHU-ij-dFd" userLabel="audioView">
-                                        <rect key="frame" x="0.0" y="408.33333333333337" width="358" height="102"/>
+                                        <rect key="frame" x="0.0" y="435" width="374" height="109"/>
                                         <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="selected_box" translatesAutoresizingMaskIntoConstraints="NO" id="nWc-Jl-kh2" userLabel="audioSelectedBox">
-                                                <rect key="frame" x="4" y="34.666666666666629" width="19.666666666666668" height="32.666666666666657"/>
-                                            </imageView>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hfN-2N-XTE" userLabel="innerViewVideo">
-                                                <rect key="frame" x="37.666666666666657" y="16" width="310.33333333333337" height="70"/>
+                                                <rect key="frame" x="40" y="4" width="324" height="101"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="icon_audio" translatesAutoresizingMaskIntoConstraints="NO" id="wBn-TX-jcr">
-                                                        <rect key="frame" x="4" y="14" width="62" height="42"/>
+                                                        <rect key="frame" x="4" y="20.5" width="64.5" height="60.5"/>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Audios" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="i1w-jI-TrP">
-                                                        <rect key="frame" x="76" y="24" width="56.333333333333343" height="22"/>
-                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="16"/>
+                                                        <rect key="frame" x="78.5" y="40.5" width="49.5" height="20"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="14"/>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="65 MB" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2wX-Fl-01X">
-                                                        <rect key="frame" x="262.33333333333331" y="26.666666666666629" width="36" height="17"/>
-                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                        <rect key="frame" x="282" y="43.5" width="30" height="14"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="10"/>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -328,40 +358,45 @@
                                                     <constraint firstAttribute="trailing" secondItem="2wX-Fl-01X" secondAttribute="trailing" constant="12" id="zav-OQ-DRO"/>
                                                 </constraints>
                                             </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vVa-6M-KrV" userLabel="checkBoxAudio">
+                                                <rect key="frame" x="4" y="42" width="22" height="25.5"/>
+                                                <state key="normal" image="unselected_box"/>
+                                                <state key="selected" image="selected_box"/>
+                                                <connections>
+                                                    <action selector="checkBoxAudio:" destination="inE-UU-JMo" eventType="touchUpInside" id="0C0-xl-9zH"/>
+                                                </connections>
+                                            </button>
                                         </subviews>
                                         <color key="backgroundColor" name="appBackGround"/>
                                         <constraints>
-                                            <constraint firstItem="hfN-2N-XTE" firstAttribute="top" secondItem="gHU-ij-dFd" secondAttribute="top" constant="16" id="FfL-Xi-w70"/>
-                                            <constraint firstItem="nWc-Jl-kh2" firstAttribute="leading" secondItem="gHU-ij-dFd" secondAttribute="leading" constant="4" id="aGg-NV-mb2"/>
+                                            <constraint firstItem="hfN-2N-XTE" firstAttribute="leading" secondItem="vVa-6M-KrV" secondAttribute="trailing" constant="14" id="3lE-pG-oKc"/>
+                                            <constraint firstItem="vVa-6M-KrV" firstAttribute="width" secondItem="gHU-ij-dFd" secondAttribute="width" multiplier="0.058309" id="8SU-o1-IVS"/>
+                                            <constraint firstItem="hfN-2N-XTE" firstAttribute="top" secondItem="gHU-ij-dFd" secondAttribute="top" constant="4" id="FfL-Xi-w70"/>
                                             <constraint firstAttribute="trailing" secondItem="hfN-2N-XTE" secondAttribute="trailing" constant="10" id="bAp-HO-8x1"/>
-                                            <constraint firstItem="nWc-Jl-kh2" firstAttribute="width" secondItem="gHU-ij-dFd" secondAttribute="width" multiplier="0.055" id="fTo-Jd-3lo"/>
-                                            <constraint firstItem="hfN-2N-XTE" firstAttribute="leading" secondItem="nWc-Jl-kh2" secondAttribute="trailing" constant="14" id="h5b-5T-GlL"/>
-                                            <constraint firstItem="nWc-Jl-kh2" firstAttribute="height" secondItem="gHU-ij-dFd" secondAttribute="height" multiplier="0.32" id="niV-Zq-Eby"/>
-                                            <constraint firstAttribute="bottom" secondItem="hfN-2N-XTE" secondAttribute="bottom" constant="16" id="vWJ-Ki-AWC"/>
-                                            <constraint firstItem="nWc-Jl-kh2" firstAttribute="centerY" secondItem="gHU-ij-dFd" secondAttribute="centerY" id="zaq-3M-dGY"/>
+                                            <constraint firstItem="vVa-6M-KrV" firstAttribute="leading" secondItem="gHU-ij-dFd" secondAttribute="leading" constant="4" id="jtX-8R-tXu"/>
+                                            <constraint firstItem="vVa-6M-KrV" firstAttribute="centerY" secondItem="gHU-ij-dFd" secondAttribute="centerY" id="oFe-rQ-cRZ"/>
+                                            <constraint firstItem="vVa-6M-KrV" firstAttribute="height" secondItem="gHU-ij-dFd" secondAttribute="height" multiplier="0.235294" id="oT7-LE-hdK"/>
+                                            <constraint firstAttribute="bottom" secondItem="hfN-2N-XTE" secondAttribute="bottom" constant="4" id="vWJ-Ki-AWC"/>
                                         </constraints>
                                     </view>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bkp-3e-lcy" userLabel="contactView">
-                                        <rect key="frame" x="0.0" y="510.33333333333331" width="358" height="102.33333333333331"/>
+                                        <rect key="frame" x="0.0" y="544" width="374" height="108.5"/>
                                         <subviews>
-                                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="selected_box" translatesAutoresizingMaskIntoConstraints="NO" id="OmY-Y5-Q6v" userLabel="contactSelectedBox">
-                                                <rect key="frame" x="4" y="35" width="19.666666666666668" height="32.666666666666657"/>
-                                            </imageView>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Gho-tK-M8y" userLabel="innerViewVideo">
-                                                <rect key="frame" x="37.666666666666657" y="16" width="310.33333333333337" height="70.333333333333329"/>
+                                                <rect key="frame" x="40" y="4" width="324" height="100.5"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="icon_contacts" translatesAutoresizingMaskIntoConstraints="NO" id="OHI-ES-EL9">
-                                                        <rect key="frame" x="4" y="14.333333333333258" width="62" height="42"/>
+                                                        <rect key="frame" x="4" y="20" width="64.5" height="60.5"/>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Contacts" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nn8-vj-T9C">
-                                                        <rect key="frame" x="76" y="24" width="75" height="22.333333333333329"/>
-                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="16"/>
+                                                        <rect key="frame" x="78.5" y="40.5" width="66" height="20"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-SemiBold" family="Poppins" pointSize="14"/>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="65 MB" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lsN-7E-M3a">
-                                                        <rect key="frame" x="262.33333333333331" y="26.666666666666629" width="36" height="17"/>
-                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                        <rect key="frame" x="282" y="43.5" width="30" height="14"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="10"/>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
@@ -378,17 +413,25 @@
                                                     <constraint firstItem="lsN-7E-M3a" firstAttribute="centerY" secondItem="Gho-tK-M8y" secondAttribute="centerY" id="vHt-S2-ffb"/>
                                                 </constraints>
                                             </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dNJ-Tb-nAi" userLabel="checkBoxContact">
+                                                <rect key="frame" x="4" y="41.5" width="22" height="25.5"/>
+                                                <state key="normal" image="unselected_box"/>
+                                                <state key="selected" image="selected_box"/>
+                                                <connections>
+                                                    <action selector="checkBoxContacts:" destination="inE-UU-JMo" eventType="touchUpInside" id="BN0-EH-uNX"/>
+                                                </connections>
+                                            </button>
                                         </subviews>
                                         <color key="backgroundColor" name="appBackGround"/>
                                         <constraints>
-                                            <constraint firstAttribute="bottom" secondItem="Gho-tK-M8y" secondAttribute="bottom" constant="16" id="6zk-kV-cAp"/>
-                                            <constraint firstItem="OmY-Y5-Q6v" firstAttribute="width" secondItem="bkp-3e-lcy" secondAttribute="width" multiplier="0.055" id="B6f-L8-Vqr"/>
+                                            <constraint firstItem="dNJ-Tb-nAi" firstAttribute="width" secondItem="bkp-3e-lcy" secondAttribute="width" multiplier="0.058309" id="1Gs-rQ-rjZ"/>
+                                            <constraint firstAttribute="bottom" secondItem="Gho-tK-M8y" secondAttribute="bottom" constant="4" id="6zk-kV-cAp"/>
+                                            <constraint firstItem="dNJ-Tb-nAi" firstAttribute="leading" secondItem="bkp-3e-lcy" secondAttribute="leading" constant="4" id="Aaq-Vw-yMy"/>
                                             <constraint firstAttribute="trailing" secondItem="Gho-tK-M8y" secondAttribute="trailing" constant="10" id="Jh0-LR-hcn"/>
-                                            <constraint firstItem="OmY-Y5-Q6v" firstAttribute="leading" secondItem="bkp-3e-lcy" secondAttribute="leading" constant="4" id="TtD-UK-y7B"/>
-                                            <constraint firstItem="Gho-tK-M8y" firstAttribute="leading" secondItem="OmY-Y5-Q6v" secondAttribute="trailing" constant="14" id="VfV-2r-wY7"/>
-                                            <constraint firstItem="Gho-tK-M8y" firstAttribute="top" secondItem="bkp-3e-lcy" secondAttribute="top" constant="16" id="dOW-t4-QOo"/>
-                                            <constraint firstItem="OmY-Y5-Q6v" firstAttribute="height" secondItem="bkp-3e-lcy" secondAttribute="height" multiplier="0.32" id="kWg-De-I9r"/>
-                                            <constraint firstItem="OmY-Y5-Q6v" firstAttribute="centerY" secondItem="bkp-3e-lcy" secondAttribute="centerY" id="pEh-I5-gDS"/>
+                                            <constraint firstItem="Gho-tK-M8y" firstAttribute="leading" secondItem="dNJ-Tb-nAi" secondAttribute="trailing" constant="14" id="ZHR-9I-MVM"/>
+                                            <constraint firstItem="Gho-tK-M8y" firstAttribute="top" secondItem="bkp-3e-lcy" secondAttribute="top" constant="4" id="dOW-t4-QOo"/>
+                                            <constraint firstItem="dNJ-Tb-nAi" firstAttribute="centerY" secondItem="bkp-3e-lcy" secondAttribute="centerY" id="jbp-0w-cl5"/>
+                                            <constraint firstItem="dNJ-Tb-nAi" firstAttribute="height" secondItem="bkp-3e-lcy" secondAttribute="height" multiplier="0.235294" id="oIR-A1-aLa"/>
                                         </constraints>
                                     </view>
                                 </subviews>
@@ -462,7 +505,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="LTb-9P-h9R" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="214.49275362318843" y="90.489130434782609"/>
+            <point key="canvasLocation" x="213.59999999999999" y="90.14778325123153"/>
         </scene>
     </scenes>
     <resources>
@@ -470,9 +513,11 @@
         <image name="icon_contacts" width="71" height="71"/>
         <image name="icon_documnet" width="71" height="71"/>
         <image name="icon_image" width="71" height="71"/>
+        <image name="icon_upload_document" width="30" height="30"/>
         <image name="icon_video" width="71" height="71"/>
-        <image name="menu_image" width="16.333333969116211" height="16.333333969116211"/>
+        <image name="menu_image" width="16.5" height="16.5"/>
         <image name="selected_box" width="29" height="29"/>
+        <image name="unselected_box" width="29" height="29"/>
         <namedColor name="appBackGround">
             <color red="0.92500001192092896" green="0.93300002813339233" blue="0.94499999284744263" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
