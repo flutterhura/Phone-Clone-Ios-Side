@@ -3,10 +3,13 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 52;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */; };
+		4642019A26E8DBD90003E635 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 4642019926E8DBD90003E635 /* Lottie */; };
+		4642019D26E8DD350003E635 /* home_screen.json in Resources */ = {isa = PBXBuildFile; fileRef = 4642019C26E8DD350003E635 /* home_screen.json */; };
 		46545E4226E770D0004A37C6 /* FileDetailsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46545E4126E770D0004A37C6 /* FileDetailsModels.swift */; };
 		466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C49F326E231FC00590A56 /* AppDelegate.swift */; };
 		466C49F626E231FC00590A56 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C49F526E231FC00590A56 /* SceneDelegate.swift */; };
@@ -55,6 +58,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideNavigationViewController.swift; sourceTree = "<group>"; };
+		4642019C26E8DD350003E635 /* home_screen.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = home_screen.json; path = "../../../../Downloads/New folder/home_screen.json"; sourceTree = "<group>"; };
 		46545E4126E770D0004A37C6 /* FileDetailsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDetailsModels.swift; sourceTree = "<group>"; };
 		466C49F026E231FC00590A56 /* Phone Clone Ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Phone Clone Ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		466C49F326E231FC00590A56 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -96,6 +101,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4642019A26E8DBD90003E635 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -116,6 +122,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4642019B26E8DD260003E635 /* Animations */ = {
+			isa = PBXGroup;
+			children = (
+				4642019C26E8DD350003E635 /* home_screen.json */,
+			);
+			path = Animations;
+			sourceTree = "<group>";
+		};
 		46545E4026E770A3004A37C6 /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -147,6 +161,7 @@
 		466C49F226E231FC00590A56 /* Phone Clone Ios */ = {
 			isa = PBXGroup;
 			children = (
+				4642019B26E8DD260003E635 /* Animations */,
 				46545E4026E770A3004A37C6 /* Models */,
 				46725D0E26E360A70073768F /* Poppins */,
 				46BB141B26E250F700CA4F69 /* Connectivity */,
@@ -157,6 +172,7 @@
 				466C49FC26E231FD00590A56 /* Assets.xcassets */,
 				466C49FE26E231FD00590A56 /* LaunchScreen.storyboard */,
 				466C4A0126E231FD00590A56 /* Info.plist */,
+				4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */,
 			);
 			path = "Phone Clone Ios";
 			sourceTree = "<group>";
@@ -229,6 +245,9 @@
 			dependencies = (
 			);
 			name = "Phone Clone Ios";
+			packageProductDependencies = (
+				4642019926E8DBD90003E635 /* Lottie */,
+			);
 			productName = "Phone Clone Ios";
 			productReference = 466C49F026E231FC00590A56 /* Phone Clone Ios.app */;
 			productType = "com.apple.product-type.application";
@@ -300,6 +319,9 @@
 				Base,
 			);
 			mainGroup = 466C49E726E231FC00590A56;
+			packageReferences = (
+				4642019826E8DBD90003E635 /* XCRemoteSwiftPackageReference "lottie-ios" */,
+			);
 			productRefGroup = 466C49F126E231FC00590A56 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -320,6 +342,7 @@
 				46725D2E26E360A70073768F /* Poppins-Black.ttf in Resources */,
 				46725D2C26E360A70073768F /* Poppins-LightItalic.ttf in Resources */,
 				46725D2F26E360A70073768F /* Poppins-Thin.ttf in Resources */,
+				4642019D26E8DD350003E635 /* home_screen.json in Resources */,
 				46725D2A26E360A70073768F /* Poppins-BlackItalic.ttf in Resources */,
 				46725D3026E360A70073768F /* Poppins-SemiBold.ttf in Resources */,
 				46725D2D26E360A70073768F /* Poppins-Bold.ttf in Resources */,
@@ -366,6 +389,7 @@
 				466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */,
 				46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */,
 				466C49F626E231FC00590A56 /* SceneDelegate.swift in Sources */,
+				4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -698,6 +722,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4642019826E8DBD90003E635 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.2.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4642019926E8DBD90003E635 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4642019826E8DBD90003E635 /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 466C49E826E231FC00590A56 /* Project object */;
 }
