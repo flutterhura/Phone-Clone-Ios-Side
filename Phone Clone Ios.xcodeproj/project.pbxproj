@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		462CD61126EB66B5000F9EEA /* QrCodeScannerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */; };
 		4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */; };
 		4642019A26E8DBD90003E635 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 4642019926E8DBD90003E635 /* Lottie */; };
 		4642019D26E8DD350003E635 /* home_screen.json in Resources */ = {isa = PBXBuildFile; fileRef = 4642019C26E8DD350003E635 /* home_screen.json */; };
@@ -58,6 +59,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QrCodeScannerViewController.swift; sourceTree = "<group>"; };
 		4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideNavigationViewController.swift; sourceTree = "<group>"; };
 		4642019C26E8DD350003E635 /* home_screen.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = home_screen.json; path = "../../../../Downloads/New folder/home_screen.json"; sourceTree = "<group>"; };
 		46545E4126E770D0004A37C6 /* FileDetailsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDetailsModels.swift; sourceTree = "<group>"; };
@@ -225,6 +227,7 @@
 			isa = PBXGroup;
 			children = (
 				46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */,
+				462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */,
 			);
 			path = Connectivity;
 			sourceTree = "<group>";
@@ -385,6 +388,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				466C49F826E231FC00590A56 /* ViewController.swift in Sources */,
+				462CD61126EB66B5000F9EEA /* QrCodeScannerViewController.swift in Sources */,
 				46545E4226E770D0004A37C6 /* FileDetailsModels.swift in Sources */,
 				466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */,
 				46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */,

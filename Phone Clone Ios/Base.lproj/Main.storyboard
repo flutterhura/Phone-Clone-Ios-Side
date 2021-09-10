@@ -273,13 +273,27 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="AboutTheAppText" destination="kN8-6s-ZRX" id="Pdh-77-1CW"/>
                         <outlet property="AboutThisAppView" destination="3FA-Cf-MVY" id="uU1-Qp-boa"/>
+                        <outlet property="HowToUseAppText" destination="LWj-FQ-pfA" id="rfT-XW-IiI"/>
                         <outlet property="HowToUseAppView" destination="yt9-Fm-BDR" id="DUI-ZH-bNI"/>
+                        <outlet property="NewPhoneText" destination="Efo-wT-WeA" id="VOb-9a-Yb5"/>
+                        <outlet property="NewPhoneTextLeadingConstrain" destination="G7c-xt-5JF" id="Koo-Wa-SI4"/>
                         <outlet property="NewPhoneView" destination="8MC-Bv-rxW" id="Bse-fi-Vut"/>
+                        <outlet property="OldPhoneText" destination="2tB-q8-Qrd" id="bTv-EI-3RC"/>
+                        <outlet property="OldPhoneTextConstrainLeading" destination="btA-iE-pps" id="1FM-Zc-Rjb"/>
                         <outlet property="OldPhoneView" destination="pmy-Ee-6eS" id="nQr-hh-lcs"/>
                         <outlet property="PhoneAnimationLottie" destination="mSz-gX-e6V" id="NQa-Ot-RR8"/>
                         <outlet property="SideNavigationBackground" destination="uLT-Gy-Ln4" id="DrS-Aa-KXt"/>
                         <outlet property="SideNavigationCordinate" destination="E4k-7q-4vK" id="Xis-dP-Kh7"/>
+                        <outlet property="StackViewCenter" destination="Qnb-ec-ovE" id="wN1-Ob-Qhg"/>
+                        <outlet property="newPhoneLeadingConstrain" destination="h7V-HB-QIs" id="vyo-8K-EfA"/>
+                        <outlet property="newPhoneTopContrains" destination="9SM-rD-J3S" id="FY5-Vi-aua"/>
+                        <outlet property="oldPhoneTopCordinates" destination="3BQ-2q-HTn" id="SSG-ok-HLA"/>
+                        <outlet property="oldViewLeadingCordinate" destination="Suk-pj-glE" id="0eH-yI-69b"/>
+                        <outlet property="toolbarHeading" destination="ax7-Tw-YTS" id="jKV-2A-PnZ"/>
+                        <outlet property="toolbarSubheading" destination="20L-0M-Hlt" id="qTS-YL-tl2"/>
+                        <segue destination="yxH-im-YVY" kind="presentation" identifier="ViewControllerToQrCode" modalTransitionStyle="flipHorizontal" id="3SA-MW-ci5"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
@@ -742,7 +756,37 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="LTb-9P-h9R" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="213.59999999999999" y="90.14778325123153"/>
+            <point key="canvasLocation" x="74" y="90"/>
+        </scene>
+        <!--Qr Code Scanner View Controller-->
+        <scene sceneID="IW4-sc-Ac5">
+            <objects>
+                <viewController id="yxH-im-YVY" customClass="QrCodeScannerViewController" customModule="Phone_Clone_Ios" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="jCB-aj-gqs">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZqY-aa-M4R">
+                                <rect key="frame" x="67.5" y="194" width="240" height="259"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Q7y-XN-XMk"/>
+                        <color key="backgroundColor" name="appBackGround"/>
+                        <constraints>
+                            <constraint firstItem="ZqY-aa-M4R" firstAttribute="height" secondItem="jCB-aj-gqs" secondAttribute="height" multiplier="0.4" id="3F1-uN-s3k"/>
+                            <constraint firstItem="ZqY-aa-M4R" firstAttribute="width" secondItem="jCB-aj-gqs" secondAttribute="width" multiplier="0.64" id="gay-hZ-Bie"/>
+                            <constraint firstItem="ZqY-aa-M4R" firstAttribute="centerX" secondItem="jCB-aj-gqs" secondAttribute="centerX" id="pn1-1n-mlf"/>
+                            <constraint firstItem="ZqY-aa-M4R" firstAttribute="centerY" secondItem="jCB-aj-gqs" secondAttribute="centerY" id="w3z-dR-hKb"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="cameraView" destination="ZqY-aa-M4R" id="3yC-PM-ppb"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="jsg-PV-TX8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="831" y="95"/>
         </scene>
         <!--Side Navigation View Controller-->
         <scene sceneID="WHl-6h-FQS">
