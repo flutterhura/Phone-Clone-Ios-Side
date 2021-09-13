@@ -10,6 +10,7 @@ import Lottie
 
 class ViewController: UIViewController, SideNavigationViewControllerDelegate{
 
+    @IBOutlet weak var AboutAppView: UIView!
     @IBOutlet weak var NewPhoneView: UIView!
     @IBOutlet weak var OldPhoneView: UIView!
     @IBOutlet weak var SideNavigationCordinate: NSLayoutConstraint!
@@ -33,8 +34,20 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
     @IBOutlet weak var newPhoneLeadingConstrain: NSLayoutConstraint!
     @IBOutlet weak var newPhoneTopContrains: NSLayoutConstraint!
     
+    @IBOutlet weak var OldTextArrowRightConstrain: NSLayoutConstraint!
     @IBOutlet weak var OldPhoneTextConstrainLeading: NSLayoutConstraint!
     @IBOutlet weak var NewPhoneTextLeadingConstrain: NSLayoutConstraint!
+    
+    @IBOutlet weak var OldTextBotttomConstrain: NSLayoutConstraint!
+    @IBOutlet weak var OldTextBottomConstrain: NSLayoutConstraint!
+    
+    @IBOutlet weak var NewTextBottomConstrain: NSLayoutConstraint!
+    
+    @IBOutlet weak var NewTextArrowBottomConstrain: NSLayoutConstraint!
+    @IBOutlet weak var NewTextArrowRightConstrain: NSLayoutConstraint!
+    
+    @IBOutlet weak var OldTextArrowBottom: NSLayoutConstraint!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         self.LoadLottieAnimation()
@@ -116,53 +129,66 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         if (self.view.frame.width == 320) {
             makeCurveAndShadowCenterViews(cornerRadius: 12, borderWidth: 2, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
             makeCurveAndShadowBottomViews(cornerRadius: 12, borderWidth: 3)
-            AllText(toolbarHeadingValue: 24, toolbarSubHeadingValue: 12, NewOldValue: 17, HowAboutValue: 16)
+            AllText(toolbarHeadingValue: 23, toolbarSubHeadingValue: 11, NewOldValue: 15, HowAboutValue: 14)
+            UiElimentsSettings(stackViewSetting: 10, OldViewLeading: 10, OldViewTop: 10, NewViewTop: 10, NewViewLeading: 10,textConstrain: 12,arrowConstrain: 12)
         }
         // iphone 6,6s,7,etc width 375 390 iphone 12
         else if (self.view.frame.width == 375 || self.view.frame.width == 390)
         {
             makeCurveAndShadowCenterViews(cornerRadius: 12, borderWidth: 2, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
             makeCurveAndShadowBottomViews(cornerRadius: 12, borderWidth: 3)
-            AllText(toolbarHeadingValue: 24, toolbarSubHeadingValue: 12, NewOldValue: 17, HowAboutValue: 16)
+            AllText(toolbarHeadingValue: 23, toolbarSubHeadingValue: 11, NewOldValue: 15, HowAboutValue: 14)
+            UiElimentsSettings(stackViewSetting: 10, OldViewLeading: 10, OldViewTop: 10, NewViewTop: 10, NewViewLeading: 10,textConstrain: 12,arrowConstrain: 12)
         }
         // iphone 7 plus, 8 plus, xs max,etc width 414
         else if (self.view.frame.width == 414 || self.view.frame.width == 428 || self.view.frame.width == 476) {
             makeCurveAndShadowCenterViews(cornerRadius: 12, borderWidth: 2, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
-            makeCurveAndShadowBottomViews(cornerRadius: 14, borderWidth: 5)
-            AllText(toolbarHeadingValue: 26, toolbarSubHeadingValue: 14, NewOldValue: 19, HowAboutValue: 18)
+            makeCurveAndShadowBottomViews(cornerRadius: 12, borderWidth: 3)
+            AllText(toolbarHeadingValue: 24, toolbarSubHeadingValue: 12, NewOldValue: 17, HowAboutValue: 16)
+            UiElimentsSettings(stackViewSetting: 10, OldViewLeading: 10, OldViewTop: 10, NewViewTop: 10, NewViewLeading: 10,textConstrain: 12,arrowConstrain: 12)
         }
         
         // ipad pro 10.5
         else if (self.view.frame.width == 834 || self.view.frame.width == 820 ||
                     self.view.frame.width == 810) {
             
-                makeCurveAndShadowCenterViews(cornerRadius: 12, borderWidth: 2, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
-                makeCurveAndShadowBottomViews(cornerRadius: 16, borderWidth: 7)
-                AllText(toolbarHeadingValue: 28, toolbarSubHeadingValue: 16, NewOldValue: 21, HowAboutValue: 20)
+            makeCurveAndShadowCenterViews(cornerRadius: 18, borderWidth: 5, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
+            makeCurveAndShadowBottomViews(cornerRadius: 18, borderWidth: 7)
+            AllText(toolbarHeadingValue: 34, toolbarSubHeadingValue: 18, NewOldValue: 22, HowAboutValue: 21)
+            UiElimentsSettings(stackViewSetting: 80, OldViewLeading: 10, OldViewTop: 20, NewViewTop: 20, NewViewLeading: 10,textConstrain: 20,arrowConstrain: 12)
         }
         // ipad pro 9.7 , ipad air 2, ipad mini 4
         else if (self.view.frame.width == 768) {
             
-                makeCurveAndShadowCenterViews(cornerRadius: 12, borderWidth: 2, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
-                makeCurveAndShadowBottomViews(cornerRadius: 16, borderWidth: 7)
-                AllText(toolbarHeadingValue: 28, toolbarSubHeadingValue: 16, NewOldValue: 21, HowAboutValue: 20)
+            makeCurveAndShadowCenterViews(cornerRadius: 18, borderWidth: 5, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
+            makeCurveAndShadowBottomViews(cornerRadius: 18, borderWidth: 7)
+            AllText(toolbarHeadingValue: 34, toolbarSubHeadingValue: 18, NewOldValue: 22, HowAboutValue: 21)
+            UiElimentsSettings(stackViewSetting: 80, OldViewLeading: 10, OldViewTop: 20, NewViewTop: 20, NewViewLeading: 10,textConstrain: 20,arrowConstrain: 12)
         }
         // ipad pro 12.9
         else if (self.view.frame.width == 1024) {
-            makeCurveAndShadowCenterViews(cornerRadius: 16, borderWidth: 7, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
-            makeCurveAndShadowBottomViews(cornerRadius: 16, borderWidth: 7)
-            AllText(toolbarHeadingValue: 32, toolbarSubHeadingValue: 20, NewOldValue: 24, HowAboutValue: 23)
-            UiElimentsSettings(stackViewSetting: 80, OldViewLeading: 20, OldViewTop: 20, NewViewTop: 20, NewViewLeading: 20,textConstrain: 40)
+            makeCurveAndShadowCenterViews(cornerRadius: 20, borderWidth: 7, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
+            makeCurveAndShadowBottomViews(cornerRadius: 20, borderWidth: 9)
+            AllText(toolbarHeadingValue: 40, toolbarSubHeadingValue: 24, NewOldValue: 28, HowAboutValue: 27)
+            UiElimentsSettings(stackViewSetting: 80, OldViewLeading: 20, OldViewTop: 20, NewViewTop: 20, NewViewLeading: 20,textConstrain: 40,arrowConstrain: 12)
         }
     }
-    func UiElimentsSettings(stackViewSetting:Float,OldViewLeading:Float,OldViewTop:Float,NewViewTop:Float,NewViewLeading:Float,textConstrain:Float) {
+    func UiElimentsSettings(stackViewSetting:Float,OldViewLeading:Float,OldViewTop:Float,NewViewTop:Float,NewViewLeading:Float,textConstrain:Float,arrowConstrain:Float) {
         StackViewCenter.spacing=CGFloat(stackViewSetting)
         oldViewLeadingCordinate.constant=CGFloat(OldViewLeading)
-        OldPhoneTextConstrainLeading.constant=CGFloat(textConstrain)
+  
         oldPhoneTopCordinates.constant=CGFloat(OldViewTop)
         newPhoneTopContrains.constant=CGFloat(NewViewTop)
         newPhoneLeadingConstrain.constant=CGFloat(NewViewLeading)
         NewPhoneTextLeadingConstrain.constant=CGFloat(textConstrain)
+        NewTextBottomConstrain.constant=CGFloat(textConstrain)
+        OldTextBottomConstrain.constant=CGFloat(textConstrain)
+        OldPhoneTextConstrainLeading.constant=CGFloat(textConstrain)
+   
+        NewTextArrowBottomConstrain.constant=CGFloat(textConstrain+3)
+        NewTextArrowRightConstrain.constant=CGFloat(arrowConstrain)
+        OldTextArrowRightConstrain.constant=CGFloat(arrowConstrain)
+        OldTextArrowBottom.constant=CGFloat(textConstrain+3)
     }
     func makeCurveAndShadowBottomViews(cornerRadius:Float,borderWidth:Float){
         HowToUseAppView.layer.cornerRadius = CGFloat(cornerRadius)
@@ -237,8 +263,16 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         if let touch = touches.first
         {
             if OldPhoneView == touch.view{
-                print("here in view")
+               
                 performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
+            }
+            if AboutAppView == touch.view{
+               
+                performSegue(withIdentifier: "ViewToAbout", sender: self)
+            }
+            if HowToUseAppView == touch.view{
+               
+                performSegue(withIdentifier: "ViewToHow1", sender: self)
             }
         }
         if (isHamburgerMenuShown)
@@ -254,11 +288,10 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
                 
                 let location = touch.location(in: SideNavigationBackground)
                 print(location.x)
-                if(location.x>0 && location.x<4){
+                if(location.x>0 && location.x<10){
                     
                     isHamburgerMenuStart=true
-                    
-                }
+                    beginPoint = location.x                }
                 
             }
         }
@@ -275,7 +308,7 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
                 
                 let differenceFromBeginPoint = beginPoint - location.x
                 
-                if (differenceFromBeginPoint>0 || differenceFromBeginPoint<280)
+                if (differenceFromBeginPoint>0 && differenceFromBeginPoint<270)
                 {
                     difference = differenceFromBeginPoint
                     self.SideNavigationCordinate.constant = -differenceFromBeginPoint
@@ -284,19 +317,23 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
                 }
             }
         }else{
+            print("touchesMovedFalse")
             if let touch = touches.first
             {
                 let location = touch.location(in: SideNavigationBackground)
+                let differenceFromAlphaPoint = beginPoint - location.x
                 if(location.x==0 || isHamburgerMenuStart){
                     isHamburgerMenuStart=true
                     let differenceFromBeginPoint = -270 + location.x
+                    
+                    
                     
                     if (location.x>0.0 && location.x < 270)
                     {
                         print(location.x)
                         difference = differenceFromBeginPoint
                         self.SideNavigationCordinate.constant = +differenceFromBeginPoint
-                        self.SideNavigationBackground.alpha = 0.4
+                        self.SideNavigationBackground.alpha = 0.4-(0.4*differenceFromAlphaPoint/280)
                         
                         
                     }

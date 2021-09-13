@@ -11,6 +11,11 @@
 		4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */; };
 		4642019A26E8DBD90003E635 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 4642019926E8DBD90003E635 /* Lottie */; };
 		4642019D26E8DD350003E635 /* home_screen.json in Resources */ = {isa = PBXBuildFile; fileRef = 4642019C26E8DD350003E635 /* home_screen.json */; };
+		464F849126EC89D0004B7A78 /* ExternalAccessory.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 464F849026EC89D0004B7A78 /* ExternalAccessory.framework */; };
+		464F849326ECD661004B7A78 /* AboutViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464F849226ECD661004B7A78 /* AboutViewController.swift */; };
+		464F849626ECDB3D004B7A78 /* How1ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464F849526ECDB3D004B7A78 /* How1ViewController.swift */; };
+		464F849826ECDB49004B7A78 /* How2ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464F849726ECDB49004B7A78 /* How2ViewController.swift */; };
+		464F849A26ECDB52004B7A78 /* How3ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464F849926ECDB52004B7A78 /* How3ViewController.swift */; };
 		46545E4226E770D0004A37C6 /* FileDetailsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46545E4126E770D0004A37C6 /* FileDetailsModels.swift */; };
 		466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C49F326E231FC00590A56 /* AppDelegate.swift */; };
 		466C49F626E231FC00590A56 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C49F526E231FC00590A56 /* SceneDelegate.swift */; };
@@ -62,6 +67,12 @@
 		462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QrCodeScannerViewController.swift; sourceTree = "<group>"; };
 		4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideNavigationViewController.swift; sourceTree = "<group>"; };
 		4642019C26E8DD350003E635 /* home_screen.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = home_screen.json; path = "../../../../Downloads/New folder/home_screen.json"; sourceTree = "<group>"; };
+		464F848E26EC89D0004B7A78 /* Phone Clone Ios.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Phone Clone Ios.entitlements"; sourceTree = "<group>"; };
+		464F849026EC89D0004B7A78 /* ExternalAccessory.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ExternalAccessory.framework; path = System/Library/Frameworks/ExternalAccessory.framework; sourceTree = SDKROOT; };
+		464F849226ECD661004B7A78 /* AboutViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutViewController.swift; sourceTree = "<group>"; };
+		464F849526ECDB3D004B7A78 /* How1ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = How1ViewController.swift; sourceTree = "<group>"; };
+		464F849726ECDB49004B7A78 /* How2ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = How2ViewController.swift; sourceTree = "<group>"; };
+		464F849926ECDB52004B7A78 /* How3ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = How3ViewController.swift; sourceTree = "<group>"; };
 		46545E4126E770D0004A37C6 /* FileDetailsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDetailsModels.swift; sourceTree = "<group>"; };
 		466C49F026E231FC00590A56 /* Phone Clone Ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Phone Clone Ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		466C49F326E231FC00590A56 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -103,6 +114,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				464F849126EC89D0004B7A78 /* ExternalAccessory.framework in Frameworks */,
 				4642019A26E8DBD90003E635 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -132,6 +144,24 @@
 			path = Animations;
 			sourceTree = "<group>";
 		};
+		464F848F26EC89D0004B7A78 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				464F849026EC89D0004B7A78 /* ExternalAccessory.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		464F849426ECDB29004B7A78 /* HowToUSeApp */ = {
+			isa = PBXGroup;
+			children = (
+				464F849526ECDB3D004B7A78 /* How1ViewController.swift */,
+				464F849726ECDB49004B7A78 /* How2ViewController.swift */,
+				464F849926ECDB52004B7A78 /* How3ViewController.swift */,
+			);
+			path = HowToUSeApp;
+			sourceTree = "<group>";
+		};
 		46545E4026E770A3004A37C6 /* Models */ = {
 			isa = PBXGroup;
 			children = (
@@ -147,6 +177,7 @@
 				466C4A0926E231FE00590A56 /* Phone Clone IosTests */,
 				466C4A1426E231FE00590A56 /* Phone Clone IosUITests */,
 				466C49F126E231FC00590A56 /* Products */,
+				464F848F26EC89D0004B7A78 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -163,6 +194,8 @@
 		466C49F226E231FC00590A56 /* Phone Clone Ios */ = {
 			isa = PBXGroup;
 			children = (
+				464F849426ECDB29004B7A78 /* HowToUSeApp */,
+				464F848E26EC89D0004B7A78 /* Phone Clone Ios.entitlements */,
 				4642019B26E8DD260003E635 /* Animations */,
 				46545E4026E770A3004A37C6 /* Models */,
 				46725D0E26E360A70073768F /* Poppins */,
@@ -175,6 +208,7 @@
 				466C49FE26E231FD00590A56 /* LaunchScreen.storyboard */,
 				466C4A0126E231FD00590A56 /* Info.plist */,
 				4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */,
+				464F849226ECD661004B7A78 /* AboutViewController.swift */,
 			);
 			path = "Phone Clone Ios";
 			sourceTree = "<group>";
@@ -387,12 +421,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				464F849626ECDB3D004B7A78 /* How1ViewController.swift in Sources */,
+				464F849A26ECDB52004B7A78 /* How3ViewController.swift in Sources */,
 				466C49F826E231FC00590A56 /* ViewController.swift in Sources */,
 				462CD61126EB66B5000F9EEA /* QrCodeScannerViewController.swift in Sources */,
 				46545E4226E770D0004A37C6 /* FileDetailsModels.swift in Sources */,
 				466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */,
 				46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */,
 				466C49F626E231FC00590A56 /* SceneDelegate.swift in Sources */,
+				464F849326ECD661004B7A78 /* AboutViewController.swift in Sources */,
+				464F849826ECDB49004B7A78 /* How2ViewController.swift in Sources */,
 				4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -569,14 +607,15 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Phone Clone Ios/Phone Clone Ios.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = JRCJLRWCZ9;
+				DEVELOPMENT_TEAM = LDKW7AUHLM;
 				INFOPLIST_FILE = "Phone Clone Ios/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hura.phonecloneios.Phone-Clone-Ios";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hura.phonecloneios.project;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -588,14 +627,15 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Phone Clone Ios/Phone Clone Ios.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = JRCJLRWCZ9;
+				DEVELOPMENT_TEAM = LDKW7AUHLM;
 				INFOPLIST_FILE = "Phone Clone Ios/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "com.hura.phonecloneios.Phone-Clone-Ios";
+				PRODUCT_BUNDLE_IDENTIFIER = com.hura.phonecloneios.project;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
