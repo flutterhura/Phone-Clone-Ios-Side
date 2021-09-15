@@ -263,8 +263,9 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         if let touch = touches.first
         {
             if OldPhoneView == touch.view{
-               
-                performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
+          
+              
+              performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
             }
             if AboutAppView == touch.view{
                

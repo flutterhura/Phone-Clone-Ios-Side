@@ -6,6 +6,7 @@
 
 import UIKit
 import AVFoundation
+import MultipeerConnectivity
 import NetworkExtension
 
 class QrCodeScannerViewController: UIViewController {
@@ -18,7 +19,6 @@ class QrCodeScannerViewController: UIViewController {
     @IBOutlet weak var AllScrrenCameraView: UIView!
     override func viewDidLoad() {
         super.viewDidLoad()
-     
         avCaptureSession = AVCaptureSession()
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             guard let videoCaptureDevice = AVCaptureDevice.default(for: .video) else {
@@ -26,33 +26,33 @@ class QrCodeScannerViewController: UIViewController {
                 return
             }
             let avVideoInput: AVCaptureDeviceInput
-            
+
             do {
                 avVideoInput = try AVCaptureDeviceInput(device: videoCaptureDevice)
             } catch {
                 self.failed()
                 return
             }
-            
+
             if (self.avCaptureSession.canAddInput(avVideoInput)) {
                 self.avCaptureSession.addInput(avVideoInput)
             } else {
                 self.failed()
                 return
             }
-            
+
             let metadataOutput = AVCaptureMetadataOutput()
-            
+
             if (self.avCaptureSession.canAddOutput(metadataOutput)) {
                 self.avCaptureSession.addOutput(metadataOutput)
-                
+
                 metadataOutput.setMetadataObjectsDelegate(self, queue: DispatchQueue.main)
                 metadataOutput.metadataObjectTypes = [.ean8, .ean13, .pdf417, .qr]
             } else {
                 self.failed()
                 return
             }
-            
+
             self.avPreviewLayer = AVCaptureVideoPreviewLayer(session: self.avCaptureSession)
             self.avPreviewLayer.frame = self.AllScrrenCameraView.layer.bounds
             self.avPreviewLayer.videoGravity = .resizeAspectFill
@@ -61,48 +61,49 @@ class QrCodeScannerViewController: UIViewController {
             self.createScanningFrame()
             self.createScanningIndicator()
         }
-        
+
       
     }
     
     
     @IBAction func backButton(_ sender: UIButton) {
         
-      dismiss(animated: true)
+        self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
+//      dismiss(animated: true)
     }
     func createScanningIndicator() {
-        
+
         let height: CGFloat = 15
         let opacity: Float = 0.4
         let topColor = UIColor.green.withAlphaComponent(0)
         let bottomColor = UIColor.green
-        
+
         let layer = CAGradientLayer()
         layer.colors = [topColor.cgColor, bottomColor.cgColor]
         layer.opacity = opacity
-        
+
         let squareWidth = animationView.frame.width * 0.6
         let xOffset = animationView.frame.width * 0.2
         let yOffset = animationView.frame.midY - (squareWidth / 2)
         layer.frame = CGRect(x: xOffset, y: yOffset, width: squareWidth, height: height)
-        
+
         self.animationView.layer.insertSublayer(layer, at: 0)
-        
+
         let initialYPosition = layer.position.y
         let finalYPosition = initialYPosition + squareWidth - height
         let duration: CFTimeInterval = 2
-        
+
         let animation = CABasicAnimation(keyPath: "position.y")
         animation.fromValue = initialYPosition as NSNumber
         animation.toValue = finalYPosition as NSNumber
         animation.duration = duration
         animation.repeatCount = .infinity
         animation.isRemovedOnCompletion = false
-        
+
         layer.add(animation, forKey: nil)
     }
     func createScanningFrame() {
-        
+
         let lineLength: CGFloat = 15
         let squareWidth = animationView.frame.width * 0.6
         let topLeftPosX = animationView.frame.width * 0.2
@@ -110,82 +111,82 @@ class QrCodeScannerViewController: UIViewController {
         let btmLeftPosY = animationView.frame.midY + (squareWidth / 2)
         let btmRightPosX = animationView.frame.midX + (squareWidth / 2)
         let topRightPosX = animationView.frame.width * 0.8
-        
+
         let path = UIBezierPath()
-        
+
         //top left
         path.move(to: CGPoint(x: topLeftPosX, y: topLeftPosY + lineLength))
         path.addLine(to: CGPoint(x: topLeftPosX, y: topLeftPosY))
         path.addLine(to: CGPoint(x: topLeftPosX + lineLength, y: topLeftPosY))
-        
+
         //bottom left
         path.move(to: CGPoint(x: topLeftPosX, y: btmLeftPosY - lineLength))
         path.addLine(to: CGPoint(x: topLeftPosX, y: btmLeftPosY))
         path.addLine(to: CGPoint(x: topLeftPosX + lineLength, y: btmLeftPosY))
-        
+
         //bottom right
         path.move(to: CGPoint(x: btmRightPosX - lineLength, y: btmLeftPosY))
         path.addLine(to: CGPoint(x: btmRightPosX, y: btmLeftPosY))
         path.addLine(to: CGPoint(x: btmRightPosX, y: btmLeftPosY - lineLength))
-        
+
         //top right
         path.move(to: CGPoint(x: topRightPosX, y: topLeftPosY + lineLength))
         path.addLine(to: CGPoint(x: topRightPosX, y: topLeftPosY))
         path.addLine(to: CGPoint(x: topRightPosX - lineLength, y: topLeftPosY))
-        
+
         let shape = CAShapeLayer()
         shape.path = path.cgPath
         shape.strokeColor = UIColor.white.cgColor
         shape.lineWidth = 3
         shape.fillColor = UIColor.clear.cgColor
-        
+
         self.animationView.layer.insertSublayer(shape, at: 0)
     }
-    
+
     func failed() {
         let ac = UIAlertController(title: "Scanner not supported", message: "Please use a device with a camera. Because this device does not support scanning a code", preferredStyle: .alert)
         ac.addAction(UIAlertAction(title: "OK", style: .default))
         present(ac, animated: true)
         avCaptureSession = nil
     }
-    
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        
+
         if (avCaptureSession?.isRunning == false) {
             avCaptureSession.startRunning()
         }
     }
-    
+
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        
+
         if (avCaptureSession?.isRunning == true) {
             avCaptureSession.stopRunning()
         }
     }
-    
+
     override var prefersStatusBarHidden: Bool {
         return true
     }
-    
+
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
         return .portrait
     }
     func hexStringToUIColor (hex:String) -> UIColor {
         var cString:String = hex.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
-        
+
         if (cString.hasPrefix("#")) {
             cString.remove(at: cString.startIndex)
         }
-        
+
         if ((cString.count) != 6) {
             return UIColor.gray
         }
-        
+
         var rgbValue:UInt64 = 0
         Scanner(string: cString).scanHexInt64(&rgbValue)
-        
+
         return UIColor(
             red: CGFloat((rgbValue & 0xFF0000) >> 16) / 255.0,
             green: CGFloat((rgbValue & 0x00FF00) >> 8) / 255.0,
@@ -206,7 +207,6 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
             found(code: stringValue)
         }
         
-        dismiss(animated: true)
     }
     
     func found(code: String) {
@@ -229,7 +229,9 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                 }
             }
             else {
-                print("Connected")
+                print("Connected else part")
+                self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
+               
             }
         }
     }

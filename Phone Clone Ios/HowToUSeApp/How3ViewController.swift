@@ -9,6 +9,7 @@ import UIKit
 
 class How3ViewController: UIViewController {
 
+    @IBOutlet weak var okayButtonText: UIButton!
     @IBOutlet weak var toolbarText: UILabel!
     @IBOutlet weak var sendText: UILabel!
 
@@ -88,7 +89,7 @@ class How3ViewController: UIViewController {
         
         imagePersentage.font = UIFont(name: imagePersentage.font.fontName, size: CGFloat(Persentage))
         images25Mb.font = UIFont(name: images25Mb.font.fontName, size: CGFloat(Persentage))
-        
+        okayButtonText.titleLabel?.font =  UIFont(name: "Helvetica", size: CGFloat(toolbar))
         
     }
     func hexStringToUIColor (hex:String) -> UIColor {

@@ -10,6 +10,7 @@ import Photos
 import Contacts
 import MobileCoreServices
 import UniformTypeIdentifiers
+import MediaPlayer
 
 class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     
@@ -34,6 +35,9 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     @IBOutlet weak var documentSizeText: UILabel!
     @IBOutlet weak var audioSizeText: UILabel!
     @IBOutlet weak var contactSizeText: UILabel!
+    @IBOutlet weak var audioCheckBox: UIButton!
+    @IBOutlet weak var contactsCheckBox: UIButton!
+    @IBOutlet weak var documentCheckBox: UIButton!
     
     var images = [UIImage]()
     
@@ -43,17 +47,33 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     var DocumnetList : Array<FileDetailsModel>?
     var ContactList : Array<FileDetailsModel>?
     
+    @IBOutlet weak var selectedAllCheckBox: UIButton!
+    @IBOutlet weak var imageCheckBox: UIButton!
+    @IBOutlet weak var videoCheckBox: UIButton!
+    
+    var position:Int?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
         setFontSizeMultiScreen()
-        getPhotos()
-        getAllContects()
-        //fetchAllVideos()
+        //   getPhotos()
+        //        getAllContects()
+        fetchAllVideos()
+        //        getAllMusic()
         // Do any additional setup after loading the view.
         
     }
-    
+    func getAllMusic() {
+        let mediaItems = MPMediaQuery.songs().items
+        if mediaItems?.count ?? 0>0{
+            let mediaCollection = MPMediaItemCollection(items: mediaItems!)
+            print(mediaCollection)
+            print(mediaItems)
+        }else{
+            print("no music present")
+        }
+    }
     @IBAction func documnetsUploadButton(_ sender: UIButton) {
         selectFiles()
         
@@ -61,55 +81,84 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     @IBAction func checkBoxSelected(_ sender: UIButton) {
         if sender.isSelected {
             sender.isSelected=false
+            contactsCheckBox.isSelected=false
+            imageCheckBox.isSelected=false
+            videoCheckBox.isSelected=false
+            documentCheckBox.isSelected=false
+            audioCheckBox.isSelected=false
         }else{
             sender.isSelected=true
+            contactsCheckBox.isSelected=true
+            imageCheckBox.isSelected=true
+            videoCheckBox.isSelected=true
+            documentCheckBox.isSelected=true
+            audioCheckBox.isSelected=true
+            
         }
+        
     }
     @IBAction func checkBoxImage(_ sender: UIButton) {
         if sender.isSelected {
             sender.isSelected=false
+            selectedAllCheckBox.isSelected=false
         }else{
             sender.isSelected=true
+            if (videoCheckBox.isSelected && documentCheckBox.isSelected && audioCheckBox.isSelected && contactsCheckBox.isSelected){
+                selectedAllCheckBox.isSelected=true
+            }
         }
     }
     
     @IBAction func chekBoxVideo(_ sender: UIButton) {
         if sender.isSelected {
             sender.isSelected=false
+            selectedAllCheckBox.isSelected=false
         }else{
             sender.isSelected=true
+            if (imageCheckBox.isSelected && documentCheckBox.isSelected && audioCheckBox.isSelected && contactsCheckBox.isSelected){
+                selectedAllCheckBox.isSelected=true
+            }
         }
     }
     
     @IBAction func checkBoxDocument(_ sender: UIButton) {
         if sender.isSelected {
             sender.isSelected=false
+            selectedAllCheckBox.isSelected=false
         }else{
             sender.isSelected=true
+            if (videoCheckBox.isSelected && imageCheckBox.isSelected && audioCheckBox.isSelected && contactsCheckBox.isSelected){
+                selectedAllCheckBox.isSelected=true
+            }
         }
     }
     
     @IBAction func checkBoxAudio(_ sender: UIButton) {
         if sender.isSelected {
             sender.isSelected=false
+            selectedAllCheckBox.isSelected=false
         }else{
             sender.isSelected=true
+            if (videoCheckBox.isSelected && documentCheckBox.isSelected && imageCheckBox.isSelected && contactsCheckBox.isSelected){
+                selectedAllCheckBox.isSelected=true
+            }
         }
     }
     
     @IBAction func checkBoxContacts(_ sender: UIButton) {
         if sender.isSelected {
             sender.isSelected=false
+            selectedAllCheckBox.isSelected=false
         }else{
             sender.isSelected=true
+            if (videoCheckBox.isSelected && documentCheckBox.isSelected && audioCheckBox.isSelected && imageCheckBox.isSelected){
+                selectedAllCheckBox.isSelected=true
+            }
         }
     }
     func selectFiles() {
-//        let types = UTType.types(tag: "json",
-//                                 tagClass: UTTagClass.filenameExtension,
-//                                 conformingTo: nil)
-//        let documentPickerController = UIDocumentPickerViewController(forOpeningContentTypes: types)
-
+        
+        
         let documentPickerController = UIDocumentPickerViewController(documentTypes: ["com.apple.iwork.pages.pages", "com.apple.iwork.numbers.numbers", "com.apple.iwork.keynote.key","public.image", "com.apple.application", "public.item", "public.content", "public.audiovisual-content", "public.movie", "public.audiovisual-content", "public.video", "public.audio", "public.text", "public.data", "public.zip-archive", "com.pkware.zip-archive", "public.composite-content"], in: .import)
         documentPickerController.delegate = self
         self.present(documentPickerController, animated: true, completion: nil)
@@ -134,6 +183,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     }
     func fetchAllVideos()
     {
+        
         DispatchQueue.global(qos: .userInitiated).async {
             //let albumName = "blah"
             let fetchOptions = PHFetchOptions()
@@ -142,19 +192,35 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             fetchOptions.predicate = NSPredicate(format: "mediaType = %d ", PHAssetMediaType.video.rawValue )
             
             let allVideo = PHAsset.fetchAssets(with: .video, options: fetchOptions)
+            print("all videos \(allVideo.count)")
             allVideo.enumerateObjects { (asset, index, bool) in
-                // videoAssets.append(asset)
-                let imageManager = PHCachingImageManager()
-                imageManager.requestAVAsset(forVideo: asset, options: nil, resultHandler: { (asset, audioMix, info) in
-                    if asset != nil {
-                        let avasset = asset as! AVURLAsset
-                        let urlVideo = avasset.url
-                        print(urlVideo)
+                asset.requestContentEditingInput(with: PHContentEditingInputRequestOptions(), completionHandler: { (contentEditingInput, dictInfo) in
+                    
+                    if let strURL = (contentEditingInput!.audiovisualAsset as? AVURLAsset)?.url.absoluteString
+                    {
+                        print("VIDEO URL: \(index)")
+                        let url = URL(string: strURL)
+                        
+                        do {
+                            print("VIDEO URL Inner: \(index)")
+                            let resources = try url?.resourceValues(forKeys:[.fileSizeKey])
+                            let name: NSString=url?.lastPathComponent as! NSString
+                            let fileSize = resources?.fileSize!
+                            let pathExtention = name.pathExtension
+                            
+                            
+                            print ("size \(String(describing: self.ImageList?[index].FileSize)) name \(String(describing: self.ImageList?[index].FileName)) extension \(String(describing: self.ImageList?[index].FileType))")
+                            
+                        } catch {
+                            print("Error: \(error)")
+                        }
                         
                     }
                 })
                 
+                
             }
+            
             DispatchQueue.main.async {
                 // Update UI
                 //                self.tableView.reloadData()
@@ -176,7 +242,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                     // Array containing all unified contacts from everywhere
                     contacts.append(contact)
                     
-                    print("\(contacts.count) all contects")
+                    print("\(contacts) all contects")
                 }
             }
             catch {
@@ -200,7 +266,31 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                     print("You Are Authrized To Access")
                     let fetchOptions = PHFetchOptions()
                     let allPhotos = PHAsset.fetchAssets(with: .image, options: fetchOptions)
-                    print("Found number of:  \(allPhotos.count) images")
+                    if allPhotos.count > 0 {
+                        
+                        for i in 0..<allPhotos.count {
+                            let asset = allPhotos.object(at: i)
+                            asset.requestContentEditingInput(with: PHContentEditingInputRequestOptions()) { (input, _) in
+                                let url = input?.fullSizeImageURL
+                                do {
+                                    let resources = try url?.resourceValues(forKeys:[.fileSizeKey])
+                                    let name: NSString=url?.lastPathComponent as! NSString
+                                    let fileSize = resources?.fileSize!
+                                    let pathExtention = name.pathExtension
+                                    self.ImageList?.insert(FileDetailsModel(FileName: name as String, FilePath: url, FileSize: fileSize, FileType: pathExtention), at: i)
+                                    print ("size \(String(describing: self.ImageList?[i].FileSize)) name \(String(describing: self.ImageList?[i].FileName)) extension \(self.ImageList?[i].FileType)")
+                                    
+                                } catch {
+                                    print("Error: \(error)")
+                                }
+                                print("url \(url!)")
+                            }
+                        }
+                        print("Found number of:  \(allPhotos.count) images")
+                    } else {
+                        print("no photos to display")
+                    }
+                    
                     
                 case .denied, .restricted:
                     print("Not allowed")
@@ -220,8 +310,6 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             }
         }
     }
-    
-    
     
     func makeCurveOfViews(buttonCurve:Float ,cornerRadius:Float,borderWidth:Float){
         buttonSent.layer.cornerRadius = CGFloat(buttonCurve)
@@ -246,8 +334,6 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         contectsView.layer.borderWidth = CGFloat(borderWidth)
         
     }
-    
-    
     
     func setFontSizeMultiScreen() {
         // iphone 5s,SE screen width 320

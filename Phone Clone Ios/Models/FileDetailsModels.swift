@@ -9,11 +9,11 @@ import Foundation
 class FileDetailsModel {
     
     var FileName: String?
-    var FilePath: String?
-    var FileSize: String?
+    var FilePath: URL?
+    var FileSize: Int?
     var FileType: String?
 
-    init(FileName: String? , FilePath: String?, FileSize: String?, FileType: String?) {
+    init(FileName: String? , FilePath: URL?, FileSize: Int?, FileType: String?) {
         self.FileName = FileName
         self.FilePath = FilePath
         self.FileSize = FileSize

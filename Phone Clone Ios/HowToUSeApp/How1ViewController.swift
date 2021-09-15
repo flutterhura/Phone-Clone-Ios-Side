@@ -9,6 +9,7 @@ import UIKit
 
 class How1ViewController: UIViewController {
 
+    @IBOutlet weak var nextButtonHow1: UIButton!
     @IBOutlet weak var newPhone: UILabel!
     @IBOutlet weak var newPhoneContent: UILabel!
     @IBOutlet weak var oldPhone: UILabel!
@@ -69,6 +70,7 @@ class How1ViewController: UIViewController {
         
         oldPhone.font = UIFont(name: oldPhone.font.fontName, size: CGFloat(OldNew))
         oldTextContext.font = UIFont(name: oldTextContext.font.fontName, size: CGFloat(OldNewContent))
+         nextButtonHow1.titleLabel?.font =  UIFont(name: "Helvetica", size: CGFloat(toolbar))
         
     }
     func hexStringToUIColor (hex:String) -> UIColor {
