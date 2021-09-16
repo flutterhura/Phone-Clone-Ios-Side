@@ -19,6 +19,8 @@ class FileDetailsModel {
         self.FileSize = FileSize
         self.FileType = FileType
     }
-    
+    func getPath() -> URL{
+        return self.FilePath!
+    }
     
 }

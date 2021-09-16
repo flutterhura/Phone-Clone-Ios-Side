@@ -47,6 +47,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     var AudioList : Array<FileDetailsModel>?
     var DocumnetList : Array<FileDetailsModel>?
     var ContactList : Array<FileDetailsModel>?
+    var documnetPathArray : Array<URL>?
     
     @IBOutlet weak var selectedAllCheckBox: UIButton!
     @IBOutlet weak var imageCheckBox: UIButton!
@@ -58,10 +59,10 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         super.viewDidLoad()
         
         setFontSizeMultiScreen()
-          //getPhotos()
+          getPhotos()
           getAllContects()
-          //fetchAllVideos()
-          //getAllMusic()
+         fetchAllVideos()
+          getAllMusic()
         // Do any additional setup after loading the view.
         
     }
@@ -145,7 +146,24 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             }
         }
     }
-    
+    func showToast(message : String, font: UIFont) {
+
+        let toastLabel = UILabel(frame: CGRect(x: self.view.frame.size.width/2 - 75, y: self.view.frame.size.height-100, width: 150, height: 35))
+        toastLabel.backgroundColor = UIColor.black.withAlphaComponent(0.6)
+        toastLabel.textColor = UIColor.white
+        toastLabel.font = font
+        toastLabel.textAlignment = .center;
+        toastLabel.text = message
+        toastLabel.alpha = 1.0
+        toastLabel.layer.cornerRadius = 10;
+        toastLabel.clipsToBounds  =  true
+        self.view.addSubview(toastLabel)
+        UIView.animate(withDuration: 4.0, delay: 0.1, options: .curveEaseOut, animations: {
+             toastLabel.alpha = 0.0
+        }, completion: {(isCompleted) in
+            toastLabel.removeFromSuperview()
+        })
+    }
     @IBAction func checkBoxContacts(_ sender: UIButton) {
         if sender.isSelected {
             sender.isSelected=false
@@ -164,11 +182,38 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         documentPickerController.delegate = self
         self.present(documentPickerController, animated: true, completion: nil)
     }
-    public func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        guard let myURL = urls.first else {
+    public func documentPicker(_ controller: UIDocumentPickerViewController,
+                               
+        didPickDocumentsAt urls: [URL]) {
+        if nil == self.DocumnetList {
+            self.DocumnetList = [FileDetailsModel]()       // << create if needed !!
+            }
+        if nil == self.documnetPathArray {
+            self.documnetPathArray  = [URL]()       // << create if needed !!
+            }
+        guard let url = urls.first else {
             return
         }
-        print("import result : \(myURL)")
+       
+        if (documnetPathArray!.contains(url)) {
+            self.showToast(message: "Already Picked", font: .systemFont(ofSize: 12.0))
+        }else{
+            do {
+                let resources = try url.resourceValues(forKeys:[.fileSizeKey])
+                let name: NSString=url.lastPathComponent as! NSString
+                let fileSize = resources.fileSize!
+                let pathExtention = name.pathExtension
+               
+                self.DocumnetList?.append(FileDetailsModel(FileName: name as String, FilePath: url, FileSize: fileSize, FileType: pathExtention))
+                self.documnetPathArray?.append(url)
+               
+                print ("picker size \(self.DocumnetList?.count)")
+                
+            } catch {
+                print("Error: \(error)")
+            }
+        }
+       
     }
     
     
