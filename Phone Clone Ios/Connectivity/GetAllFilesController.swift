@@ -39,7 +39,6 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     @IBOutlet weak var contactsCheckBox: UIButton!
     @IBOutlet weak var documentCheckBox: UIButton!
     
-    @IBOutlet weak var GoBackImageView: UIImageView!
     var images = [UIImage]()
     
     var ImageList : Array<FileDetailsModel>?
@@ -59,10 +58,10 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         super.viewDidLoad()
         
         setFontSizeMultiScreen()
-          getPhotos()
-          getAllContects()
-         fetchAllVideos()
-          getAllMusic()
+        getPhotos()
+        getAllContects()
+        fetchAllVideos()
+        getAllMusic()
         // Do any additional setup after loading the view.
         
     }
@@ -75,6 +74,9 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         }else{
             print("no music present")
         }
+    }
+    @IBAction func ArrowGoBack(_ sender: UIButton) {
+        dismiss(animated: true)
     }
     @IBAction func documnetsUploadButton(_ sender: UIButton) {
         selectFiles()
@@ -147,7 +149,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         }
     }
     func showToast(message : String, font: UIFont) {
-
+        
         let toastLabel = UILabel(frame: CGRect(x: self.view.frame.size.width/2 - 75, y: self.view.frame.size.height-100, width: 150, height: 35))
         toastLabel.backgroundColor = UIColor.black.withAlphaComponent(0.6)
         toastLabel.textColor = UIColor.white
@@ -159,7 +161,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         toastLabel.clipsToBounds  =  true
         self.view.addSubview(toastLabel)
         UIView.animate(withDuration: 4.0, delay: 0.1, options: .curveEaseOut, animations: {
-             toastLabel.alpha = 0.0
+            toastLabel.alpha = 0.0
         }, completion: {(isCompleted) in
             toastLabel.removeFromSuperview()
         })
@@ -184,17 +186,17 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     }
     public func documentPicker(_ controller: UIDocumentPickerViewController,
                                
-        didPickDocumentsAt urls: [URL]) {
+                               didPickDocumentsAt urls: [URL]) {
         if nil == self.DocumnetList {
             self.DocumnetList = [FileDetailsModel]()       // << create if needed !!
-            }
+        }
         if nil == self.documnetPathArray {
             self.documnetPathArray  = [URL]()       // << create if needed !!
-            }
+        }
         guard let url = urls.first else {
             return
         }
-       
+        
         if (documnetPathArray!.contains(url)) {
             self.showToast(message: "Already Picked", font: .systemFont(ofSize: 12.0))
         }else{
@@ -203,17 +205,17 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                 let name: NSString=url.lastPathComponent as! NSString
                 let fileSize = resources.fileSize!
                 let pathExtention = name.pathExtension
-               
+                
                 self.DocumnetList?.append(FileDetailsModel(FileName: name as String, FilePath: url, FileSize: fileSize, FileType: pathExtention))
                 self.documnetPathArray?.append(url)
-               
+                
                 print ("picker size \(self.DocumnetList?.count)")
                 
             } catch {
                 print("Error: \(error)")
             }
         }
-       
+        
     }
     
     
@@ -227,11 +229,12 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         print("view was cancelled")
         //        dismiss(animated: true, completion: nil)
     }
+    
     func fetchAllVideos()
     {
         if nil == self.VideoList {
             self.VideoList = [FileDetailsModel]()       // << create if needed !!
-            }
+        }
         DispatchQueue.global(qos: .userInitiated).async {
             //let albumName = "blah"
             let fetchOptions = PHFetchOptions()
@@ -246,7 +249,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                     
                     if let strURL = (contentEditingInput!.audiovisualAsset as? AVURLAsset)?.url.absoluteString
                     {
-                     
+                        
                         let url = URL(string: strURL)
                         
                         do {
@@ -281,34 +284,28 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             let contactStore = CNContactStore()
             var contacts = [CNContact]()
             let keys = [
-                    CNContactFormatter.descriptorForRequiredKeys(for: .fullName),
-                            CNContactPhoneNumbersKey,
-                            CNContactEmailAddressesKey
-                    ] as [Any]
+                CNContactFormatter.descriptorForRequiredKeys(for: .fullName),
+                CNContactPhoneNumbersKey,
+                CNContactEmailAddressesKey
+            ] as [Any]
             let request = CNContactFetchRequest(keysToFetch: keys as! [CNKeyDescriptor])
             do {
                 try contactStore.enumerateContacts(with: request){
-                            (contact, stop) in
-                   
-                        for phoneNumber in contact.phoneNumbers {
-                            let lo = contact.phoneNumbers
-                            if let number = phoneNumber.value as? CNPhoneNumber, let label = phoneNumber.label {
-                                let localizedLabel = CNLabeledValue<CNPhoneNumber>.localizedString(forLabel: label)
-                                print("\(contact.givenName) \(contact.familyName) tel:\(localizedLabel) -- \(number.stringValue), email: \(contact.emailAddresses)")
-                                break
-                            }
-                            
-                        }
+                    (contact, stop) in
                     
+                    for phoneNumber in contact.phoneNumbers {
+                        let lo = contact.phoneNumbers
+                        if let number = phoneNumber.value as? CNPhoneNumber, let label = phoneNumber.label {
+                            let localizedLabel = CNLabeledValue<CNPhoneNumber>.localizedString(forLabel: label)
+                            print("\(contact.givenName) \(contact.familyName) tel:\(localizedLabel) -- \(number.stringValue), email: \(contact.emailAddresses)")
+                            break
+                        }
+                    }
                 }
             }
             catch {
                 print("unable to fetch contacts")
             }
-
-              
-            
-            
             // Perform task
             DispatchQueue.main.async {
                 // Update UI
@@ -322,7 +319,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     func getPhotos() {
         if nil == self.ImageList {
             self.ImageList = [FileDetailsModel]()       // << create if needed !!
-            }
+        }
         DispatchQueue.global(qos: .userInitiated).async {
             PHPhotoLibrary.requestAuthorization { (status) in
                 switch status {
@@ -333,7 +330,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                     if allPhotos.count > 0 {
                         
                         for i in 0..<allPhotos.count {
-                           
+                            
                             let asset = allPhotos.object(at: i)
                             asset.requestContentEditingInput(with: PHContentEditingInputRequestOptions()) { (input, _) in
                                 let url = input?.fullSizeImageURL
@@ -342,16 +339,16 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                                     let name: NSString=url?.lastPathComponent as! NSString
                                     let fileSize = resources?.fileSize!
                                     let pathExtention = name.pathExtension
-                                   
+                                    
                                     self.ImageList?.append(FileDetailsModel(FileName: name as String, FilePath: url, FileSize: fileSize, FileType: pathExtention))
-                                 
-                                                                                
+                                    
+                                    
                                     print ("size \(self.ImageList?.count)")
                                     
                                 } catch {
                                     print("Error: \(error)")
                                 }
-                              
+                                
                             }
                         }
                         print("Found number of:  \(allPhotos.count) images")
@@ -560,13 +557,4 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             alpha: CGFloat(1.0)
         )
     }
-    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        if let touch = touches.first
-        {
-            if touch.view==GoBackImageView{
-                self.dismiss(animated: true)
-            }
-        }
-    }
-    
 }
