@@ -1,0 +1,6 @@
+framework module Pods_Phone_Clone_IosTests {
+  umbrella header "Pods-Phone Clone IosTests-umbrella.h"
+
+  export *
+  module * { export * }
+}
