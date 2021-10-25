@@ -249,43 +249,21 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                 else {
                     print("Connected else part")
                     // sleeo the thread for 3 secound so the socket is making connection succusfully
-             sleep(3)
+                    sleep(3)
                     print(self.getWiFiSsid())
                     if self.getWiFiSsid() == SSIDname {
                         
                         self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
                     }
                     
-         
+                    
                     
                 }
             })
-         
-        
-//            NEHotspotConfigurationManager.shared.apply(configuration) { (error) in
-//                if error != nil {
-//                    if error?.localizedDescription == "already associated."
-//                    {
-//                        print("Connected")
-//                        self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
-//                    }
-//                    else{
-//                        print("No Connected")
-//                    }
-//                }
-//                else {
-//                    print("Connected else part")
-//                    // sleeo the thread for 3 secound so the socket is making connection succusfully
-//                    sleep(3)
-//                    self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
-//
-//
-//                }
-//            }
-//
+            
         }
         let qOp = OperationQueue()
         qOp.addOperation(qrCodeBackGround)
     }
-   
+    
 }

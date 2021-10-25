@@ -336,8 +336,9 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                                 let url = input?.fullSizeImageURL
                                 do {
                                     let resources = try url?.resourceValues(forKeys:[.fileSizeKey])
-                                    let name: NSString=url?.lastPathComponent as! NSString
                                     let fileSize = resources?.fileSize!
+                                    let name: NSString=url?.lastPathComponent as! NSString
+                                  
                                     let pathExtention = name.pathExtension
                                     
                                     self.ImageList?.append(FileDetailsModel(FileName: name as String, FilePath: url, FileSize: fileSize, FileType: pathExtention))
