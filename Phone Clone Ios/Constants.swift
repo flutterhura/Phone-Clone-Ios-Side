@@ -20,8 +20,10 @@ class Constants{
     static let fileRecivingTypeImage : UInt8 = 11
     static let fileRecivingTypeVideo : UInt8 = 12
     static let fileRecivingTypeAudio : UInt8 = 13
+    static let fileRecivingTypeDocuments : UInt8 = 14
     
     static let imageFolder : String = "Images"
     static let videoFolder : String = "Videos"
     static let audioFolder : String = "Audios"
+    static let documentsFolder : String = "Documents"
 }
