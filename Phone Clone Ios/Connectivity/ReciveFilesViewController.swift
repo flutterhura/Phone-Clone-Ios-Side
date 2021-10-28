@@ -20,7 +20,7 @@ class ReciveFilesViewController: UIViewController {
     var phoneUsedStorage: Int64 = 0
     var currentConnectedIp: String?
     var endOfFile = false
-    
+    var folderUrl : URL?
     //variables of lissning service
     let bonjourBrowser = NetServiceBrowser()
     var discoveredService: NetService?
@@ -35,13 +35,12 @@ class ReciveFilesViewController: UIViewController {
     var fileURL : URL?
     var fileInputStream :InputStream?
     var fileOutputStream :OutputStream?
-    var inComingImageType :String?
+    var inComingFileType :String?
     var sizeOfCommingData:Int64 = 0
-    
     @IBOutlet weak var totalData: UILabel!
     var fileCorrepted = true
     
-    
+    var fileStatus = 0
     override func viewDidLoad() {
         super.viewDidLoad()
         self.startDiscoveryingNsd()
@@ -85,8 +84,6 @@ class ReciveFilesViewController: UIViewController {
         }
         makingConection.start()
     }
-    
-    
     func startDiscoveryingNsd() {
         let startingNsd = BlockOperation()
         startingNsd.addExecutionBlock {
@@ -115,7 +112,6 @@ class ReciveFilesViewController: UIViewController {
         }
         print(resultSize)
     }
-    
 }
 
 extension ReciveFilesViewController: NetServiceBrowserDelegate, NetServiceDelegate {
@@ -158,29 +154,72 @@ extension ReciveFilesViewController: NetServiceBrowserDelegate, NetServiceDelega
     }
     
 }
-
 extension ReciveFilesViewController : StreamDelegate {
-    //    var count = 0
-    func writeToFile(data: Data, fileName: String,folderName:String){
-        
-        // here we are geting the folder name and its path to save further in the folder
-        
+    
+    func makeFolderTree(mainFolder : String) ->URL {
+        var filePath = fileMetaData![3].components(separatedBy: "/")
+        var count = 4
+        var folderPath :URL?
         let fileManager = FileManager.default
         let documentsFolder = try! fileManager.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
-        let folderURL = documentsFolder.appendingPathComponent(folderName)
-        let folderExists = (try? folderURL.checkResourceIsReachable()) ?? false
+        var folderURL = documentsFolder.appendingPathComponent(mainFolder)
+        var folderExists = (try? folderURL.checkResourceIsReachable()) ?? false
         do {
-            //
-            if !folderExists {
-                try fileManager.createDirectory(at: folderURL, withIntermediateDirectories: false)
+          if !folderExists {
+            try fileManager.createDirectory(at: folderURL, withIntermediateDirectories: false)
+            while true {
+              if count == filePath.count - 2 {
+                folderURL.appendPathComponent(filePath[count])
+                folderExists = (try? folderURL.checkResourceIsReachable()) ?? false
+                if !folderExists {
+                  try fileManager.createDirectory(at: folderURL, withIntermediateDirectories: false)
+                }
+                break
+              }else{
+                folderURL.appendPathComponent(filePath[count])
+                folderExists = (try? folderURL.checkResourceIsReachable()) ?? false
+                if !folderExists {
+                  try fileManager.createDirectory(at: folderURL, withIntermediateDirectories: false)
+                }
+              }
+              count += 1
             }
+          }else{
+            while true {
+              if count == filePath.count - 2 {
+                folderURL.appendPathComponent(filePath[count])
+                folderExists = (try? folderURL.checkResourceIsReachable()) ?? false
+                if !folderExists {
+                  try fileManager.createDirectory(at: folderURL, withIntermediateDirectories: false)
+                }
+                break
+              }else{
+                folderURL.appendPathComponent(filePath[count])
+                folderExists = (try? folderURL.checkResourceIsReachable()) ?? false
+                if !folderExists {
+                  try fileManager.createDirectory(at: folderURL, withIntermediateDirectories: false)
+                }
+              }
+              count += 1
+            }
+          }
+        }
+        catch let error{
+          print(error)
+        }
+        return folderURL
+      }
+    
+    func writeToFile(data: Data, fileName: String,folderURL:URL){
+        // here we are geting the folder name and its path to save further in the folder
+        
             fileURL = folderURL.appendingPathComponent(fileName)
             if FileManager.default.fileExists(atPath: fileURL!.path) {
                 if let fileHandle = FileHandle(forWritingAtPath: fileURL!.path) {
                     //  seekToEndOfFile, writes data at the last of file(appends not override)
                     fileHandle.seekToEndOfFile()
                     fileHandle.write(data)
-                    fileHandle.closeFile()
+                     fileHandle.closeFile()
                     print("close here")
                     print("write")
                 }
@@ -199,19 +238,12 @@ extension ReciveFilesViewController : StreamDelegate {
                 }
             }
             
-        } catch { print(error) }
-        // get path of directory
-        //        guard let directory = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).last else {
-        //            return
-        //        }
-        // create file url
-        //        let fileurl =  dataPath.appendingPathComponent(fileName)
-        // if file exists then write data
+        
+        
         
     }
     func stream(_ aStream: Stream, handle eventCode: Stream.Event)
     {
-        
         print("we are in delegate method")
         print("EventCode = \(eventCode)")
         switch (eventCode)
@@ -219,13 +251,10 @@ extension ReciveFilesViewController : StreamDelegate {
         case Stream.Event.openCompleted:
             if(aStream == self.outputstreamSocket)
             {
-                
                 self.bonjourBrowser.stop()
                 print("msg output:OutPutStream opened")
-                
             }
             if aStream === self.fileOutputStream {
-                
                 self.bonjourBrowser.stop()
                 print("file output:OutPutStream opened")
             }
@@ -267,10 +296,8 @@ extension ReciveFilesViewController : StreamDelegate {
                 self.metaDataRecives = false
                 totalData.text = "reviced files \(numberOfFilesRecived)"
                 print("numberOfFilesRecived = \(numberOfFilesRecived)")
-                
             }
             if aStream === self.inputstreamSocket{
-                
                 
             }
             break
@@ -300,25 +327,23 @@ extension ReciveFilesViewController : StreamDelegate {
                             switch mybytes {
                             case Constants.fileRecivingTypeImage:
                                 print("image")
-                                self.inComingImageType = Constants.imageFolder
+                                self.inComingFileType = Constants.imageFolder
                                 break
                             case Constants.fileRecivingTypeDocuments:
                                 print("document")
-                                self.inComingImageType = Constants.documentsFolder
+                                self.inComingFileType = Constants.documentsFolder
                                 break
                             case Constants.fileRecivingTypeVideo:
                                 print("video")
-                                self.inComingImageType = Constants.videoFolder
+                                self.inComingFileType = Constants.videoFolder
                                 break
                             case Constants.fileRecivingTypeAudio:
                                 print("audio")
-                                self.inComingImageType = Constants.audioFolder
+                                self.inComingFileType = Constants.audioFolder
                                 break
                             case Constants.androidTotalStorageType:
                                 self.sizeOfCommingData = resolveLong()
-                                
                                 if self.phoneUsedStorage > self.sizeOfCommingData {
-                                    
                                     print("totalStorage \(self.sizeOfCommingData) avalable space \(self.phoneUsedStorage)")
                                     
                                     self.sentMsgToAndroid(type: Constants.totalStorageOfIos, size: self.phoneUsedStorage)
@@ -326,11 +351,9 @@ extension ReciveFilesViewController : StreamDelegate {
                                 else {
                                     self.sentMsgToAndroid(type: Constants.totalStorageOfIos, size: self.phoneUsedStorage)
                                     print("no data is not able to transfering")
-                                    
                                 }
                                 break
                             case Constants.FilePathIsComming:
-                                
                                 let bufferMeta = [UInt8](repeating: 0, count: 1)
                                 var getData : Data = Data(_: bufferMeta)
                                 getData = self.GetAllResolvedMetaData(inputStream: fileInputStream!)
@@ -364,71 +387,14 @@ extension ReciveFilesViewController : StreamDelegate {
                                 fileInputStream!.open()
                                 fileInputStream?.delegate = self as? StreamDelegate
                                 fileOutputStream?.delegate = self as? StreamDelegate
-                                
-                                break
-                                
-                            case 11:
-                                var outerLoopString:Bool = true
-                                var asciCodeList:Array<Int32> = [Int32]()
-                                var check:Int32
-                                while outerLoopString {
-                                    var bufferString = [UInt8](repeating: 0, count: 2)
-                                    if let lengthString = self.inputstreamSocket?.read(&bufferString, maxLength:2){
-                                        if lengthString > 0 {
-                                            
-                                            let dataString = Data(bytes: bufferString)
-                                            for bytesString in dataString {
-                                                check = Int32(bytesString)
-                                                print("\(bytesString) string bytes")
-                                                if(check == 48){
-                                                    outerLoopString = false
-                                                    print("here")
-                                                    break
-                                                }else if check != 0 {
-                                                    asciCodeList.append(check)
-                                                }
-                                            }
-                                            var msgFromUser = ""
-                                            if(!outerLoopString){
-                                                print(asciCodeList.count)
-                                                for asci in asciCodeList {
-                                                    let s = String(UnicodeScalar(UInt32(asci))!)
-                                                    print("\(s) main asci")
-                                                    msgFromUser = msgFromUser+s
-                                                    print("\(msgFromUser) main thing")
-                                                    //                                                    self.RecivedMsg.text = msgFromUser
-                                                }
-                                                print("sum of number")
-                                                break;
-                                            }                                            }
-                                    }
-                                }
-                                print("case1")
-                                break
-                            case 2:
-                                let intergerData = resolveInt()
-                                print(intergerData)
-                                break
-                            case 3:
-                                
-                                print("case1")
-                                break
-                            case 40:
-                                print("in the case 40 msg from android \(self.counterDelegate)")
                                 break
                             default:
                                 print("default")
                             }
-                            
-                            
                         }
                         
                     }
                 }
-                
-                
-                
-                
             }
             if aStream === self.fileOutputStream {
                 print("file outputstrem have data")
@@ -439,7 +405,6 @@ extension ReciveFilesViewController : StreamDelegate {
                     while self.fileInputStream!.hasBytesAvailable {
                         var lengthOfFile = 0
                         var buffer = [UInt8](repeating: 0, count: countOfBytes) //this breaks the bytes into groups of 4 bytes each
-                        
                         let getBytes = BlockOperation()
                         getBytes.qualityOfService = .utility
                         getBytes.addExecutionBlock {
@@ -451,25 +416,32 @@ extension ReciveFilesViewController : StreamDelegate {
                         writeFile.addExecutionBlock {
                             print("in the write")
                             if(lengthOfFile > 0){
-                                self.counterDelegate += 1
-                                print("\(self.counterDelegate) bytes name \(self.inComingImageType)")
                                 var dataa:Data
                                 if(lengthOfFile < countOfBytes){
                                     dataa = Data(bytes: buffer.dropLast(countOfBytes-lengthOfFile))
-                                    self.writeToFile(data: dataa, fileName: self.fileMetaData![1],folderName : self.inComingImageType!)
+                                   
                                     print("count \(dataa.count)")
                                 }else{
                                     dataa = Data(bytes: buffer)
-                                    self.writeToFile(data: dataa, fileName: self.fileMetaData![1],folderName : self.inComingImageType!)
-                                }
                                 
+                                }
+                             
+                                if self.counterDelegate == 0 {
+                                    self.folderUrl = self.makeFolderTree(mainFolder: self.inComingFileType!)
+                                    self.writeToFile(data: dataa, fileName: self.fileMetaData![1],folderURL: self.folderUrl!)
+                                }else{
+        
+                                    self.writeToFile(data: dataa, fileName: self.fileMetaData![1],folderURL: self.folderUrl!)
+                                }
+                                self.counterDelegate += 1
+                                print("\(self.counterDelegate) bytes name \(self.inComingFileType)")
+                             
                             } else if lengthOfFile < 0{
                                 print("error")
                             }else if lengthOfFile == 0 {
                                 self.endOfFile = true
                                 print("End Of File")
                             }
-                            
                         }
                         let runTask = OperationQueue()
                         runTask.maxConcurrentOperationCount = 1
@@ -480,9 +452,7 @@ extension ReciveFilesViewController : StreamDelegate {
                                 do{
                                     let resources = try self.fileURL?.resourceValues(forKeys:[.fileSizeKey])
                                     let fileSize = resources?.fileSize!
-                                    
                                     if !self.fileMetaData!.isEmpty {
-                                        
                                         let incommingFile :Int = Int(self.fileMetaData![2])!
                                         print("incoming \(incommingFile) file \(fileSize) ")
                                         if  incommingFile == fileSize {
@@ -504,10 +474,7 @@ extension ReciveFilesViewController : StreamDelegate {
                                 }
                             })
                     }
-                    
-                    
                     print("loop completed \(endOfFile)")
-                    
                 }
                 else {
                     var buffer = [UInt8](repeating: 0, count: 1) //this breaks the bytes into groups of 4 bytes each
@@ -568,48 +535,6 @@ extension ReciveFilesViewController : StreamDelegate {
         print("long \(number)")
         return number
     }
-    
-    func GetAllResolvedCharectors()  -> String{
-        var outerLoopString:Bool = true
-        var asciCodeList:Array<Int32> = [Int32]()
-        var check:Int32
-        while outerLoopString {
-            var bufferString = [UInt8](repeating: 0, count: 2)
-            if let lengthString = self.inputstreamSocket?.read(&bufferString, maxLength:2){
-                if lengthString > 0 {
-                    let dataString = Data(bytes: bufferString)
-                    for bytesString in dataString {
-                        check = Int32(bytesString)
-                        print("\(bytesString) string bytes")
-                        // 48 is terminting number sent zero in java side
-                        if check != 0 {
-                            asciCodeList.append(check)
-                        }else {
-                            outerLoopString = false
-                            print("here")
-                            break
-                        }
-                    }
-                    var msgFromUser = ""
-                    if(!outerLoopString){
-                        print(asciCodeList.count)
-                        for asci in asciCodeList {
-                            let s = String(UnicodeScalar(UInt32(asci))!)
-                            print("\(s) main asci")
-                            msgFromUser = msgFromUser + s
-                        }
-                        return msgFromUser
-                        break;
-                    }
-                    
-                }else {print("working break")
-                    break
-                }
-            }else{print("terminating")}
-        }
-        return "''"
-    }
-    
     func GetAllResolvedMetaData( inputStream : InputStream)  -> Data{
         var bufferString = [UInt8](repeating: 0, count: 1)
         var dataString:Data = Data(_: bufferString)
@@ -630,80 +555,6 @@ extension ReciveFilesViewController : StreamDelegate {
         }
         return dataString
     }
-    
-    
-    func FileStream()  {
-        var loop = true
-        while loop {
-            if metaDataRecives {
-                sleep(2)
-                while self.fileInputStream!.hasBytesAvailable {
-                    var lengthOfFile = 0
-                    var buffer = [UInt8](repeating: 0, count: 2048) //this breaks the bytes into groups of 4 bytes each
-                    let getBytes = BlockOperation()
-                    getBytes.qualityOfService = .utility
-                    getBytes.addExecutionBlock {
-                        print("in the get part")
-                        lengthOfFile = (self.fileInputStream?.read(&buffer, maxLength:2048))!
-                    }
-                    let writeFile = BlockOperation()
-                    writeFile.qualityOfService = .utility
-                    writeFile.addExecutionBlock {
-                        print("in the write")
-                        if(lengthOfFile > 0){
-                            self.counterDelegate += 1
-                            print("\(self.counterDelegate) bytes")
-                            let dataa = Data(bytes: buffer)
-                            self.writeToFile(data: dataa, fileName: self.fileMetaData![1],folderName: "Images")
-                        }
-                        
-                    }
-                    let runTask = OperationQueue()
-                    runTask.maxConcurrentOperationCount = 1
-                    runTask.addOperations([getBytes,writeFile], waitUntilFinished: true)
-                }
-                self.fileMetaData?.removeAll()
-                print("loop terminating \(self.fileMetaData)")
-                
-                self.metaDataRecives = false
-                loop = false
-                
-            }
-            else {
-                var buffer = [UInt8](repeating: 0, count: 1) //this breaks the bytes into groups of 4 bytes each
-                let length = fileInputStream?.read(&buffer, maxLength:1)
-                let dataa = Data(_: buffer)
-                for mybytes in dataa {
-                    print(mybytes)
-                    switch mybytes {
-                    case Constants.FileMetaData:
-                        print("in the else part")
-                        let bufferMeta = [UInt8](repeating: 0, count: 1)
-                        var getData : Data = Data(_: bufferMeta)
-                        
-                        getData = self.GetAllResolvedMetaData(inputStream: fileInputStream!)
-                        
-                        var msg : String = ""
-                        for bytes in getData{
-                            if bytes != 0{
-                                msg = msg + String(UnicodeScalar(UInt32(bytes))!)
-                            }
-                        }
-                        fileMetaData = msg.components(separatedBy: ":")
-                        metaDataRecives = true
-                        print(fileMetaData)
-                        break
-                    default:
-                        print("default")
-                    }
-                }
-                
-            }
-            
-        }
-        
-    }
-    
 }
 
 extension UIDevice {
