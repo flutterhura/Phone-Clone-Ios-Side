@@ -39,8 +39,10 @@ class ReciveFilesViewController: UIViewController {
     var sizeOfCommingData:Int64 = 0
     @IBOutlet weak var totalData: UILabel!
     var fileCorrepted = true
-    
+    var portFile : Int32?
     var fileStatus = 0
+    
+    var fileConnectionRequest = 0
     override func viewDidLoad() {
         super.viewDidLoad()
         self.startDiscoveryingNsd()
@@ -83,6 +85,17 @@ class ReciveFilesViewController: UIViewController {
             
         }
         makingConection.start()
+    }
+    func MakeFileSocketConnection(){
+        self.fileConnectionRequest += 1
+        Stream.getStreamsToHost(withName: currentConnectedIp!, port: Int(portFile!), inputStream: &fileInputStream, outputStream: &fileOutputStream)
+        fileOutputStream!.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
+        fileOutputStream!.open()
+        fileInputStream!.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
+        fileInputStream!.open()
+        fileInputStream?.delegate = self as? StreamDelegate
+        fileOutputStream?.delegate = self as? StreamDelegate
+        
     }
     func startDiscoveryingNsd() {
         let startingNsd = BlockOperation()
@@ -158,16 +171,23 @@ extension ReciveFilesViewController : StreamDelegate {
     
     func makeFolderTree(mainFolder : String) ->URL {
         var filePath = fileMetaData![3].components(separatedBy: "/")
+      print("file path \(filePath)")
         var count = 4
         var folderPath :URL?
         let fileManager = FileManager.default
         let documentsFolder = try! fileManager.url(for: .documentDirectory, in: .userDomainMask, appropriateFor: nil, create: false)
         var folderURL = documentsFolder.appendingPathComponent(mainFolder)
+        print("main folder \(mainFolder)")
+        
         var folderExists = (try? folderURL.checkResourceIsReachable()) ?? false
         do {
           if !folderExists {
             try fileManager.createDirectory(at: folderURL, withIntermediateDirectories: false)
             while true {
+                if filePath.count == 5 {
+                    break
+                }
+                    print("else count \(count) pathLenth \(filePath.count)")
               if count == filePath.count - 2 {
                 folderURL.appendPathComponent(filePath[count])
                 folderExists = (try? folderURL.checkResourceIsReachable()) ?? false
@@ -186,6 +206,10 @@ extension ReciveFilesViewController : StreamDelegate {
             }
           }else{
             while true {
+                print("else count \(count) pathLenth \(filePath.count)")
+                if filePath.count == 5 {
+                    break
+                }
               if count == filePath.count - 2 {
                 folderURL.appendPathComponent(filePath[count])
                 folderExists = (try? folderURL.checkResourceIsReachable()) ?? false
@@ -273,8 +297,13 @@ extension ReciveFilesViewController : StreamDelegate {
                     self.MakeCommunicationWithAndroid(ip: self.host!, portshost: self.port!)
                 }
             }
-            if aStream === self.fileOutputStream {
-                
+            if aStream === self.fileInputStream {
+//                print("error occure on the file socket")
+//                if self.fileConnectionRequest < 3{
+//                    print("ip \(self.host!) port \(self.port!)")
+//                    print("connection request \(self.connectionRequest)")
+//                    self.MakeFileSocketConnection()
+//                }
             }
             print("Input : Error Occurred\n")
             break
@@ -377,16 +406,10 @@ extension ReciveFilesViewController : StreamDelegate {
                                 self.fileCorrepted = true
                                 self.endOfFile = false
                                 print("in the case 10")
-                                let port = resolveInt()
-                                print(port)
+                                self.portFile = resolveInt()
+                                print(portFile)
                                 print(currentConnectedIp!)
-                                Stream.getStreamsToHost(withName: currentConnectedIp!, port: Int(port), inputStream: &fileInputStream, outputStream: &fileOutputStream)
-                                fileOutputStream!.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
-                                fileOutputStream!.open()
-                                fileInputStream!.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
-                                fileInputStream!.open()
-                                fileInputStream?.delegate = self as? StreamDelegate
-                                fileOutputStream?.delegate = self as? StreamDelegate
+                                MakeFileSocketConnection()
                                 break
                             default:
                                 print("default")
@@ -400,9 +423,9 @@ extension ReciveFilesViewController : StreamDelegate {
                 print("file outputstrem have data")
             }
             if aStream === self.fileInputStream {
-                let countOfBytes = 1024
+                let countOfBytes = 4096
                 if metaDataRecives {
-                    while self.fileInputStream!.hasBytesAvailable {
+                 
                         var lengthOfFile = 0
                         var buffer = [UInt8](repeating: 0, count: countOfBytes) //this breaks the bytes into groups of 4 bytes each
                         let getBytes = BlockOperation()
@@ -450,15 +473,26 @@ extension ReciveFilesViewController : StreamDelegate {
                             {
                                 buffer.removeAll()
                                 do{
-                                    let resources = try self.fileURL?.resourceValues(forKeys:[.fileSizeKey])
-                                    let fileSize = resources?.fileSize!
+                                  
                                     if !self.fileMetaData!.isEmpty {
+                                        let resources = try self.fileURL?.resourceValues(forKeys:[.fileSizeKey])
+                                        let fileSize = resources?.fileSize!
                                         let incommingFile :Int = Int(self.fileMetaData![2])!
                                         print("incoming \(incommingFile) file \(fileSize) ")
                                         if  incommingFile == fileSize {
                                             self.fileCorrepted = false
                                             runTask.cancelAllOperations()
                                             print("File Recived")
+                                            self.numberOfFilesRecived+=1
+                                            print("file = endEncountered mean socket input is closed\n")
+                                            print("file = endEncountered mean socket input is closed\n")
+                                            self.fileMetaData?.removeAll()
+                                            self.metaDataRecives = false
+                                            DispatchQueue.main.async {
+                                                self.totalData.text = "reviced files \(self.numberOfFilesRecived)"
+                                            }
+                                           
+                                            print("numberOfFilesRecived = \(self.numberOfFilesRecived)")
                                             var type :Int8 = 5
                                             withUnsafePointer(to: type) {
                                                 let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
@@ -473,7 +507,7 @@ extension ReciveFilesViewController : StreamDelegate {
                                     print("error \(error)")
                                 }
                             })
-                    }
+                    
                     print("loop completed \(endOfFile)")
                 }
                 else {
@@ -522,6 +556,7 @@ extension ReciveFilesViewController : StreamDelegate {
         })
         print("integer \(number)")
         return number
+    
     }
     func resolveLong() -> Int64 {
         
