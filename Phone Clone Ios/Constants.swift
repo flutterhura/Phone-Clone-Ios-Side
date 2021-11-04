@@ -10,6 +10,8 @@ class Constants{
     static let FileMetaData : UInt8 = 3
     static let FilePathIsComming : UInt8 = 4
     static let FileRecived : Int8 = 5
+    static let numberOfFiles : UInt8 = 6
+    static let complete : UInt8 = 7
     static let FileIsComming : UInt8 = 10
     
     static let serviceName : String = "phoneClone"

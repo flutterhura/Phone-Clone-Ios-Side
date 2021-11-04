@@ -9,6 +9,7 @@ import UIKit
 
 class How1ViewController: UIViewController {
 
+   
     @IBOutlet weak var nextButtonHow1: UIButton!
     @IBOutlet weak var newPhone: UILabel!
     @IBOutlet weak var newPhoneContent: UILabel!
@@ -18,18 +19,22 @@ class How1ViewController: UIViewController {
     @IBOutlet weak var NewPhoneView: UIView!
     @IBOutlet weak var OldView: UIView!
     
+    @IBOutlet weak var testing: SemiCircleProgress!
     override func viewDidLoad() {
         super.viewDidLoad()
-        ScreenSizesAll()        // Do any additional setup after loading the view.
+        // worki9ng on the progress bar
+                ScreenSizesAll()        // Do any additional setup after loading the view.
     }
     
-
+  
+    
     @IBAction func backButtonHow1(_ sender: UIButton) {
         performSegue(withIdentifier: "how1ToView", sender: self)
     }
     @IBAction func NextButton(_ sender: Any) {
         performSegue(withIdentifier: "how1ToHow2", sender: self)
     }
+   
     func ScreenSizesAll() {
         // iphone 5s,SE screen width 320
         if (self.view.frame.width == 320) {

@@ -12,6 +12,7 @@
 		462CC0CC271A9DF000A905F6 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462CC0CB271A9DF000A905F6 /* Constants.swift */; };
 		462CC0CE271AA92B00A905F6 /* ReciveFilesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462CC0CD271AA92B00A905F6 /* ReciveFilesViewController.swift */; };
 		462CD61126EB66B5000F9EEA /* QrCodeScannerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */; };
+		4637BFC9272BD8EB00977F50 /* DoneController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4637BFC8272BD8EB00977F50 /* DoneController.swift */; };
 		4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */; };
 		4642019A26E8DBD90003E635 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 4642019926E8DBD90003E635 /* Lottie */; };
 		4642019D26E8DD350003E635 /* home_screen.json in Resources */ = {isa = PBXBuildFile; fileRef = 4642019C26E8DD350003E635 /* home_screen.json */; };
@@ -47,6 +48,8 @@
 		46725D3126E360A70073768F /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1F26E360A70073768F /* Poppins-Italic.ttf */; };
 		46725D3226E360A70073768F /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */; };
 		46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */; };
+		46F507EA272D339000DA1402 /* SemiCircleProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46F507E9272D339000DA1402 /* SemiCircleProgress.swift */; };
+		46F507EC272FCD3A00DA1402 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46F507EB272FCD3A00DA1402 /* Utils.swift */; };
 		FC32EED58C3AE96DAE55768F /* Pods_Phone_Clone_Ios_Phone_Clone_IosUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D381523162C1F3AF73622C39 /* Pods_Phone_Clone_Ios_Phone_Clone_IosUITests.framework */; };
 /* End PBXBuildFile section */
 
@@ -75,6 +78,7 @@
 		462CC0CB271A9DF000A905F6 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		462CC0CD271AA92B00A905F6 /* ReciveFilesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReciveFilesViewController.swift; sourceTree = "<group>"; };
 		462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QrCodeScannerViewController.swift; sourceTree = "<group>"; };
+		4637BFC8272BD8EB00977F50 /* DoneController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoneController.swift; sourceTree = "<group>"; };
 		4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideNavigationViewController.swift; sourceTree = "<group>"; };
 		4642019C26E8DD350003E635 /* home_screen.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = home_screen.json; path = "../../../../Downloads/New folder/home_screen.json"; sourceTree = "<group>"; };
 		464F848E26EC89D0004B7A78 /* Phone Clone Ios.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Phone Clone Ios.entitlements"; sourceTree = "<group>"; };
@@ -116,6 +120,8 @@
 		46725D1F26E360A70073768F /* Poppins-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Italic.ttf"; sourceTree = "<group>"; };
 		46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
 		46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAllFilesController.swift; sourceTree = "<group>"; };
+		46F507E9272D339000DA1402 /* SemiCircleProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SemiCircleProgress.swift; sourceTree = "<group>"; };
+		46F507EB272FCD3A00DA1402 /* Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
 		4EB0D9C9FD9EF5ACAAB4621E /* Pods-Phone Clone Ios-Phone Clone IosUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Phone Clone Ios-Phone Clone IosUITests.release.xcconfig"; path = "Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests.release.xcconfig"; sourceTree = "<group>"; };
 		649E84FED4D629E6B5488EEF /* Pods-Phone Clone Ios.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Phone Clone Ios.debug.xcconfig"; path = "Target Support Files/Pods-Phone Clone Ios/Pods-Phone Clone Ios.debug.xcconfig"; sourceTree = "<group>"; };
 		B43792AA48BAB758A5D9C45F /* Pods_Phone_Clone_Ios.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Phone_Clone_Ios.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -215,6 +221,7 @@
 		466C49F226E231FC00590A56 /* Phone Clone Ios */ = {
 			isa = PBXGroup;
 			children = (
+				46F507ED273004DD00DA1402 /* IphoneOld */,
 				464F849426ECDB29004B7A78 /* HowToUSeApp */,
 				464F848E26EC89D0004B7A78 /* Phone Clone Ios.entitlements */,
 				4642019B26E8DD260003E635 /* Animations */,
@@ -230,6 +237,8 @@
 				4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */,
 				464F849226ECD661004B7A78 /* AboutViewController.swift */,
 				462CC0CB271A9DF000A905F6 /* Constants.swift */,
+				46F507E9272D339000DA1402 /* SemiCircleProgress.swift */,
+				46F507EB272FCD3A00DA1402 /* Utils.swift */,
 			);
 			path = "Phone Clone Ios";
 			sourceTree = "<group>";
@@ -281,11 +290,19 @@
 		46BB141B26E250F700CA4F69 /* Connectivity */ = {
 			isa = PBXGroup;
 			children = (
-				46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */,
 				462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */,
 				462CC0CD271AA92B00A905F6 /* ReciveFilesViewController.swift */,
+				4637BFC8272BD8EB00977F50 /* DoneController.swift */,
 			);
 			path = Connectivity;
+			sourceTree = "<group>";
+		};
+		46F507ED273004DD00DA1402 /* IphoneOld */ = {
+			isa = PBXGroup;
+			children = (
+				46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */,
+			);
+			path = IphoneOld;
 			sourceTree = "<group>";
 		};
 		FB041B53789FBDBF35557863 /* Pods */ = {
@@ -532,7 +549,10 @@
 				464F849A26ECDB52004B7A78 /* How3ViewController.swift in Sources */,
 				466C49F826E231FC00590A56 /* ViewController.swift in Sources */,
 				462CD61126EB66B5000F9EEA /* QrCodeScannerViewController.swift in Sources */,
+				4637BFC9272BD8EB00977F50 /* DoneController.swift in Sources */,
+				46F507EC272FCD3A00DA1402 /* Utils.swift in Sources */,
 				46545E4226E770D0004A37C6 /* FileDetailsModels.swift in Sources */,
+				46F507EA272D339000DA1402 /* SemiCircleProgress.swift in Sources */,
 				462CC0CE271AA92B00A905F6 /* ReciveFilesViewController.swift in Sources */,
 				466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */,
 				46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */,

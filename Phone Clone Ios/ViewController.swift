@@ -267,6 +267,9 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
               
               //performSegue(withIdentifier: "mainToReciver", sender: self)
             }
+            if NewPhoneView == touch.view{
+                performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
+            }
             if AboutAppView == touch.view{
                
                 performSegue(withIdentifier: "ViewToAbout", sender: self)

@@ -23,9 +23,12 @@ class How2ViewController: UIViewController {
     
     @IBOutlet weak var nextButtonText: UIButton!
     
+
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         ScreenSizesAll()
+       
     }
     
     @IBAction func How2ToHow1(_ sender: Any) {
