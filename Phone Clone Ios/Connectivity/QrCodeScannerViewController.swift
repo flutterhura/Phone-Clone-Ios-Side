@@ -71,7 +71,7 @@ class QrCodeScannerViewController: UIViewController {
     
     @IBAction func backButton(_ sender: UIButton) {
         
-        self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
+//        self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
         //      dismiss(animated: true)
     }
     func createScanningIndicator() {
@@ -240,7 +240,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     if error?.localizedDescription == "already associated."
                     {
                         print("Connected")
-                        self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
+                        self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
                     }
                     else{
                         print("No Connected")
@@ -253,7 +253,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     print(self.getWiFiSsid())
                     if self.getWiFiSsid() == SSIDname {
                         
-                        self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
+                        self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
                     }
                     
                     

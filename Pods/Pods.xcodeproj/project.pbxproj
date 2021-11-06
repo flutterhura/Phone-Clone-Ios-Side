@@ -7,19 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1B14A93B49C5A8054E929AF14C2F85BE /* Pods-Phone Clone Ios-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 39131D33E7A0E5B48C32991F27C383DC /* Pods-Phone Clone Ios-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		5E9AA4851BD31A185405AA32BB6C8025 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */; };
-		624F96036C9E0E9E9DE7D5F1B9DD7D42 /* Pods-Phone Clone Ios-Phone Clone IosUITests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = C040B9AA6EF088FA624F53CEF42DF8B8 /* Pods-Phone Clone Ios-Phone Clone IosUITests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		9D42BB9926D99DA9D9450C24D6E9256D /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */; };
-		B513914903B77E66D826FB7D29F16CFC /* Pods-Phone Clone IosTests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = CFE75547F9D43A2A0CAAB6C100C9155A /* Pods-Phone Clone IosTests-dummy.m */; };
-		D0824589FEFCA20D579ACF8D99055641 /* Pods-Phone Clone Ios-Phone Clone IosUITests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = EC7FE043F2C6D896C50FFA4695C530F4 /* Pods-Phone Clone Ios-Phone Clone IosUITests-dummy.m */; };
-		F0638C417F16B5AD936DEDFCB83F37F1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */; };
-		F2D71294EEA9CAD1BC47E3EB953ED590 /* Pods-Phone Clone Ios-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 8DC8F4C5CA74A63D1C951309E75776A9 /* Pods-Phone Clone Ios-dummy.m */; };
-		F505FB58F748E3B3568E2823E174BB1E /* Pods-Phone Clone IosTests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = E054F7B9C8048F6151190B613C055069 /* Pods-Phone Clone IosTests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0612C4D9FBD721F3AD1E3F1EDFD92372 /* Pods-Phone Clone Ios-Phone Clone IosUITests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = EC7FE043F2C6D896C50FFA4695C530F4 /* Pods-Phone Clone Ios-Phone Clone IosUITests-dummy.m */; };
+		2D1C9C83DF3E0342AE294D8794639B3B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */; };
+		3B9FE91B9A0687ECBD6EADBC2A0619A6 /* Pods-Phone Clone Ios-Phone Clone IosUITests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = C040B9AA6EF088FA624F53CEF42DF8B8 /* Pods-Phone Clone Ios-Phone Clone IosUITests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		63366B35D8185DE8CA5E5A327FB7A9D3 /* Pods-Phone Clone Ios-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 39131D33E7A0E5B48C32991F27C383DC /* Pods-Phone Clone Ios-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		853122271FB27C87D2058634A71188B8 /* Pods-Phone Clone IosTests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = E054F7B9C8048F6151190B613C055069 /* Pods-Phone Clone IosTests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		C148B00DE6A3D59A022AF66A7C881A8C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */; };
+		C5984C781F602FCDB1115A701A3E62D5 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 73010CC983E3809BECEE5348DA1BB8C6 /* Foundation.framework */; };
+		CC9920B26B57F23BF45D0914385EA58E /* Pods-Phone Clone IosTests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = CFE75547F9D43A2A0CAAB6C100C9155A /* Pods-Phone Clone IosTests-dummy.m */; };
+		CD43BB7E85387EBE3591D330C39031F8 /* Pods-Phone Clone Ios-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 8DC8F4C5CA74A63D1C951309E75776A9 /* Pods-Phone Clone Ios-dummy.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		CF02DDAF1DC2EEB6BA597312180D161F /* PBXContainerItemProxy */ = {
+		F6C44F3E6C17B72251853353F9FBB0A4 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
 			proxyType = 1;
@@ -30,12 +30,12 @@
 
 /* Begin PBXFileReference section */
 		088AC278895EA85DC1F3BE33F545D61E /* Pods-Phone Clone IosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Phone Clone IosTests.release.xcconfig"; sourceTree = "<group>"; };
-		09E61EB223CBB20CD76DE67DD8705159 /* Pods-Phone Clone IosTests */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-Phone Clone IosTests"; path = Pods_Phone_Clone_IosTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		09E61EB223CBB20CD76DE67DD8705159 /* Pods_Phone_Clone_IosTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_Phone_Clone_IosTests.framework; path = "Pods-Phone Clone IosTests.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0C2A103294D01D34C769A9286D8E5139 /* Pods-Phone Clone Ios-Phone Clone IosUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Phone Clone Ios-Phone Clone IosUITests.release.xcconfig"; sourceTree = "<group>"; };
 		1F2E2DD7A9E3E7862FF7431F4A825672 /* Pods-Phone Clone Ios.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Phone Clone Ios.modulemap"; sourceTree = "<group>"; };
 		39131D33E7A0E5B48C32991F27C383DC /* Pods-Phone Clone Ios-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Phone Clone Ios-umbrella.h"; sourceTree = "<group>"; };
 		3AA1377F3EDCC22220C233F26E7C12EC /* Pods-Phone Clone Ios-Phone Clone IosUITests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-Phone Clone Ios-Phone Clone IosUITests.modulemap"; sourceTree = "<group>"; };
-		49592AEC7D6C273396B9AA8D5E8448D7 /* Pods-Phone Clone Ios-Phone Clone IosUITests */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-Phone Clone Ios-Phone Clone IosUITests"; path = Pods_Phone_Clone_Ios_Phone_Clone_IosUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		49592AEC7D6C273396B9AA8D5E8448D7 /* Pods_Phone_Clone_Ios_Phone_Clone_IosUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_Phone_Clone_Ios_Phone_Clone_IosUITests.framework; path = "Pods-Phone Clone Ios-Phone Clone IosUITests.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5030BA3D4C9BE14ADFEAE3DAF2630B8F /* Pods-Phone Clone Ios.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-Phone Clone Ios.release.xcconfig"; sourceTree = "<group>"; };
 		525D7D421C7711D43CA5C18C41D4D8AD /* Pods-Phone Clone IosTests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Phone Clone IosTests-acknowledgements.markdown"; sourceTree = "<group>"; };
 		72A200D026C09CA7DE9C27D0975287BB /* Pods-Phone Clone Ios-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Phone Clone Ios-acknowledgements.markdown"; sourceTree = "<group>"; };
@@ -51,7 +51,7 @@
 		AD40A1011B238ABB4CE042FF6B14F9AC /* Pods-Phone Clone Ios-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Phone Clone Ios-Info.plist"; sourceTree = "<group>"; };
 		C040B9AA6EF088FA624F53CEF42DF8B8 /* Pods-Phone Clone Ios-Phone Clone IosUITests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-Phone Clone Ios-Phone Clone IosUITests-umbrella.h"; sourceTree = "<group>"; };
 		CFE75547F9D43A2A0CAAB6C100C9155A /* Pods-Phone Clone IosTests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-Phone Clone IosTests-dummy.m"; sourceTree = "<group>"; };
-		D0A63EC550BB8828E397B3ECEC3B6DD6 /* Pods-Phone Clone Ios */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-Phone Clone Ios"; path = Pods_Phone_Clone_Ios.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		D0A63EC550BB8828E397B3ECEC3B6DD6 /* Pods_Phone_Clone_Ios.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Pods_Phone_Clone_Ios.framework; path = "Pods-Phone Clone Ios.framework"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D0D985D2A92D8193BDDA6C24CEE09F03 /* Pods-Phone Clone IosTests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Phone Clone IosTests-Info.plist"; sourceTree = "<group>"; };
 		DA7DB27ABDA9179B4CC1F821CA5DCA3A /* Pods-Phone Clone Ios-Phone Clone IosUITests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-Phone Clone Ios-Phone Clone IosUITests-acknowledgements.markdown"; sourceTree = "<group>"; };
 		DB0E6380F31E93E7290B34A399D758D4 /* Pods-Phone Clone Ios-Phone Clone IosUITests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-Phone Clone Ios-Phone Clone IosUITests-Info.plist"; sourceTree = "<group>"; };
@@ -61,27 +61,27 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		888DABFBE81DD732D7D36FF741203977 /* Frameworks */ = {
+		01867CC8CD32A00E188B279B7AB60E89 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9D42BB9926D99DA9D9450C24D6E9256D /* Foundation.framework in Frameworks */,
+				C5984C781F602FCDB1115A701A3E62D5 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D0A76CAB0E4341A3FEA2D62543676766 /* Frameworks */ = {
+		7715FE2ACEB380073419A83683EFD202 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5E9AA4851BD31A185405AA32BB6C8025 /* Foundation.framework in Frameworks */,
+				2D1C9C83DF3E0342AE294D8794639B3B /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F0CA537B7D85F5A5FE0C3E62E7CACCBA /* Frameworks */ = {
+		97B576E69974F3F5D00456407BFE8C9C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F0638C417F16B5AD936DEDFCB83F37F1 /* Foundation.framework in Frameworks */,
+				C148B00DE6A3D59A022AF66A7C881A8C /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,12 +112,12 @@
 			path = "Target Support Files/Pods-Phone Clone Ios";
 			sourceTree = "<group>";
 		};
-		A74357FE1D502CC7A2E734A4ACCB1334 /* Products */ = {
+		8731B7D25A5E3518C354E85F6C481E64 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D0A63EC550BB8828E397B3ECEC3B6DD6 /* Pods-Phone Clone Ios */,
-				49592AEC7D6C273396B9AA8D5E8448D7 /* Pods-Phone Clone Ios-Phone Clone IosUITests */,
-				09E61EB223CBB20CD76DE67DD8705159 /* Pods-Phone Clone IosTests */,
+				D0A63EC550BB8828E397B3ECEC3B6DD6 /* Pods_Phone_Clone_Ios.framework */,
+				49592AEC7D6C273396B9AA8D5E8448D7 /* Pods_Phone_Clone_Ios_Phone_Clone_IosUITests.framework */,
+				09E61EB223CBB20CD76DE67DD8705159 /* Pods_Phone_Clone_IosTests.framework */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -127,7 +127,7 @@
 			children = (
 				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
 				D210D550F4EA176C3123ED886F8F87F5 /* Frameworks */,
-				A74357FE1D502CC7A2E734A4ACCB1334 /* Products */,
+				8731B7D25A5E3518C354E85F6C481E64 /* Products */,
 				F7AEDA0D386233B553F565F6D5451445 /* Targets Support Files */,
 			);
 			sourceTree = "<group>";
@@ -185,27 +185,27 @@
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
-		589A71A928489C16E15868530BB915C9 /* Headers */ = {
+		13CB8216CA3EFBE7BC611AD905969A83 /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				624F96036C9E0E9E9DE7D5F1B9DD7D42 /* Pods-Phone Clone Ios-Phone Clone IosUITests-umbrella.h in Headers */,
+				3B9FE91B9A0687ECBD6EADBC2A0619A6 /* Pods-Phone Clone Ios-Phone Clone IosUITests-umbrella.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		99CF27D635B6EAB1BB6D48C6AE96880D /* Headers */ = {
+		61C567CF569CDD6D623D4E0DC103355A /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F505FB58F748E3B3568E2823E174BB1E /* Pods-Phone Clone IosTests-umbrella.h in Headers */,
+				63366B35D8185DE8CA5E5A327FB7A9D3 /* Pods-Phone Clone Ios-umbrella.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9C57182A2BC29517C2617C883E72D0E5 /* Headers */ = {
+		8C15761138EAAE0E7DEE0B36D3AF2AB4 /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1B14A93B49C5A8054E929AF14C2F85BE /* Pods-Phone Clone Ios-umbrella.h in Headers */,
+				853122271FB27C87D2058634A71188B8 /* Pods-Phone Clone IosTests-umbrella.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -214,57 +214,57 @@
 /* Begin PBXNativeTarget section */
 		6B5B47B588481525F58777A0F4DAD60E /* Pods-Phone Clone Ios-Phone Clone IosUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 062120EE38A50CD602810AE730E09CD6 /* Build configuration list for PBXNativeTarget "Pods-Phone Clone Ios-Phone Clone IosUITests" */;
+			buildConfigurationList = E44F1A892A3BE5427FCBD7966FC6F58C /* Build configuration list for PBXNativeTarget "Pods-Phone Clone Ios-Phone Clone IosUITests" */;
 			buildPhases = (
-				589A71A928489C16E15868530BB915C9 /* Headers */,
-				52BB8E510B3AA148C222BA1E5978BEFD /* Sources */,
-				888DABFBE81DD732D7D36FF741203977 /* Frameworks */,
-				E16E2AC064CDBDE2F62AC5A062622E45 /* Resources */,
+				13CB8216CA3EFBE7BC611AD905969A83 /* Headers */,
+				68D397C4615919FABD3E73E27DF82C78 /* Sources */,
+				01867CC8CD32A00E188B279B7AB60E89 /* Frameworks */,
+				EC100B1165EE22CB98E34DB0D48F81E6 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = "Pods-Phone Clone Ios-Phone Clone IosUITests";
-			productName = Pods_Phone_Clone_Ios_Phone_Clone_IosUITests;
-			productReference = 49592AEC7D6C273396B9AA8D5E8448D7 /* Pods-Phone Clone Ios-Phone Clone IosUITests */;
+			productName = "Pods-Phone Clone Ios-Phone Clone IosUITests";
+			productReference = 49592AEC7D6C273396B9AA8D5E8448D7 /* Pods_Phone_Clone_Ios_Phone_Clone_IosUITests.framework */;
 			productType = "com.apple.product-type.framework";
 		};
 		93713D8647B88C23C9CBA733E71B7E5D /* Pods-Phone Clone Ios */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9E62826EBA13F8308135CA071EA6791A /* Build configuration list for PBXNativeTarget "Pods-Phone Clone Ios" */;
+			buildConfigurationList = 7153B330CCC771B276EBAF07224A2E38 /* Build configuration list for PBXNativeTarget "Pods-Phone Clone Ios" */;
 			buildPhases = (
-				9C57182A2BC29517C2617C883E72D0E5 /* Headers */,
-				3CBB124143A3DAC38DA3A903C486867F /* Sources */,
-				D0A76CAB0E4341A3FEA2D62543676766 /* Frameworks */,
-				6408A955E290EB681D480EA8E9042E1A /* Resources */,
+				61C567CF569CDD6D623D4E0DC103355A /* Headers */,
+				5B5FCB636EF1FE45A89DFE4515E8463B /* Sources */,
+				7715FE2ACEB380073419A83683EFD202 /* Frameworks */,
+				BC5F629FC37F412C817665BE53CB616B /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = "Pods-Phone Clone Ios";
-			productName = Pods_Phone_Clone_Ios;
-			productReference = D0A63EC550BB8828E397B3ECEC3B6DD6 /* Pods-Phone Clone Ios */;
+			productName = "Pods-Phone Clone Ios";
+			productReference = D0A63EC550BB8828E397B3ECEC3B6DD6 /* Pods_Phone_Clone_Ios.framework */;
 			productType = "com.apple.product-type.framework";
 		};
 		F7678452469FD7C5AB96864F2CBD5DF2 /* Pods-Phone Clone IosTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C3A4F279928DBACEB7126EAF0AD44BA3 /* Build configuration list for PBXNativeTarget "Pods-Phone Clone IosTests" */;
+			buildConfigurationList = ED99749106D1563530602BB6B99C6B34 /* Build configuration list for PBXNativeTarget "Pods-Phone Clone IosTests" */;
 			buildPhases = (
-				99CF27D635B6EAB1BB6D48C6AE96880D /* Headers */,
-				C3E440A7B9BD127FE99F0FF0AEEBC1C0 /* Sources */,
-				F0CA537B7D85F5A5FE0C3E62E7CACCBA /* Frameworks */,
-				22BB44EB1E075429E8B75A68DB870085 /* Resources */,
+				8C15761138EAAE0E7DEE0B36D3AF2AB4 /* Headers */,
+				44410F8D700E34A9BA1F55DD2E6BC392 /* Sources */,
+				97B576E69974F3F5D00456407BFE8C9C /* Frameworks */,
+				6BB22BB0AE256B9D3AE816C3C7413F9D /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				61C9ACDBBAEAFD83F12E4934CEE8D505 /* PBXTargetDependency */,
+				BC11B3F1AE5CE06DB9309E554FA5044C /* PBXTargetDependency */,
 			);
 			name = "Pods-Phone Clone IosTests";
-			productName = Pods_Phone_Clone_IosTests;
-			productReference = 09E61EB223CBB20CD76DE67DD8705159 /* Pods-Phone Clone IosTests */;
+			productName = "Pods-Phone Clone IosTests";
+			productReference = 09E61EB223CBB20CD76DE67DD8705159 /* Pods_Phone_Clone_IosTests.framework */;
 			productType = "com.apple.product-type.framework";
 		};
 /* End PBXNativeTarget section */
@@ -281,11 +281,11 @@
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				Base,
 				en,
+				Base,
 			);
 			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
-			productRefGroup = A74357FE1D502CC7A2E734A4ACCB1334 /* Products */;
+			productRefGroup = 8731B7D25A5E3518C354E85F6C481E64 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -297,21 +297,21 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		22BB44EB1E075429E8B75A68DB870085 /* Resources */ = {
+		6BB22BB0AE256B9D3AE816C3C7413F9D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		6408A955E290EB681D480EA8E9042E1A /* Resources */ = {
+		BC5F629FC37F412C817665BE53CB616B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		E16E2AC064CDBDE2F62AC5A062622E45 /* Resources */ = {
+		EC100B1165EE22CB98E34DB0D48F81E6 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -321,43 +321,117 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		3CBB124143A3DAC38DA3A903C486867F /* Sources */ = {
+		44410F8D700E34A9BA1F55DD2E6BC392 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F2D71294EEA9CAD1BC47E3EB953ED590 /* Pods-Phone Clone Ios-dummy.m in Sources */,
+				CC9920B26B57F23BF45D0914385EA58E /* Pods-Phone Clone IosTests-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		52BB8E510B3AA148C222BA1E5978BEFD /* Sources */ = {
+		5B5FCB636EF1FE45A89DFE4515E8463B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D0824589FEFCA20D579ACF8D99055641 /* Pods-Phone Clone Ios-Phone Clone IosUITests-dummy.m in Sources */,
+				CD43BB7E85387EBE3591D330C39031F8 /* Pods-Phone Clone Ios-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		C3E440A7B9BD127FE99F0FF0AEEBC1C0 /* Sources */ = {
+		68D397C4615919FABD3E73E27DF82C78 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B513914903B77E66D826FB7D29F16CFC /* Pods-Phone Clone IosTests-dummy.m in Sources */,
+				0612C4D9FBD721F3AD1E3F1EDFD92372 /* Pods-Phone Clone Ios-Phone Clone IosUITests-dummy.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		61C9ACDBBAEAFD83F12E4934CEE8D505 /* PBXTargetDependency */ = {
+		BC11B3F1AE5CE06DB9309E554FA5044C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = "Pods-Phone Clone Ios";
 			target = 93713D8647B88C23C9CBA733E71B7E5D /* Pods-Phone Clone Ios */;
-			targetProxy = CF02DDAF1DC2EEB6BA597312180D161F /* PBXContainerItemProxy */;
+			targetProxy = F6C44F3E6C17B72251853353F9FBB0A4 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		013CF880B2159AE40D43CE5FD21F7FEF /* Release */ = {
+		1CB0066DB2E015E714DD71BC06A5E283 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 8E1FB526E81596A78956137A604A3388 /* Pods-Phone Clone IosTests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-Phone Clone IosTests/Pods-Phone Clone IosTests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Phone Clone IosTests/Pods-Phone Clone IosTests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		2D60FBDBDBB6B915566F95D13F56783F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 92E49A7BB3CCB6AEDE9923511FD9D093 /* Pods-Phone Clone Ios.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-Phone Clone Ios/Pods-Phone Clone Ios-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Phone Clone Ios/Pods-Phone Clone Ios.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		3BC939299B9E46EE74EC27D9FDE4309B /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 5030BA3D4C9BE14ADFEAE3DAF2630B8F /* Pods-Phone Clone Ios.release.xcconfig */;
 			buildSettings = {
@@ -395,156 +469,7 @@
 			};
 			name = Release;
 		};
-		030B38C2B123F4CEFB3ECE850AB6EC79 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8E1FB526E81596A78956137A604A3388 /* Pods-Phone Clone IosTests.debug.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-Phone Clone IosTests/Pods-Phone Clone IosTests-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Phone Clone IosTests/Pods-Phone Clone IosTests.modulemap";
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
-		13E0E595E901FAE1289BB44880539682 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = A97E43EEC571B268A59D3B0EA9B4BEC3 /* Pods-Phone Clone Ios-Phone Clone IosUITests.debug.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests.modulemap";
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
-		303C09E7E3A13BD13D2438855516CFD7 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0C2A103294D01D34C769A9286D8E5139 /* Pods-Phone Clone Ios-Phone Clone IosUITests.release.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests.modulemap";
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Release;
-		};
-		33EDBA295DE52462697808455EDBEFD0 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 92E49A7BB3CCB6AEDE9923511FD9D093 /* Pods-Phone Clone Ios.debug.xcconfig */;
-			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				INFOPLIST_FILE = "Target Support Files/Pods-Phone Clone Ios/Pods-Phone Clone Ios-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACH_O_TYPE = staticlib;
-				MODULEMAP_FILE = "Target Support Files/Pods-Phone Clone Ios/Pods-Phone Clone Ios.modulemap";
-				OTHER_LDFLAGS = "";
-				OTHER_LIBTOOLFLAGS = "";
-				PODS_ROOT = "$(SRCROOT)";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
-				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
-		6AFD5B76E2986B70DF68DC5BC38D03DF /* Release */ = {
+		4C759A7DBC89C8643CD1C2BDE3328F88 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 088AC278895EA85DC1F3BE33F545D61E /* Pods-Phone Clone IosTests.release.xcconfig */;
 			buildSettings = {
@@ -581,6 +506,43 @@
 				VERSION_INFO_PREFIX = "";
 			};
 			name = Release;
+		};
+		9BB146357CB59D2812CE46203F7E8C2F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = A97E43EEC571B268A59D3B0EA9B4BEC3 /* Pods-Phone Clone Ios-Phone Clone IosUITests.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
 		};
 		BC01E0B73776AF6B58DC318A9BE988D7 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -710,18 +672,47 @@
 			};
 			name = Release;
 		};
+		DD836CE8BE4A55EDEBFB826FF4F3A9B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 0C2A103294D01D34C769A9286D8E5139 /* Pods-Phone Clone Ios-Phone Clone IosUITests.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				INFOPLIST_FILE = "Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MODULEMAP_FILE = "Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		062120EE38A50CD602810AE730E09CD6 /* Build configuration list for PBXNativeTarget "Pods-Phone Clone Ios-Phone Clone IosUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				13E0E595E901FAE1289BB44880539682 /* Debug */,
-				303C09E7E3A13BD13D2438855516CFD7 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -731,20 +722,29 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9E62826EBA13F8308135CA071EA6791A /* Build configuration list for PBXNativeTarget "Pods-Phone Clone Ios" */ = {
+		7153B330CCC771B276EBAF07224A2E38 /* Build configuration list for PBXNativeTarget "Pods-Phone Clone Ios" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				33EDBA295DE52462697808455EDBEFD0 /* Debug */,
-				013CF880B2159AE40D43CE5FD21F7FEF /* Release */,
+				2D60FBDBDBB6B915566F95D13F56783F /* Debug */,
+				3BC939299B9E46EE74EC27D9FDE4309B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C3A4F279928DBACEB7126EAF0AD44BA3 /* Build configuration list for PBXNativeTarget "Pods-Phone Clone IosTests" */ = {
+		E44F1A892A3BE5427FCBD7966FC6F58C /* Build configuration list for PBXNativeTarget "Pods-Phone Clone Ios-Phone Clone IosUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				030B38C2B123F4CEFB3ECE850AB6EC79 /* Debug */,
-				6AFD5B76E2986B70DF68DC5BC38D03DF /* Release */,
+				9BB146357CB59D2812CE46203F7E8C2F /* Debug */,
+				DD836CE8BE4A55EDEBFB826FF4F3A9B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ED99749106D1563530602BB6B99C6B34 /* Build configuration list for PBXNativeTarget "Pods-Phone Clone IosTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1CB0066DB2E015E714DD71BC06A5E283 /* Debug */,
+				4C759A7DBC89C8643CD1C2BDE3328F88 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
