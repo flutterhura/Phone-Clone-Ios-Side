@@ -188,6 +188,7 @@ class ReciveFilesViewController: UIViewController {
         }
         print(resultSize)
     }
+    
 }
 
 extension ReciveFilesViewController: NetServiceBrowserDelegate, NetServiceDelegate {
@@ -427,19 +428,19 @@ extension ReciveFilesViewController : StreamDelegate {
                                     self.FileInCommingProgress()
                                 }
                                 break
-                            case Constants.fileRecivingTypeImage:
+                            case Constants.fileTypeImage:
                                 print("image")
                                 self.inComingFileType = Constants.imageFolder
                                 break
-                            case Constants.fileRecivingTypeDocuments:
+                            case Constants.fileTypeDocuments:
                                 print("document")
                                 self.inComingFileType = Constants.documentsFolder
                                 break
-                            case Constants.fileRecivingTypeVideo:
+                            case Constants.fileTypeVideo:
                                 print("video")
                                 self.inComingFileType = Constants.videoFolder
                                 break
-                            case Constants.fileRecivingTypeAudio:
+                            case Constants.fileTypeAudio:
                                 print("audio")
                                 self.inComingFileType = Constants.audioFolder
                                 break
@@ -674,7 +675,6 @@ extension ReciveFilesViewController : StreamDelegate {
         return dataString
     }
 }
-
 extension UIDevice {
     func MBFormatter(_ bytes: Int64) -> String {
         let formatter = ByteCountFormatter()

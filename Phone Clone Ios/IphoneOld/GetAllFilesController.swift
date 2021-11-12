@@ -7,6 +7,7 @@
 
 import UIKit
 import Photos
+import Lottie
 import Contacts
 import MobileCoreServices
 import UniformTypeIdentifiers
@@ -39,15 +40,20 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     @IBOutlet weak var contactsCheckBox: UIButton!
     @IBOutlet weak var documentCheckBox: UIButton!
     
+    var indicator: UIActivityIndicatorView? , imageIndicator : UIActivityIndicatorView?
     var images = [UIImage]()
     
-    var ImageList : Array<FileDetailsModel>?
-    var VideoList : Array<FileDetailsModel>?
-    var AudioList : Array<FileDetailsModel>?
+    var ImageUrl : Array<URL>?
+    
+    var VideosUrl : Array<URL>?
     var DocumnetList : Array<FileDetailsModel>?
+    
+    var AudioList : Array<FileDetailsModel>?
+    
     var ContactList : Array<FileDetailsModel>?
     var documnetPathArray : Array<URL>?
     
+    @IBOutlet weak var loadingAnimationView: AnimationView!
     @IBOutlet weak var contactMainView: UIView!
     @IBOutlet weak var selectedAllCheckBox: UIButton!
     @IBOutlet weak var imageCheckBox: UIButton!
@@ -55,46 +61,41 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     
     var position:Int?
     // size of all the data in the variable
-    var totalDataInBytes :Int32 = 0
-    
+    var totalDataInBytes :Int64 = 0
     var imagesDataInBytes :Int32 = 0
     var videoDataInBytes :Int32 = 0
-    var audiosDataInBytes :Int32 = 0
     var documentsDataInBytes :Int32 = 0
     
-    //variables of lissning service
-    let bonjourBrowser = NetServiceBrowser()
-    var discoveredService: NetService?
+    var audiosDataInBytes :Int32 = 0
     
+    
+    var imagesRetrived:Bool = false , videoRetrive:Bool = false
+    @IBOutlet weak var audioUiView: UIView!
+    
+    
+    var androidIncommingData: Int64 = 0
     override func viewDidLoad() {
         super.viewDidLoad()
+        print("android in comming Data \(self.androidIncommingData)")
+        buttonSent.isEnabled = false
         setFontSizeMultiScreen()
         self.contactMainView.isHidden = true
-        let op = OperationQueue()
-        op.addOperation {
+        self.audioUiView.isHidden = true
+        Comunicator.shared.MsgDelegate = self
+        OperationQueue().addOperation {
             self.getPhotos()
-            self.fetchAllVideos()
         }
-        op.addBarrierBlock {
-            print("both threads completed")
-            DispatchQueue.main.async {
-                self.imageSizeText.text = Utils.bytesToMbs(bytes: Int64(self.imagesDataInBytes))
-                self.videoSizeText.text = Utils.bytesToMbs(bytes: Int64(self.videoDataInBytes))
-            }
-        }
-        //        getAllContects()
         
-        //        getAllMusic()
-        startDiscovery()
-        // Do any additional setup after loading the view.
+        
     }
-    func startDiscovery() {
-        bonjourBrowser.delegate = self
-        self.bonjourBrowser.searchForServices(ofType: "_http._tcp.", inDomain: "local")
-    }
-    @IBAction func sentButton(_ sender: UIButton) {
+    
+    @IBAction func NextScreen(_ sender: UIButton) {
+        print("in the next screeen")
         performSegue(withIdentifier: "filePickingToSending", sender: self)
+        print("in the sent button ")
     }
+    
+    
     func getAllMusic() {
         let mediaItems = MPMediaQuery.songs().items
         if mediaItems?.count ?? 0>0{
@@ -112,6 +113,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         
     }
     @IBAction func checkBoxSelected(_ sender: UIButton) {
+        
         if sender.isSelected {
             sender.isSelected=false
             contactsCheckBox.isSelected=false
@@ -126,7 +128,6 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             videoCheckBox.isSelected=true
             documentCheckBox.isSelected=true
             audioCheckBox.isSelected=true
-            
         }
         
     }
@@ -144,8 +145,8 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     
     @IBAction func chekBoxVideo(_ sender: UIButton) {
         if sender.isSelected {
-            sender.isSelected=false
-            selectedAllCheckBox.isSelected=false
+            sender.isSelected = false
+            selectedAllCheckBox.isSelected = false
         }else{
             sender.isSelected=true
             if (imageCheckBox.isSelected && documentCheckBox.isSelected && audioCheckBox.isSelected && contactsCheckBox.isSelected){
@@ -259,49 +260,201 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         //        dismiss(animated: true, completion: nil)
     }
     
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if (segue.identifier == "filePickingToSending") {
+            let sentFile = segue.destination as! SendingFilesToAndroid
+            
+            sentFile.ImagesUrl = self.ImageUrl
+            sentFile.VideosUrl = self.VideosUrl
+            sentFile.totalDataInBytes = self.totalDataInBytes
+            sentFile.imagesDataInBytes = self.imagesDataInBytes
+            sentFile.videoDataInBytes = self.videoDataInBytes
+            sentFile.documentsDataInBytes = self.documentsDataInBytes
+            
+        }
+    }
+    func LoadLottieAnimation(play : Bool) {
+        if play {
+            self.view.alpha = 0.5
+        
+            self.loadingAnimationView.isHidden = false
+            self.loadingAnimationView.loopMode = .loop
+            self.loadingAnimationView.play()
+        }else {
+            self.view.alpha = 1
+                self.loadingAnimationView.isHidden = true
+            self.loadingAnimationView.stop()
+        }
+        
+    }
+    func getPhotos() {
+        
+        var countData = 0
+        if nil == self.ImageUrl {
+            self.ImageUrl = [URL]()       // << create if needed !!
+        }
+        PHPhotoLibrary.requestAuthorization { (status) in
+            switch status {
+            case .authorized:
+                print("You Are Authrized To Access")
+                let fetchOptions = PHFetchOptions()
+                let allPhotos = PHAsset.fetchAssets(with: .image, options: fetchOptions)
+                if allPhotos.count > 0 {
+                    
+                    DispatchQueue.main.async {
+                        self.LoadLottieAnimation(play: true)
+                    }
+                    for i in 0..<allPhotos.count {
+                        print("i = \(i) al \(allPhotos.count)")
+                        let asset = allPhotos.object(at: i)
+                        asset.requestContentEditingInput(with: PHContentEditingInputRequestOptions()) { (input, _) in
+                            let url = input?.fullSizeImageURL
+                            countData += 1
+                            self.ImageUrl?.append(url!)
+                            self.imagesDataInBytes = self.imagesDataInBytes + Int32((url?.fileSize)!)
+                            if self.ImageUrl?.count == allPhotos.count  {
+                                print("count \(countData) and arry size \(allPhotos.count)")
+                                DispatchQueue.main.async {
+                                    self.totalDataInBytes = self.totalDataInBytes + Int64(self.imagesDataInBytes)
+                                    
+                                    self.LoadLottieAnimation(play: false)
+                                    self.imageSizeText.text = Utils.bytesToMbs(bytes: Int64(self.imagesDataInBytes))
+                                    self.imagesRetrived = true
+                                    self.imageCheckBox.isSelected = true
+                                    print("imagesRetrived is true")
+                                    
+                                }
+                                
+                                self.fetchAllVideos()
+                            }
+                            print("Found number of:  \(countData) images")
+                        }
+                    }
+                    
+                }else{
+                    self.fetchAllVideos()
+                }
+            case .denied, .restricted:
+                print("Not allowed")
+            case .notDetermined:
+                print("Not determined yet")
+            case .limited:
+                print("limited")
+            @unknown default:
+                print("default")
+            }
+            
+        }
+        print("images completed")
+    }
+    
     func fetchAllVideos()
     {
-        if nil == self.VideoList {
-            self.VideoList = [FileDetailsModel]()       // << create if needed !!
-        }
-            //let albumName = "blah"
+        OperationQueue().addOperation {
+            
+            if nil == self.VideosUrl{
+                self.VideosUrl = [URL]()
+            }
             let fetchOptions = PHFetchOptions()
-            //        fetchOptions.predicate = NSPredicate(format: "title = %@", albumName)
-            //uncomment this if you want video from custom folder
             fetchOptions.predicate = NSPredicate(format: "mediaType = %d ", PHAssetMediaType.video.rawValue )
             
             let allVideo = PHAsset.fetchAssets(with: .video, options: fetchOptions)
-            print("all videos \(allVideo.count)")
-            allVideo.enumerateObjects { (asset, index, bool) in
-                asset.requestContentEditingInput(with: PHContentEditingInputRequestOptions(), completionHandler: { (contentEditingInput, dictInfo) in
+            
+            if allVideo.count > 0 {
+                DispatchQueue.main.async {
                     
-                    if let strURL = (contentEditingInput!.audiovisualAsset as? AVURLAsset)?.url.absoluteString
-                    {
+                    self.LoadLottieAnimation(play: true)
+                }
+                var check = 0
+                allVideo.enumerateObjects { (asset, index, bool) in
+                    print("bool \(asset) index \(index)")
+                    let assesChech = asset.requestContentEditingInput(with: PHContentEditingInputRequestOptions(), completionHandler: { (contentEditingInput, dictInfo) in
+                        print("check  = \(check) info = \(dictInfo)")
+                        check += 1
+                        let strURL = (contentEditingInput!.audiovisualAsset as? AVURLAsset)?.url.absoluteString
                         
-                        let url = URL(string: strURL)
-                        
-                        do {
-                            let resources = try url?.resourceValues(forKeys:[.fileSizeKey])
-                            let name: NSString=url!.lastPathComponent as NSString
-                            let fileSize = resources?.fileSize!
-                            self.videoDataInBytes = self.videoDataInBytes + Int32(fileSize!)
-                            let pathExtention = name.pathExtension
-                            
-                            self.VideoList?.append(FileDetailsModel(FileName: name as String, FilePath: url, FileSize: fileSize, FileType: pathExtention))
-                            print ("video list size \(String(describing: self.VideoList?.count))")
-                            
-                        } catch {
-                            print("Error: \(error)")
+                        let url = URL(string: strURL!)
+                        self.videoDataInBytes = self.videoDataInBytes + Int32((url?.fileSize)!)
+                        self.VideosUrl?.append(url!)
+                        print("video url \(self.VideosUrl?.count)")
+                        if allVideo.count == self.VideosUrl?.count {
+                            print("index \(index) completed \(self.VideosUrl?.count)")
+                            DispatchQueue.main.async {
+                                self.videoCheckBox.isSelected = true
+                                self.totalDataInBytes = self.totalDataInBytes + Int64(self.videoDataInBytes)
+                                
+                                self.LoadLottieAnimation(play: false)
+                                self.videoSizeText.text = Utils.bytesToMbs(bytes: Int64(self.videoDataInBytes))
+                                self.videoRetrive = true
+                                if self.imagesRetrived && self.videoRetrive {
+                                    self.buttonSent.isEnabled = true
+                                    OperationQueue().addOperation {
+                                        print("msg sent to android")
+                                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                                    }
+                                }
+                            }
                         }
                         
+                        
+                        
+                    })
+                    print("videos completed \(assesChech)")
+                }
+                
+            }else{
+                self.videoRetrive = true
+                if self.imagesRetrived && self.videoRetrive {
+                    OperationQueue().addOperation {
+                        print("msg sent to android")
+                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                     }
-                })
-                
-                
+                    
+                    //                                if self.totalDataInBytes < self.androidIncommingData{}
+                    //                                else{}
+                }
             }
-         
+        }
+        
+        
+    }
+}
+
+
+extension GetAllFilesController : ConnectionProtocol {
+    func failed(host: String, port: Int) {
+        
     }
     
+    func connected() {
+        OperationQueue().addOperation {
+            Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: Int64(self.totalDataInBytes))
+        }
+    }
+    
+    func disconnected() {
+        
+    }
+    
+    
+}
+
+
+
+extension GetAllFilesController : MsgFromAndroid{
+    func FileRecivingSocketFromAndroid(host: String, port: Int32) {
+        
+    }
+    
+   
+    
+    func storageFromAndroid(data: Int64) {
+        print("storage from android \(data)")
+        self.androidIncommingData = data
+    }
+}
+
+extension GetAllFilesController {
     func getAllContects(){
         DispatchQueue.global(qos: .userInitiated).async {
             let contactStore = CNContactStore()
@@ -329,78 +482,14 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             catch {
                 print("unable to fetch contacts")
             }
-            // Perform task
-            DispatchQueue.main.async {
-                // Update UI
-                //                self.tableView.reloadData()
-            }
+            
         }
         
     }
-    
-    
-    func getPhotos() {
-        if nil == self.ImageList {
-            self.ImageList = [FileDetailsModel]()       // << create if needed !!
-        }
-            PHPhotoLibrary.requestAuthorization { (status) in
-                switch status {
-                case .authorized:
-                    print("You Are Authrized To Access")
-                    let fetchOptions = PHFetchOptions()
-                    let allPhotos = PHAsset.fetchAssets(with: .image, options: fetchOptions)
-                    if allPhotos.count > 0 {
-                        
-                        for i in 0..<allPhotos.count {
-                            print("i = \(i) al \(allPhotos.count)")
-                            let asset = allPhotos.object(at: i)
-                            asset.requestContentEditingInput(with: PHContentEditingInputRequestOptions()) { (input, _) in
-                                let url = input?.fullSizeImageURL
-                                do {
-                                    let resources = try url?.resourceValues(forKeys:[.fileSizeKey])
-                                    let fileSize = resources?.fileSize!
-                                    self.imagesDataInBytes = self.imagesDataInBytes + Int32(fileSize!)
-                                    
-                                    print("images files size \(self.imagesDataInBytes)")
-                                    let name: NSString=url?.lastPathComponent as! NSString
-                                    
-                                    let pathExtention = name.pathExtension
-                                    
-                                    self.ImageList?.append(FileDetailsModel(FileName: name as String, FilePath: url, FileSize: fileSize, FileType: pathExtention))
-                                    
-                                    
-                                    print ("size \(self.ImageList?.count)")
-                                    if i == allPhotos.count - 1 {
-                                        DispatchQueue.main.async {
-                                            self.imageSizeText.text = Utils.bytesToMbs(bytes: Int64(self.imagesDataInBytes))
-                                        }
-                                    }
-                                } catch {
-                                    print("Error: \(error)")
-                                }
-                                
-                            }
-                        }
-                        print("Found number of:  \(allPhotos.count) images")
-                        
-                    } else {
-                        print("no photos to display")
-                    }
-                    
-                    
-                case .denied, .restricted:
-                    print("Not allowed")
-                case .notDetermined:
-                    print("Not determined yet")
-                case .limited:
-                    print("limited")
-                @unknown default:
-                    print("default")
-                }
-            
-    }
-        print("images completed")
-    }
+}
+
+// this is for the ui views
+extension GetAllFilesController{
     
     func makeCurveOfViews(buttonCurve:Float ,cornerRadius:Float,borderWidth:Float){
         buttonSent.layer.cornerRadius = CGFloat(buttonCurve)
@@ -584,89 +673,26 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         )
     }
 }
-extension GetAllFilesController: NetServiceBrowserDelegate, NetServiceDelegate {
-    func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
-        discoveredService = service
-        discoveredService?.delegate = self
-        discoveredService?.resolve(withTimeout: 3)
-    }
-    func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String : NSNumber]) {
-        print(errorDict)
-    }
-    func netServiceBrowser(_ browser: NetServiceBrowser, didRemove service: NetService, moreComing: Bool) {
-        print(service)
-        //        self.discovered.removeAll { $0.name == service.name }
-    }
-    func netServiceDidResolveAddress(_ sender: NetService) {
-        var hostname = [CChar](repeating: 0, count: Int(NI_MAXHOST))
-        guard let data = sender.addresses?.first else { return }
-        data.withUnsafeBytes { ptr in
-            guard let sockaddr_ptr = ptr.baseAddress?.assumingMemoryBound(to: sockaddr.self) else {
-                // handle error
-                return
-            }
-            var sockaddr = sockaddr_ptr.pointee
-            guard getnameinfo(sockaddr_ptr, socklen_t(sockaddr.sa_len), &hostname, socklen_t(hostname.count), nil, 0, NI_NUMERICHOST) == 0 else {
-                return
-            }
-        }
-        let ipAddress = String(cString:hostname)
-        //this is ip address
-        print(ipAddress)
-        // this is service name use this is the condition
-        print(sender.name)
-        
-        print(sender.port)
-        print(sender.txtRecordData()?.base64EncodedString())
-        
-        if sender.name=="phoneClone"{
-            print(ipAddress)
-            print(sender.port)
-            Comunicator.shared.initNetworkCommunication(ip: ipAddress, portshost: sender.port)
-            Comunicator.shared.connectionDelegate = self
-            Comunicator.shared.fileDelegate = self
-            Comunicator.shared.MsgDelegate = self
-        }
-        
-        
-    }
-    
-}
 
-extension GetAllFilesController : ConnectionProtocol {
-    func connected() {
-        OperationQueue().addOperation {
-            Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: Int64(self.totalDataInBytes))
+extension URL {
+    var attributes: [FileAttributeKey : Any]? {
+        do {
+            return try FileManager.default.attributesOfItem(atPath: path)
+        } catch let error as NSError {
+            print("FileAttribute error: \(error)")
         }
+        return nil
     }
     
-    func disconnected() {
-        
+    var fileSize: UInt64 {
+        return attributes?[.size] as? UInt64 ?? UInt64(0)
     }
     
-    func failed() {
-        
-    }
-}
-extension GetAllFilesController : FileSendingProtocol{
-    func onFileSendingStart(metaData: String) {
-        
+    var fileSizeString: String {
+        return ByteCountFormatter.string(fromByteCount: Int64(fileSize), countStyle: .file)
     }
     
-    func onFileProgressUpdate(size: Int64) {
-        
-    }
-    
-    func onFileSendingFailed(metaData: String, error: String) {
-        
-    }
-    
-    func onFileSendedComplete(metaData: String) {
-        
-    }
-}
-extension GetAllFilesController : MsgFromAndroid{
-    func storageFromAndroid(data: Int64) {
-        print("storage from android \(data)")
+    var creationDate: Date? {
+        return attributes?[.creationDate] as? Date
     }
 }

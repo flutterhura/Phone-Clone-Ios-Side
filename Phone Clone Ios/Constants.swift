@@ -12,6 +12,7 @@ class Constants{
     static let FileRecived : Int8 = 5
     static let numberOfFiles : UInt8 = 6
     static let complete : UInt8 = 7
+    
     static let FileIsComming : UInt8 = 10
     
     static let serviceName : String = "phoneClone"
@@ -19,13 +20,18 @@ class Constants{
     static let totalStorageOfIos: Int8 = 2
 
     // file types
-    static let fileRecivingTypeImage : UInt8 = 11
-    static let fileRecivingTypeVideo : UInt8 = 12
-    static let fileRecivingTypeAudio : UInt8 = 13
-    static let fileRecivingTypeDocuments : UInt8 = 14
+    static let fileTypeImage : UInt8 = 11
+    static let fileTypeVideo : UInt8 = 12
+    static let fileTypeAudio : UInt8 = 13
+    static let fileTypeDocuments : UInt8 = 14
     
     static let imageFolder : String = "Images"
     static let videoFolder : String = "Videos"
     static let audioFolder : String = "Audios"
     static let documentsFolder : String = "Documents"
+    // file reciving from android
+    
+    static let readyToReciveAFile : Int8 = 16
+    static let readyFileSocketFromAndroid : UInt8 = 17
+    
 }

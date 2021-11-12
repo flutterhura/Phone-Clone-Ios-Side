@@ -6,160 +6,200 @@
 //
 
 import Foundation
+import UIKit
 
 
 protocol ConnectionProtocol {
     func connected()
     func disconnected()
-    func failed()
+    func failed(host:String , port :Int)
 }
-protocol FileSendingProtocol {
-    func onFileSendingStart(metaData : String)
-    func onFileProgressUpdate(size : Int64)
-    func onFileSendingFailed(metaData : String , error :String)
-    func onFileSendedComplete(metaData : String)
-}
+
 protocol MsgFromAndroid {
     func storageFromAndroid (data :Int64)
+    func FileRecivingSocketFromAndroid(host : String,port : Int32)
 }
 
 
 
-class Comunicator : NSObject{
+class Comunicator : NSObject,StreamDelegate{
     //    var description: String
     var connectionDelegate : ConnectionProtocol?
-    var fileDelegate : FileSendingProtocol?
-    var MsgDelegate : MsgFromAndroid?
     
+    var MsgDelegate : MsgFromAndroid?
+    private let queue =
+    DispatchQueue(label: "com.hura.phonecloneios.project",
+                  attributes: .concurrent)
+    // messages socket
     var inputstream: InputStream?
     var outputstream: OutputStream?
+    // file sending socket
+    
+    var fileInputstream: InputStream?
+    var fileOutputstream: OutputStream?
+    
+    
     var host: String?
     var port: Int?
     var completeFile : Data?
     var counterDelegate:Int32 = 0,counterWrite:Int32=0
-    var connectionRequest = 0
-    
-    
     static let shared = Comunicator()
-    
     private override init(){}
     
     func initNetworkCommunication(ip:String , portshost:Int)
     {
-
-        self.connectionRequest += 1
-        host = ip     //this is IP number passing as string
-        port = portshost               //this is port number
-        Stream.getStreamsToHost(withName: host!, port: port!,inputStream: &inputstream, outputStream: &outputstream)
+        self.host = ip     //this is IP number passing as string
+        self.port = portshost               //this is port number
+        Stream.getStreamsToHost(withName: self.host!, port: self.port!,inputStream: &self.inputstream, outputStream: &self.outputstream)
         //here we are going to calling a delegate function
-        inputstream?.delegate = self as? StreamDelegate
-        outputstream?.delegate = self as? StreamDelegate
-        inputstream?.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
-        outputstream?.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
-        inputstream?.open()
-        
+        self.inputstream?.delegate = self as? StreamDelegate
+        self.outputstream?.delegate = self as? StreamDelegate
+        self.inputstream?.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
+        self.outputstream?.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
+        self.inputstream?.open()
         print("Here the input stream will open")
-        outputstream?.open()
+        self.outputstream?.open()
         print("connected")
     }
-    
-    
-}
 
-extension Comunicator : StreamDelegate {
+    
     func stream(_ aStream: Stream, handle eventCode: Stream.Event)
     {
-        
-        print("we are in delegate method")
-        print("EventCode = \(eventCode)")
-        switch (eventCode)
-        {
-        case Stream.Event.openCompleted:
-            if(aStream == outputstream)
+        queue.async {
+            print("we are in delegate method")
+            print("EventCode = \(eventCode)")
+            switch (eventCode)
             {
-                self.connectionDelegate?.connected()
-                print("output:OutPutStream opened")
-            }
-            print("client accepte")
-            
-            print("Input = openCompleted")
-            break
-            
-        case Stream.Event.errorOccurred:
-            
-            if(aStream === outputstream)
-            {
-                print("output:Error Occurred\n")
-                
-            }
-            
-            self.connectionDelegate?.disconnected()
-            print("Input : Error Occurred\n")
-            break
-            
-        case Stream.Event.endEncountered:
-            if(aStream === outputstream)
-            {
-                print("output:endEncountered\n")
-            }
-          
-                print("erroe input")
-                sleep(2)
-                if self.connectionRequest < 6{
-                    self.initNetworkCommunication(ip: self.host!, portshost: self.port!)
-                }else {
-                    print("in the else part of connection request")
+            case Stream.Event.openCompleted:
+                if(aStream == self.outputstream)
+                {
+                    self.connectionDelegate?.connected()
+                    print("output:OutPutStream opened")
+                }else if aStream === self.inputstream {
+                    print("client accepte")
+                    
+                    print("Input = openCompleted")
                 }
-            
-            self.connectionDelegate?.failed()
-            print("Input = endEncountered\n")
-            break
-            
-        case Stream.Event.hasSpaceAvailable:
-            if(aStream === outputstream)
-            {
-                print("output:hasSpaceAvailable\n")
-            }
-            
-            print("Input = hasSpaceAvailable\n")
-            break
-            
-        case Stream.Event.hasBytesAvailable:
-            if(aStream === outputstream)
-            {
-                print("output:hasBytesAvailable\n")
-            }
-            if aStream === inputstream
-            {
+             
                 
-                print("Input:hasBytesAvailable\n")
-                var buffer = [UInt8](repeating: 0, count: 1) //this breaks the bytes into groups of
-                inputstream?.read(&buffer, maxLength: 1)
-                var dataa = Data(bytes: buffer)
-                for data in dataa {
-                    switch data {
-                    case Constants.androidTotalStorageType:
-                        self.MsgDelegate?.storageFromAndroid(data: self.resolveLong())
-                        break
-                    default :
-                        break
+                break
+                
+            case Stream.Event.errorOccurred:
+                // this method whill run when the connection is not established
+                
+                if(aStream === self.outputstream)
+                {
+                    print(" message output:Error Occurred\n")
+                    
+                }else if aStream === self.inputstream {
+                    self.connectionDelegate?.disconnected()
+                    
+                    print("message Input : Error Occurred\n")
+                }
+             
+                
+                break
+                
+            case Stream.Event.endEncountered:
+                // this method runs when socket is closed
+                if(aStream === self.outputstream)
+                {
+                    print("output:endEncountered\n")
+                }else if aStream === self.inputstream{
+                    print("erroe input")
+                    
+                    print("Input = endEncountered\n")
+                    self.connectionDelegate?.disconnected()
+                }
+        
+                break
+            case Stream.Event.hasSpaceAvailable:
+                if(aStream === self.outputstream)
+                {
+                    print("output:hasSpaceAvailable\n")
+                }else if aStream === self.inputstream{
+                    print("message Input = hasSpaceAvailable\n")
+                }
+                if aStream === self.fileOutputstream{
+                    print("file out = hasSpaceAvailable\n")
+                }else if aStream === self.fileInputstream{
+                    print("file Input = hasSpaceAvailable\n")
+                }
+                
+                break
+                
+            case Stream.Event.hasBytesAvailable:
+                if(aStream === self.outputstream)
+                {
+                    print("output:hasBytesAvailable\n")
+                }
+                if aStream === self.inputstream
+                {
+                    
+                    print("Input:hasBytesAvailable\n")
+                    var buffer = [UInt8](repeating: 0, count: 1) //this breaks the bytes into groups of
+                    self.inputstream?.read(&buffer, maxLength: 1)
+                    let dataa = Data(_: buffer)
+                    for data in dataa {
+                        print("type \(data)")
+                        switch data {
+                        case Constants.androidTotalStorageType:
+                            self.MsgDelegate?.storageFromAndroid(data: self.resolveLong())
+                            break
+                        case Constants.readyFileSocketFromAndroid:
+                            self.MsgDelegate?.FileRecivingSocketFromAndroid(host: self.host!,port: self.resolveInt())
+                            break
+                        default :
+                            break
+                        }
                     }
                 }
+             
                 
+                break
+                
+            default:
+                print("default block")
             }
-            
+        }
+        
+    }
+   
+    func sendFileTypeToAndroid(msgType : UInt8){
+        switch (msgType){
+        case Constants.fileTypeImage:
+        withUnsafePointer(to: Constants.fileTypeImage) {
+                let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
+             self.outputstream?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
+               
+                // INT 8 SENT ONLY ONE BYTE
+            }
             break
-            
+        case Constants.fileTypeVideo:
+             withUnsafePointer(to: Constants.fileTypeVideo) {
+                let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
+                self.outputstream?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
+                
+                // INT 8 SENT ONLY ONE BYTE
+            }
+            break
+        case Constants.fileTypeDocuments:
+            withUnsafePointer(to: Constants.fileTypeDocuments) {
+                let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
+            self.outputstream?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
+               
+                // INT 8 SENT ONLY ONE BYTE
+            }
+            break
         default:
-            print("default block")
+            print("default")
         }
     }
-}
-extension Comunicator {
     func resolveLong() -> Int64 {
+        
         var buffer = [UInt8](repeating: 0, count: 8) //this breaks the bytes into groups of
         self.inputstream?.read(&buffer, maxLength: 8)
-        var dataa = Data(bytes: buffer)
+        var dataa = Data(_: buffer)
         dataa.reverse()
         let number = dataa.withUnsafeBytes( {(pointer: UnsafeRawBufferPointer) -> Int64 in
             return pointer.load(as: Int64.self)
@@ -168,21 +208,51 @@ extension Comunicator {
         //        return number
         return number
     }
+    func resolveInt() -> Int32 {
+        var buffer = [UInt8](repeating: 0, count: 4) //this breaks the bytes into groups of
+        self.inputstream?.read(&buffer, maxLength: 4)
+        var dataa = Data(_: buffer)
+        dataa.reverse()
+        let number = dataa.withUnsafeBytes( {(pointer: UnsafeRawBufferPointer) -> Int32 in
+            return pointer.load(as: Int32.self)
+        })
+        print("integer \(number)")
+        return number
+        
+    }
     func sentIphoneSize(type:Int8,size:Int64)  {
         // int 2 is for the switch check in the
-        
         let result = withUnsafePointer(to: type) {
             let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
-            self.outputstream?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
+            let resultO = self.outputstream?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
+            print(resultO)
             // INT 8 SENT ONLY ONE BYTE
         }
-        print(result)
+        
         var intSize = size
         let resultSize = withUnsafePointer(to: &intSize) {
             let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
-            self.outputstream?.write(unsafePointer8, maxLength: MemoryLayout<Int64>.size)
+            let resultL = self.outputstream?.write(unsafePointer8, maxLength: MemoryLayout<Int64>.size)
             // INT 8 SENT ONLY ONE BYTE
+            print(resultL)
         }
-        print(resultSize)
+        
+        
     }
+    func readyToReciveFile(type : Int8){
+        print("in the readt funtion")
+        queue.async {
+            let result = withUnsafePointer(to: type) {
+                let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
+                let resultO = self.outputstream?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
+                print("sending \(resultO)")
+                // INT 8 SENT ONLY ONE BYTE
+            }
+        }
+    }
+    
 }
+
+
+
+

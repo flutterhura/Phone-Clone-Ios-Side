@@ -10,24 +10,27 @@ import MultipeerConnectivity
 import NetworkExtension
 import Foundation
 import SystemConfiguration.CaptiveNetwork
+import Network
 
 class QrCodeScannerViewController: UIViewController {
-    
-    
-    
-    
+    var androidIncommingData :Int64 = 0
+    //variables of lissning service
+    let bonjourBrowser = NetServiceBrowser()
+    var discoveredService: NetService?
+    var SSIDname: String? = "0"
+    var incommingType: String?
     var avCaptureSession: AVCaptureSession!
     var avPreviewLayer: AVCaptureVideoPreviewLayer!
     @IBOutlet weak var animationView: UIView!
-    
-    
+    var mon: NWPathMonitor = NWPathMonitor()
+       var queue = DispatchQueue(label: "Monitor")
     @IBOutlet weak var AllScrrenCameraView: UIView!
     override func viewDidLoad() {
         super.viewDidLoad()
         avCaptureSession = AVCaptureSession()
         DispatchQueue.main.asyncAfter(deadline: .now()) {
             guard let videoCaptureDevice = AVCaptureDevice.default(for: .video) else {
-                self.failed()
+                self.failedTheQrCode()
                 return
             }
             let avVideoInput: AVCaptureDeviceInput
@@ -35,14 +38,14 @@ class QrCodeScannerViewController: UIViewController {
             do {
                 avVideoInput = try AVCaptureDeviceInput(device: videoCaptureDevice)
             } catch {
-                self.failed()
+                self.failedTheQrCode()
                 return
             }
             
             if (self.avCaptureSession.canAddInput(avVideoInput)) {
                 self.avCaptureSession.addInput(avVideoInput)
             } else {
-                self.failed()
+                self.failedTheQrCode()
                 return
             }
             
@@ -54,7 +57,7 @@ class QrCodeScannerViewController: UIViewController {
                 metadataOutput.setMetadataObjectsDelegate(self, queue: DispatchQueue.main)
                 metadataOutput.metadataObjectTypes = [.ean8, .ean13, .pdf417, .qr]
             } else {
-                self.failed()
+                self.failedTheQrCode()
                 return
             }
             
@@ -62,16 +65,24 @@ class QrCodeScannerViewController: UIViewController {
             self.avPreviewLayer.frame = self.AllScrrenCameraView.layer.bounds
             self.avPreviewLayer.videoGravity = .resizeAspectFill
             self.AllScrrenCameraView.layer.addSublayer(self.avPreviewLayer)
+//            self.AllScrrenCameraView.removeFromSuperview()
             self.avCaptureSession.startRunning()
             self.createScanningFrame()
             self.createScanningIndicator()
+            
         }
     }
     
-    
+    func startDiscovery() {
+        bonjourBrowser.delegate = self
+        self.bonjourBrowser.searchForServices(ofType: "_http._tcp.", inDomain: "local")
+    }
+    func stopDiscovery() {
+        self.bonjourBrowser.stop()
+    }
     @IBAction func backButton(_ sender: UIButton) {
         
-//        self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
+        //        self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
         //      dismiss(animated: true)
     }
     func createScanningIndicator() {
@@ -146,7 +157,7 @@ class QrCodeScannerViewController: UIViewController {
         self.animationView.layer.insertSublayer(shape, at: 0)
     }
     
-    func failed() {
+    func failedTheQrCode() {
         let ac = UIAlertController(title: "Scanner not supported", message: "Please use a device with a camera. Because this device does not support scanning a code", preferredStyle: .alert)
         ac.addAction(UIAlertAction(title: "OK", style: .default))
         present(ac, animated: true)
@@ -197,16 +208,22 @@ class QrCodeScannerViewController: UIViewController {
     }
     //make network in ios and android using stream
     // or with other device using sockets
-    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if (segue.identifier == "QrCodeToFilePicker") {
+            let getFile = segue.destination as! GetAllFilesController
+            getFile.androidIncommingData = self.androidIncommingData
+        }
+    }
 }
+
 extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
     func metadataOutput(_ output: AVCaptureMetadataOutput, didOutput metadataObjects: [AVMetadataObject], from connection: AVCaptureConnection) {
-        avCaptureSession.stopRunning()
         
         if let metadataObject = metadataObjects.first {
             guard let readableObject = metadataObject as? AVMetadataMachineReadableCodeObject else { return }
             guard let stringValue = readableObject.stringValue else { return }
             AudioServicesPlaySystemSound(SystemSoundID(kSystemSoundID_Vibrate))
+          
             found(code: stringValue)
         }
         
@@ -224,14 +241,15 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
         return ssid
     }
     func found(code: String) {
+        avCaptureSession.stopRunning()
         let qrCodeBackGround = BlockOperation()
         qrCodeBackGround.addExecutionBlock {
             let QrCodeSSPassword = code.components(separatedBy: "password")
             
-            let SSIDname: String = QrCodeSSPassword[0]
+            self.SSIDname = QrCodeSSPassword[0]
             let Password: String = QrCodeSSPassword[1]
-            print("\(SSIDname) \(Password)")
-            let configuration = NEHotspotConfiguration.init(ssid: SSIDname, passphrase: Password, isWEP: false)
+            print("\(self.SSIDname!) \(Password)")
+            let configuration = NEHotspotConfiguration.init(ssid: self.SSIDname!, passphrase: Password, isWEP: false)
             
             //        configuration.joinOnce = true
             NEHotspotConfigurationManager.shared.apply(configuration, completionHandler: {
@@ -239,8 +257,11 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                 if error != nil {
                     if error?.localizedDescription == "already associated."
                     {
-                        print("Connected")
-                        self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
+                        if self.getWiFiSsid() == self.SSIDname! {
+                            OperationQueue().addOperation {
+                                self.startDiscovery()
+                            }
+                        }
                     }
                     else{
                         print("No Connected")
@@ -249,15 +270,13 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                 else {
                     print("Connected else part")
                     // sleeo the thread for 3 secound so the socket is making connection succusfully
-                    sleep(3)
+                    
                     print(self.getWiFiSsid())
-                    if self.getWiFiSsid() == SSIDname {
-                        
-                        self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
+                    if self.getWiFiSsid() == self.SSIDname! {
+                        OperationQueue().addOperation {
+                            self.startDiscovery()
+                        }
                     }
-                    
-                    
-                    
                 }
             })
             
@@ -265,5 +284,115 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
         let qOp = OperationQueue()
         qOp.addOperation(qrCodeBackGround)
     }
+    func monitorWifi(host:String , port :Int){
+        
+        mon.pathUpdateHandler = {
+            p in
+            if p.status == .satisfied {
+                print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) connected")
+                if self.SSIDname == self.getWiFiSsid(){
+                    self.mon.cancel()
+                    DispatchQueue.main.async {
+                        Comunicator.shared.initNetworkCommunication(ip: host, portshost: port)
+                        Comunicator.shared.connectionDelegate = self
+                        //            Comunicator.shared.fileDelegate = self
+                                    Comunicator.shared.MsgDelegate = self
+                    }
+             
+                }
+            } else if p.status == .requiresConnection {
+                
+                    print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) require")
+                
+            } else if p.status == .unsatisfied {
+                
+                    print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) unsatisfy")
+            } else {
+                
+                    print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) unknown")
+            }
+        }
+        mon.start(queue: queue)
+        
+    }
+
+
     
+}
+extension QrCodeScannerViewController: NetServiceBrowserDelegate, NetServiceDelegate {
+    func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
+        self.discoveredService = service
+        self.discoveredService?.delegate = self
+        self.discoveredService?.resolve(withTimeout: 3)
+    }
+    func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String : NSNumber]) {
+        print(errorDict)
+    }
+    func netServiceBrowser(_ browser: NetServiceBrowser, didRemove service: NetService, moreComing: Bool) {
+        print(service)
+        //        self.discovered.removeAll { $0.name == service.name }
+    }
+    func netServiceDidResolveAddress(_ sender: NetService) {
+        var hostname = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+        guard let data = sender.addresses?.first else { return }
+        data.withUnsafeBytes { ptr in
+            guard let sockaddr_ptr = ptr.baseAddress?.assumingMemoryBound(to: sockaddr.self) else {
+                // handle error
+                return
+            }
+            var sockaddr = sockaddr_ptr.pointee
+            guard getnameinfo(sockaddr_ptr, socklen_t(sockaddr.sa_len), &hostname, socklen_t(hostname.count), nil, 0, NI_NUMERICHOST) == 0 else {
+                return
+            }
+        }
+        let ipAddress = String(cString:hostname)
+        //this is ip address
+        print(ipAddress)
+        // this is service name use this is the condition
+        print(sender.name)
+        
+        print(sender.port)
+        print(sender.txtRecordData()?.base64EncodedString())
+        
+        if sender.name=="phoneClone"{
+            print(ipAddress)
+            self.stopDiscovery()
+            print(sender.port)
+            self.monitorWifi(host: ipAddress, port: sender.port)
+        
+        }
+    }
+}
+extension QrCodeScannerViewController : ConnectionProtocol {
+    func failed(host: String, port: Int) {
+        print("failed")
+      //  Comunicator.shared.initNetworkCommunication(ip: host, portshost: port)
+    }
+    
+  
+    func connected() {
+        print("connected call back")
+    }
+    func disconnected() {
+        print("disconnected")
+    }
+    
+}
+extension QrCodeScannerViewController : MsgFromAndroid{
+    func FileRecivingSocketFromAndroid(host: String, port: Int32) {
+        
+    }
+    
+    
+    
+    func storageFromAndroid(data: Int64) {
+        print("data from android \(data)")
+        DispatchQueue.main.async {
+            self.androidIncommingData = data
+            self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
+
+        }
+    }
+    
+  
 }
