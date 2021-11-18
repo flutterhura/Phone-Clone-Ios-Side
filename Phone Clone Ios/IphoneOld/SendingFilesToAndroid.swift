@@ -337,6 +337,7 @@ extension SendingFilesToAndroid {
         
         func readFileAndSend(url: URL) {
             counter += 1
+            print("file size \(url.fileSize)")
             print("writen counter \(counter)")
             var newInputStreamFile:InputStream
             newInputStreamFile = InputStream(url: url)!
@@ -350,15 +351,21 @@ extension SendingFilesToAndroid {
             while newInputStreamFile.hasBytesAvailable {
                 counter += 1
                 print("avalable \(counter)")
-                var buffer = [UInt8](repeating: 0, count: 1024) //this breaks the bytes into groups of 4 bytes
+                var buffer = [UInt8](repeating: 0, count: maxReadLength) //this breaks the bytes into groups of 4 bytes
                 let numberOfBytesRead = newInputStreamFile.read(&buffer, maxLength : maxReadLength)
                 
                 print("numberOfBytesRead \(numberOfBytesRead)")
-                print("\(buffer) buffer")
+                print("\(buffer) buffer count buffer \(buffer.count)")
+                if(numberOfBytesRead < maxReadLength){
+                    let result = fileOutputstream?.write(buffer.dropLast(maxReadLength-numberOfBytesRead), maxLength: numberOfBytesRead)
+                    print("bytes written \(result) count \(counter) in true")
+                }else{
+                    let result = fileOutputstream?.write(buffer, maxLength: numberOfBytesRead)
+                    print("bytes written \(result) count \(counter) in false")
+                }
+               
                 
-                let result = fileOutputstream?.write(buffer, maxLength: buffer.count)
                 
-                print("bytes written \(result)")
                 
             }
             print("reading loop complete")
