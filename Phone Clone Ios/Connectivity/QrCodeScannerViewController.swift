@@ -23,10 +23,15 @@ class QrCodeScannerViewController: UIViewController {
     var avPreviewLayer: AVCaptureVideoPreviewLayer!
     @IBOutlet weak var animationView: UIView!
     var mon: NWPathMonitor = NWPathMonitor()
-       var queue = DispatchQueue(label: "Monitor")
+    var queue = DispatchQueue(label: "Monitor")
     @IBOutlet weak var AllScrrenCameraView: UIView!
+    @IBOutlet weak var viewForScanner: UIView!
+    var qrCode = 0
+    var checkForDestination: Character?
     override func viewDidLoad() {
         super.viewDidLoad()
+        qrCode += 1
+        print("qrcode \(qrCode)")
         avCaptureSession = AVCaptureSession()
         DispatchQueue.main.asyncAfter(deadline: .now()) {
             guard let videoCaptureDevice = AVCaptureDevice.default(for: .video) else {
@@ -62,10 +67,10 @@ class QrCodeScannerViewController: UIViewController {
             }
             
             self.avPreviewLayer = AVCaptureVideoPreviewLayer(session: self.avCaptureSession)
-            self.avPreviewLayer.frame = self.AllScrrenCameraView.layer.bounds
+            self.avPreviewLayer.frame = self.viewForScanner.layer.bounds
             self.avPreviewLayer.videoGravity = .resizeAspectFill
-            self.AllScrrenCameraView.layer.addSublayer(self.avPreviewLayer)
-//            self.AllScrrenCameraView.removeFromSuperview()
+            self.viewForScanner.layer.addSublayer(self.avPreviewLayer)
+            self.AllScrrenCameraView.isHidden = true
             self.avCaptureSession.startRunning()
             self.createScanningFrame()
             self.createScanningIndicator()
@@ -211,7 +216,9 @@ class QrCodeScannerViewController: UIViewController {
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if (segue.identifier == "QrCodeToFilePicker") {
             let getFile = segue.destination as! GetAllFilesController
+            print("storage from android \(self.androidIncommingData)")
             getFile.androidIncommingData = self.androidIncommingData
+            
         }
     }
 }
@@ -223,7 +230,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
             guard let readableObject = metadataObject as? AVMetadataMachineReadableCodeObject else { return }
             guard let stringValue = readableObject.stringValue else { return }
             AudioServicesPlaySystemSound(SystemSoundID(kSystemSoundID_Vibrate))
-          
+            
             found(code: stringValue)
         }
         
@@ -242,6 +249,9 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
     }
     func found(code: String) {
         avCaptureSession.stopRunning()
+        self.viewForScanner.isHidden = true
+        self.AllScrrenCameraView.isHidden = false
+        self.animationView.isHidden = true
         let qrCodeBackGround = BlockOperation()
         qrCodeBackGround.addExecutionBlock {
             let QrCodeSSPassword = code.components(separatedBy: "password")
@@ -254,6 +264,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
             //        configuration.joinOnce = true
             NEHotspotConfigurationManager.shared.apply(configuration, completionHandler: {
                 (error) in
+                print("NEHotspotConfigurationManager error > \(String(describing: error))") 
                 if error != nil {
                     if error?.localizedDescription == "already associated."
                     {
@@ -273,9 +284,16 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     
                     print(self.getWiFiSsid())
                     if self.getWiFiSsid() == self.SSIDname! {
-                        OperationQueue().addOperation {
-                            self.startDiscovery()
+                        if self.checkForDestination == Constants.OldPhone{
+                            OperationQueue().addOperation {
+                                self.startDiscovery()
+                            }
                         }
+                        else {
+                            self.monitorWifi(host: "un use able", port: 234)
+                        }
+                    }else{
+                        print("not connected \(self.getWiFiSsid())")
                     }
                 }
             })
@@ -292,31 +310,40 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                 print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) connected")
                 if self.SSIDname == self.getWiFiSsid(){
                     self.mon.cancel()
-                    DispatchQueue.main.async {
-                        Comunicator.shared.initNetworkCommunication(ip: host, portshost: port)
-                        Comunicator.shared.connectionDelegate = self
-                        //            Comunicator.shared.fileDelegate = self
-                                    Comunicator.shared.MsgDelegate = self
+                    if self.checkForDestination == Constants.OldPhone{
+                        DispatchQueue.main.async {
+                            Comunicator.shared.initNetworkCommunication(ip: host, portshost: port)
+                            Comunicator.shared.connectionDelegate = self
+                            //            Comunicator.shared.fileDelegate = self
+                            Comunicator.shared.MsgDelegate = self
+                        }
+                    }else if self.checkForDestination == Constants.NewPhone{
+                        print("in the new phone part")
+                        DispatchQueue.main.async {
+                            self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
+                        }
+                            
+                        
                     }
-             
+                    
                 }
             } else if p.status == .requiresConnection {
                 
-                    print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) require")
+                print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) require")
                 
             } else if p.status == .unsatisfied {
                 
-                    print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) unsatisfy")
+                print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) unsatisfy")
             } else {
                 
-                    print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) unknown")
+                print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) unknown")
             }
         }
         mon.start(queue: queue)
         
     }
-
-
+    
+    
     
 }
 extension QrCodeScannerViewController: NetServiceBrowserDelegate, NetServiceDelegate {
@@ -359,17 +386,19 @@ extension QrCodeScannerViewController: NetServiceBrowserDelegate, NetServiceDele
             self.stopDiscovery()
             print(sender.port)
             self.monitorWifi(host: ipAddress, port: sender.port)
-        
+            
         }
     }
 }
 extension QrCodeScannerViewController : ConnectionProtocol {
     func failed(host: String, port: Int) {
         print("failed")
-      //  Comunicator.shared.initNetworkCommunication(ip: host, portshost: port)
+        //  Comunicator.shared.initNetworkCommunication(ip: host, portshost: port)
     }
     
-  
+    func connectionFailed() {
+        
+    }
     func connected() {
         print("connected call back")
     }
@@ -390,9 +419,9 @@ extension QrCodeScannerViewController : MsgFromAndroid{
         DispatchQueue.main.async {
             self.androidIncommingData = data
             self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
-
+            
         }
     }
     
-  
+    
 }

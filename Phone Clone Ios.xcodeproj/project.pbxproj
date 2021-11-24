@@ -14,7 +14,7 @@
 		462CC0CE271AA92B00A905F6 /* ReciveFilesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462CC0CD271AA92B00A905F6 /* ReciveFilesViewController.swift */; };
 		462CD61126EB66B5000F9EEA /* QrCodeScannerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */; };
 		4637BFC9272BD8EB00977F50 /* DoneController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4637BFC8272BD8EB00977F50 /* DoneController.swift */; };
-		463A768727350176001BD42D /* SendingFilesToAndroid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463A768627350176001BD42D /* SendingFilesToAndroid.swift */; };
+		463F2F02274CD0880065BE22 /* SendingFilesToAndroidFromIphon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463F2F01274CD0880065BE22 /* SendingFilesToAndroidFromIphon.swift */; };
 		4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */; };
 		4642019A26E8DBD90003E635 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 4642019926E8DBD90003E635 /* Lottie */; };
 		4642019D26E8DD350003E635 /* home_screen.json in Resources */ = {isa = PBXBuildFile; fileRef = 4642019C26E8DD350003E635 /* home_screen.json */; };
@@ -50,6 +50,9 @@
 		46725D3126E360A70073768F /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1F26E360A70073768F /* Poppins-Italic.ttf */; };
 		46725D3226E360A70073768F /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */; };
 		46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */; };
+		46CCAFA72748C70F000C75D2 /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46CCAFA62748C70F000C75D2 /* SplashScreenViewController.swift */; };
+		46CCAFAA2748C82C000C75D2 /* green.gif in Resources */ = {isa = PBXBuildFile; fileRef = 46CCAFA92748C82C000C75D2 /* green.gif */; };
+		46CCAFAC2748C8F5000C75D2 /* loadingGif.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46CCAFAB2748C8F5000C75D2 /* loadingGif.swift */; };
 		46D64D52273BBA3B000F952E /* loading.json in Resources */ = {isa = PBXBuildFile; fileRef = 46D64D51273BBA3B000F952E /* loading.json */; };
 		46F507EA272D339000DA1402 /* SemiCircleProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46F507E9272D339000DA1402 /* SemiCircleProgress.swift */; };
 		46F507EC272FCD3A00DA1402 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46F507EB272FCD3A00DA1402 /* Utils.swift */; };
@@ -83,7 +86,7 @@
 		462CC0CD271AA92B00A905F6 /* ReciveFilesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReciveFilesViewController.swift; sourceTree = "<group>"; };
 		462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QrCodeScannerViewController.swift; sourceTree = "<group>"; };
 		4637BFC8272BD8EB00977F50 /* DoneController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoneController.swift; sourceTree = "<group>"; };
-		463A768627350176001BD42D /* SendingFilesToAndroid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendingFilesToAndroid.swift; sourceTree = "<group>"; };
+		463F2F01274CD0880065BE22 /* SendingFilesToAndroidFromIphon.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SendingFilesToAndroidFromIphon.swift; sourceTree = "<group>"; };
 		4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideNavigationViewController.swift; sourceTree = "<group>"; };
 		4642019C26E8DD350003E635 /* home_screen.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = home_screen.json; path = "../../../../Downloads/New folder/home_screen.json"; sourceTree = "<group>"; };
 		464F848E26EC89D0004B7A78 /* Phone Clone Ios.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Phone Clone Ios.entitlements"; sourceTree = "<group>"; };
@@ -125,6 +128,9 @@
 		46725D1F26E360A70073768F /* Poppins-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Italic.ttf"; sourceTree = "<group>"; };
 		46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
 		46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAllFilesController.swift; sourceTree = "<group>"; };
+		46CCAFA62748C70F000C75D2 /* SplashScreenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
+		46CCAFA92748C82C000C75D2 /* green.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; name = green.gif; path = "../../../../Downloads/New folder/green.gif"; sourceTree = "<group>"; };
+		46CCAFAB2748C8F5000C75D2 /* loadingGif.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = loadingGif.swift; sourceTree = "<group>"; };
 		46D64D51273BBA3B000F952E /* loading.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = loading.json; path = ../../../../Downloads/loading.json; sourceTree = "<group>"; };
 		46F507E9272D339000DA1402 /* SemiCircleProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SemiCircleProgress.swift; sourceTree = "<group>"; };
 		46F507EB272FCD3A00DA1402 /* Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
@@ -236,6 +242,7 @@
 		466C49F226E231FC00590A56 /* Phone Clone Ios */ = {
 			isa = PBXGroup;
 			children = (
+				46CCAFA82748C81C000C75D2 /* Gif */,
 				46222B6127365CA6008D5FA0 /* Communicator */,
 				467012D72734F50A0010F066 /* IphoneNew */,
 				46F507ED273004DD00DA1402 /* IphoneOld */,
@@ -256,6 +263,8 @@
 				462CC0CB271A9DF000A905F6 /* Constants.swift */,
 				46F507E9272D339000DA1402 /* SemiCircleProgress.swift */,
 				46F507EB272FCD3A00DA1402 /* Utils.swift */,
+				46CCAFA62748C70F000C75D2 /* SplashScreenViewController.swift */,
+				46CCAFAB2748C8F5000C75D2 /* loadingGif.swift */,
 			);
 			path = "Phone Clone Ios";
 			sourceTree = "<group>";
@@ -321,11 +330,19 @@
 			path = Connectivity;
 			sourceTree = "<group>";
 		};
+		46CCAFA82748C81C000C75D2 /* Gif */ = {
+			isa = PBXGroup;
+			children = (
+				46CCAFA92748C82C000C75D2 /* green.gif */,
+			);
+			path = Gif;
+			sourceTree = "<group>";
+		};
 		46F507ED273004DD00DA1402 /* IphoneOld */ = {
 			isa = PBXGroup;
 			children = (
 				46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */,
-				463A768627350176001BD42D /* SendingFilesToAndroid.swift */,
+				463F2F01274CD0880065BE22 /* SendingFilesToAndroidFromIphon.swift */,
 			);
 			path = IphoneOld;
 			sourceTree = "<group>";
@@ -461,6 +478,7 @@
 				46725D2F26E360A70073768F /* Poppins-Thin.ttf in Resources */,
 				4642019D26E8DD350003E635 /* home_screen.json in Resources */,
 				46725D2A26E360A70073768F /* Poppins-BlackItalic.ttf in Resources */,
+				46CCAFAA2748C82C000C75D2 /* green.gif in Resources */,
 				46725D3026E360A70073768F /* Poppins-SemiBold.ttf in Resources */,
 				46725D2D26E360A70073768F /* Poppins-Bold.ttf in Resources */,
 				46725D2126E360A70073768F /* Poppins-ExtraLight.ttf in Resources */,
@@ -573,11 +591,12 @@
 			files = (
 				46222B6327365CC2008D5FA0 /* ComunicatorClass.swift in Sources */,
 				464F849626ECDB3D004B7A78 /* How1ViewController.swift in Sources */,
+				463F2F02274CD0880065BE22 /* SendingFilesToAndroidFromIphon.swift in Sources */,
+				46CCAFA72748C70F000C75D2 /* SplashScreenViewController.swift in Sources */,
 				464F849A26ECDB52004B7A78 /* How3ViewController.swift in Sources */,
 				466C49F826E231FC00590A56 /* ViewController.swift in Sources */,
 				462CD61126EB66B5000F9EEA /* QrCodeScannerViewController.swift in Sources */,
 				4637BFC9272BD8EB00977F50 /* DoneController.swift in Sources */,
-				463A768727350176001BD42D /* SendingFilesToAndroid.swift in Sources */,
 				46F507EC272FCD3A00DA1402 /* Utils.swift in Sources */,
 				46545E4226E770D0004A37C6 /* FileDetailsModels.swift in Sources */,
 				46F507EA272D339000DA1402 /* SemiCircleProgress.swift in Sources */,
@@ -588,6 +607,7 @@
 				464F849826ECDB49004B7A78 /* How2ViewController.swift in Sources */,
 				4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */,
 				462CC0CC271A9DF000A905F6 /* Constants.swift in Sources */,
+				46CCAFAC2748C8F5000C75D2 /* loadingGif.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

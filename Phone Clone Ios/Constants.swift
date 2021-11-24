@@ -24,7 +24,7 @@ class Constants{
     static let fileTypeVideo : UInt8 = 12
     static let fileTypeAudio : UInt8 = 13
     static let fileTypeDocuments : UInt8 = 14
-    
+    static let fileTypeFolder : UInt8 = 15
     static let imageFolder : String = "Images"
     static let videoFolder : String = "Videos"
     static let audioFolder : String = "Audios"
@@ -33,5 +33,10 @@ class Constants{
     
     static let readyToReciveAFile : Int8 = 16
     static let readyFileSocketFromAndroid : UInt8 = 17
+    
+    // new phone and old phone
+    
+    static let NewPhone : Character = "n"
+    static let OldPhone : Character = "o"
     
 }

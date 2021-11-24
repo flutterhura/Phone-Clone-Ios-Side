@@ -19,33 +19,27 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     @IBOutlet weak var imageView: UIView!
     @IBOutlet weak var videosView: UIView!
     @IBOutlet weak var documentViews: UIView!
-    @IBOutlet weak var audioView: UIView!
-    @IBOutlet weak var contectsView: UIView!
-    
+  
     @IBOutlet weak var toolbarSubTitle: UILabel!
     @IBOutlet weak var toolbarHeading: UILabel!
     @IBOutlet weak var fourSelectedText: UILabel!
     @IBOutlet weak var imageText: UILabel!
     @IBOutlet weak var videoText: UILabel!
     @IBOutlet weak var documnetText: UILabel!
-    @IBOutlet weak var audioText: UILabel!
-    @IBOutlet weak var contactText: UILabel!
-    
+  
     @IBOutlet weak var imageSizeText: UILabel!
     @IBOutlet weak var videoSizeText: UILabel!
     @IBOutlet weak var documentSizeText: UILabel!
-    @IBOutlet weak var audioSizeText: UILabel!
-    @IBOutlet weak var contactSizeText: UILabel!
-    @IBOutlet weak var audioCheckBox: UIButton!
-    @IBOutlet weak var contactsCheckBox: UIButton!
+
     @IBOutlet weak var documentCheckBox: UIButton!
     
     var indicator: UIActivityIndicatorView? , imageIndicator : UIActivityIndicatorView?
-    var images = [UIImage]()
-    
-    var ImageUrl : Array<URL>?
-    
-    var VideosUrl : Array<URL>?
+   
+    var ImageListAssest : PHFetchResult<PHAsset>?
+    var VideoListAssest : PHFetchResult<PHAsset>?
+    var ImageListSizes : Array<Int64>?
+    var VideoListSizes : Array<Int64>?
+
     var DocumnetList : Array<FileDetailsModel>?
     
     var AudioList : Array<FileDetailsModel>?
@@ -54,7 +48,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     var documnetPathArray : Array<URL>?
     
     @IBOutlet weak var loadingAnimationView: AnimationView!
-    @IBOutlet weak var contactMainView: UIView!
+  
     @IBOutlet weak var selectedAllCheckBox: UIButton!
     @IBOutlet weak var imageCheckBox: UIButton!
     @IBOutlet weak var videoCheckBox: UIButton!
@@ -62,15 +56,15 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     var position:Int?
     // size of all the data in the variable
     var totalDataInBytes :Int64 = 0
-    var imagesDataInBytes :Int32 = 0
-    var videoDataInBytes :Int32 = 0
-    var documentsDataInBytes :Int32 = 0
+    var imagesDataInBytes :Int64 = 0
+    var videoDataInBytes :Int64 = 0
+    var documentsDataInBytes :Int64 = 0
     
-    var audiosDataInBytes :Int32 = 0
+    var audiosDataInBytes :Int64 = 0
     
     
     var imagesRetrived:Bool = false , videoRetrive:Bool = false
-    @IBOutlet weak var audioUiView: UIView!
+ 
     
     
     var androidIncommingData: Int64 = 0
@@ -79,11 +73,14 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         print("android in comming Data \(self.androidIncommingData)")
         buttonSent.isEnabled = false
         setFontSizeMultiScreen()
-        self.contactMainView.isHidden = true
-        self.audioUiView.isHidden = true
+    
         Comunicator.shared.MsgDelegate = self
+        Comunicator.shared.connectionDelegate = self
+        self.LoadLottieAnimation(play: false)
         OperationQueue().addOperation {
             self.getPhotos()
+            self.fetchAllVideos()
+            print("featching complete")
         }
         
         
@@ -91,7 +88,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     
     @IBAction func NextScreen(_ sender: UIButton) {
         print("in the next screeen")
-        performSegue(withIdentifier: "filePickingToSending", sender: self)
+        performSegue(withIdentifier: "getAllFilesToSentAllFiles", sender: self)
         print("in the sent button ")
     }
     
@@ -116,18 +113,18 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         
         if sender.isSelected {
             sender.isSelected=false
-            contactsCheckBox.isSelected=false
+           
             imageCheckBox.isSelected=false
             videoCheckBox.isSelected=false
             documentCheckBox.isSelected=false
-            audioCheckBox.isSelected=false
+           
         }else{
             sender.isSelected=true
-            contactsCheckBox.isSelected=true
+            
             imageCheckBox.isSelected=true
             videoCheckBox.isSelected=true
             documentCheckBox.isSelected=true
-            audioCheckBox.isSelected=true
+           
         }
         
     }
@@ -137,7 +134,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             selectedAllCheckBox.isSelected=false
         }else{
             sender.isSelected=true
-            if (videoCheckBox.isSelected && documentCheckBox.isSelected && audioCheckBox.isSelected && contactsCheckBox.isSelected){
+            if (videoCheckBox.isSelected && documentCheckBox.isSelected){
                 selectedAllCheckBox.isSelected=true
             }
         }
@@ -149,7 +146,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             selectedAllCheckBox.isSelected = false
         }else{
             sender.isSelected=true
-            if (imageCheckBox.isSelected && documentCheckBox.isSelected && audioCheckBox.isSelected && contactsCheckBox.isSelected){
+            if (imageCheckBox.isSelected && documentCheckBox.isSelected){
                 selectedAllCheckBox.isSelected=true
             }
         }
@@ -161,23 +158,13 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             selectedAllCheckBox.isSelected=false
         }else{
             sender.isSelected=true
-            if (videoCheckBox.isSelected && imageCheckBox.isSelected && audioCheckBox.isSelected && contactsCheckBox.isSelected){
+            if (videoCheckBox.isSelected && imageCheckBox.isSelected ){
                 selectedAllCheckBox.isSelected=true
             }
         }
     }
     
-    @IBAction func checkBoxAudio(_ sender: UIButton) {
-        if sender.isSelected {
-            sender.isSelected=false
-            selectedAllCheckBox.isSelected=false
-        }else{
-            sender.isSelected=true
-            if (videoCheckBox.isSelected && documentCheckBox.isSelected && imageCheckBox.isSelected && contactsCheckBox.isSelected){
-                selectedAllCheckBox.isSelected=true
-            }
-        }
-    }
+ 
     func showToast(message : String, font: UIFont) {
         
         let toastLabel = UILabel(frame: CGRect(x: self.view.frame.size.width/2 - 75, y: self.view.frame.size.height-100, width: 150, height: 35))
@@ -196,17 +183,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             toastLabel.removeFromSuperview()
         })
     }
-    @IBAction func checkBoxContacts(_ sender: UIButton) {
-        if sender.isSelected {
-            sender.isSelected=false
-            selectedAllCheckBox.isSelected=false
-        }else{
-            sender.isSelected=true
-            if (videoCheckBox.isSelected && documentCheckBox.isSelected && audioCheckBox.isSelected && imageCheckBox.isSelected){
-                selectedAllCheckBox.isSelected=true
-            }
-        }
-    }
+  
     func selectFiles() {
         
         
@@ -235,10 +212,10 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                 let name: NSString=url.lastPathComponent as! NSString
                 let fileSize = resources.fileSize!
                 let pathExtention = name.pathExtension
-                self.documentsDataInBytes = self.documentsDataInBytes + Int32(fileSize)
+                self.documentsDataInBytes = self.documentsDataInBytes + Int64(fileSize)
                 self.DocumnetList?.append(FileDetailsModel(FileName: name as String, FilePath: url, FileSize: fileSize, FileType: pathExtention))
                 self.documnetPathArray?.append(url)
-                self.documentSizeText.text = Utils.bytesToMbs(bytes: Int64(self.documentsDataInBytes))
+                self.documentSizeText.text = Utils.converByteToHumanReadable(bytes: Int64(self.documentsDataInBytes))
                 print ("picker size \(self.DocumnetList?.count)")
                 
             } catch {
@@ -261,28 +238,29 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if (segue.identifier == "filePickingToSending") {
-            let sentFile = segue.destination as! SendingFilesToAndroid
+        if (segue.identifier == "getAllFilesToSentAllFiles") {
+            let sentFile = segue.destination as! SendingFilesToAndroidFromIphon
             
-            sentFile.ImagesUrl = self.ImageUrl
-            sentFile.VideosUrl = self.VideosUrl
+            sentFile.ImageListAssest = self.ImageListAssest
+            sentFile.VideoListAssest = self.VideoListAssest
             sentFile.totalDataInBytes = self.totalDataInBytes
             sentFile.imagesDataInBytes = self.imagesDataInBytes
             sentFile.videoDataInBytes = self.videoDataInBytes
             sentFile.documentsDataInBytes = self.documentsDataInBytes
+        
             
         }
     }
     func LoadLottieAnimation(play : Bool) {
         if play {
             self.view.alpha = 0.5
-        
+            
             self.loadingAnimationView.isHidden = false
             self.loadingAnimationView.loopMode = .loop
             self.loadingAnimationView.play()
         }else {
             self.view.alpha = 1
-                self.loadingAnimationView.isHidden = true
+            self.loadingAnimationView.isHidden = true
             self.loadingAnimationView.stop()
         }
         
@@ -290,9 +268,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     func getPhotos() {
         
         var countData = 0
-        if nil == self.ImageUrl {
-            self.ImageUrl = [URL]()       // << create if needed !!
-        }
+       
         PHPhotoLibrary.requestAuthorization { (status) in
             switch status {
             case .authorized:
@@ -300,39 +276,42 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                 let fetchOptions = PHFetchOptions()
                 let allPhotos = PHAsset.fetchAssets(with: .image, options: fetchOptions)
                 if allPhotos.count > 0 {
-                    
+                    self.ImageListAssest = allPhotos
                     DispatchQueue.main.async {
                         self.LoadLottieAnimation(play: true)
                     }
+                    
                     for i in 0..<allPhotos.count {
                         print("i = \(i) al \(allPhotos.count)")
                         let asset = allPhotos.object(at: i)
-                        asset.requestContentEditingInput(with: PHContentEditingInputRequestOptions()) { (input, _) in
-                            let url = input?.fullSizeImageURL
-                            countData += 1
-                            self.ImageUrl?.append(url!)
-                            self.imagesDataInBytes = self.imagesDataInBytes + Int32((url?.fileSize)!)
-                            if self.ImageUrl?.count == allPhotos.count  {
-                                print("count \(countData) and arry size \(allPhotos.count)")
-                                DispatchQueue.main.async {
-                                    self.totalDataInBytes = self.totalDataInBytes + Int64(self.imagesDataInBytes)
-                                    
-                                    self.LoadLottieAnimation(play: false)
-                                    self.imageSizeText.text = Utils.bytesToMbs(bytes: Int64(self.imagesDataInBytes))
-                                    self.imagesRetrived = true
-                                    self.imageCheckBox.isSelected = true
-                                    print("imagesRetrived is true")
-                                    
-                                }
-                                
-                                self.fetchAllVideos()
-                            }
-                            print("Found number of:  \(countData) images")
+                        let resources = PHAssetResource.assetResources(for: asset) // your PHAssetNo
+                        
+                        if let resource = resources.first {
+                            let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
+                            let sizeOnDisk = Int64(bitPattern: UInt64(unsignedInt64!))
+                            self.imagesDataInBytes = self.imagesDataInBytes + sizeOnDisk
+                            print("file size\(self.imagesDataInBytes) count \(i)")
+                            
                         }
+                    }
+                    DispatchQueue.main.async {
+                        self.totalDataInBytes = self.totalDataInBytes + Int64(self.imagesDataInBytes)
+                        self.LoadLottieAnimation(play: false)
+                        self.imageSizeText.text = Utils.converByteToHumanReadable(bytes: Int64(self.imagesDataInBytes))
+                        self.imagesRetrived = true
+                        self.imageCheckBox.isSelected = true
+                        print("imagesRetrived is true")
+                        if self.imagesRetrived && self.videoRetrive {
+                            self.buttonSent.isEnabled = true
+                            print("msg sent to android")
+                            Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                            
+                        }
+                        
                     }
                     
                 }else{
-                    self.fetchAllVideos()
+                    print("no images font")
                 }
             case .denied, .restricted:
                 print("Not allowed")
@@ -350,103 +329,119 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     
     func fetchAllVideos()
     {
-        OperationQueue().addOperation {
-            
-            if nil == self.VideosUrl{
-                self.VideosUrl = [URL]()
-            }
-            let fetchOptions = PHFetchOptions()
-            fetchOptions.predicate = NSPredicate(format: "mediaType = %d ", PHAssetMediaType.video.rawValue )
-            
-            let allVideo = PHAsset.fetchAssets(with: .video, options: fetchOptions)
-            
-            if allVideo.count > 0 {
-                DispatchQueue.main.async {
-                    
-                    self.LoadLottieAnimation(play: true)
-                }
-                var check = 0
-                allVideo.enumerateObjects { (asset, index, bool) in
-                    print("bool \(asset) index \(index)")
-                    let assesChech = asset.requestContentEditingInput(with: PHContentEditingInputRequestOptions(), completionHandler: { (contentEditingInput, dictInfo) in
-                        print("check  = \(check) info = \(dictInfo)")
-                        check += 1
-                        let strURL = (contentEditingInput!.audiovisualAsset as? AVURLAsset)?.url.absoluteString
-                        
-                        let url = URL(string: strURL!)
-                        self.videoDataInBytes = self.videoDataInBytes + Int32((url?.fileSize)!)
-                        self.VideosUrl?.append(url!)
-                        print("video url \(self.VideosUrl?.count)")
-                        if allVideo.count == self.VideosUrl?.count {
-                            print("index \(index) completed \(self.VideosUrl?.count)")
-                            DispatchQueue.main.async {
-                                self.videoCheckBox.isSelected = true
-                                self.totalDataInBytes = self.totalDataInBytes + Int64(self.videoDataInBytes)
-                                
-                                self.LoadLottieAnimation(play: false)
-                                self.videoSizeText.text = Utils.bytesToMbs(bytes: Int64(self.videoDataInBytes))
-                                self.videoRetrive = true
-                                if self.imagesRetrived && self.videoRetrive {
-                                    self.buttonSent.isEnabled = true
-                                    OperationQueue().addOperation {
-                                        print("msg sent to android")
-                                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
-                                    }
-                                }
-                            }
-                        }
-                        
-                        
-                        
-                    })
-                    print("videos completed \(assesChech)")
-                }
-                
-            }else{
-                self.videoRetrive = true
-                if self.imagesRetrived && self.videoRetrive {
-                    OperationQueue().addOperation {
-                        print("msg sent to android")
-                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
-                    }
-                    
-                    //                                if self.totalDataInBytes < self.androidIncommingData{}
-                    //                                else{}
-                }
-            }
-        }
         
+         PHPhotoLibrary.requestAuthorization { (status) in
+             switch status {
+                 case .authorized:
+                 let fetchOptions = PHFetchOptions()
+                 fetchOptions.predicate = NSPredicate(format: "mediaType = %d ", PHAssetMediaType.video.rawValue )
+                 
+                 let allVideo = PHAsset.fetchAssets(with: .video, options: fetchOptions)
+                 print("all videos \(allVideo.count)")
+                 if allVideo.count > 0 {
+                     DispatchQueue.main.async {
+                         
+                         self.LoadLottieAnimation(play: true)
+                     }
+                     var check = 0
+                     self.VideoListAssest = allVideo
+                     allVideo.enumerateObjects { (single, index, bool) in
+                         print("bool \(single) index \(index)")
+                         let resources = PHAssetResource.assetResources(for: single) // your PHAssetNo
+                         
+                         if let resource = resources.first {
+                             let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
+                             let sizeOnDisk = Int64(bitPattern: UInt64(unsignedInt64!))
+                             self.videoDataInBytes = self.videoDataInBytes + sizeOnDisk
+                             print("file size\(self.videoDataInBytes)")
+                             
+                         }
+                         
+                     }
+                     DispatchQueue.main.async {
+                         self.videoCheckBox.isSelected = true
+                         self.totalDataInBytes = self.totalDataInBytes + Int64(self.videoDataInBytes)
+                         
+                         self.LoadLottieAnimation(play: false)
+                         self.videoSizeText.text = Utils.converByteToHumanReadable(bytes:Int64(self.videoDataInBytes))
+                         self.videoRetrive = true
+                         if self.imagesRetrived && self.videoRetrive {
+                             self.buttonSent.isEnabled = true
+                             
+                             print("msg sent to android")
+                             Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                             
+                         }
+                     }
+                     
+                 }else{
+                     self.videoRetrive = true
+                     if self.imagesRetrived && self.videoRetrive {
+                         print("msg sent to android")
+                         Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                         
+                         
+                         //                                if self.totalDataInBytes < self.androidIncommingData{}
+                         //                                else{}
+                     }
+                 }
+                 break
+                 
+             case .notDetermined:
+                 break
+             case .restricted:
+                 break
+             case .denied:
+                 break
+             case .limited:
+              break
+             @unknown default:
+                 print("defauilt")
+                 break
+             }}
         
     }
+    
+    
+    
 }
 
 
 extension GetAllFilesController : ConnectionProtocol {
+    func connectionFailed() {
+        print("connection failed")
+        DispatchQueue.main.async {
+            self.showAlert(title: "Connection Interpreted", msg: "Connection is interpreted due to un expected reasons", handlerOK: {
+                action in
+                self.performSegue(withIdentifier: "getAllFilesFromIphoneToMain", sender: self)
+            })
+           
+        }
+    }
+    
     func failed(host: String, port: Int) {
         
     }
     
     func connected() {
-        OperationQueue().addOperation {
-            Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: Int64(self.totalDataInBytes))
-        }
     }
     
     func disconnected() {
-        
+        print("connection ended")
+        //        DispatchQueue.main.async {
+        //            self.dismiss(animated: true, completion: nil)
+        //        }
     }
     
     
 }
-
-
 
 extension GetAllFilesController : MsgFromAndroid{
     func FileRecivingSocketFromAndroid(host: String, port: Int32) {
         
     }
     
-   
+    
     
     func storageFromAndroid(data: Int64) {
         print("storage from android \(data)")
@@ -504,14 +499,7 @@ extension GetAllFilesController{
         documentViews.layer.cornerRadius = CGFloat(cornerRadius)
         documentViews.layer.borderColor = hexStringToUIColor(hex: "#F2F5FB").cgColor
         documentViews.layer.borderWidth = CGFloat(borderWidth)
-        
-        audioView.layer.cornerRadius = CGFloat(cornerRadius)
-        audioView.layer.borderColor = hexStringToUIColor(hex: "#F2F5FB").cgColor
-        audioView.layer.borderWidth = CGFloat(borderWidth)
-        
-        contectsView.layer.cornerRadius = CGFloat(cornerRadius)
-        contectsView.layer.borderColor = hexStringToUIColor(hex: "#F2F5FB").cgColor
-        contectsView.layer.borderWidth = CGFloat(borderWidth)
+  
         
     }
     
@@ -526,14 +514,12 @@ extension GetAllFilesController{
             imageText.font = UIFont(name: imageText.font.fontName, size: 16)
             videoText.font = UIFont(name: videoText.font.fontName, size: 16)
             documnetText.font = UIFont(name: documnetText.font.fontName, size: 16)
-            audioText.font = UIFont(name: audioText.font.fontName, size: 16)
-            contactText.font = UIFont(name: contactText.font.fontName, size: 16)
+
             
             imageSizeText.font = UIFont(name: imageSizeText.font.fontName, size: 12)
             videoSizeText.font = UIFont(name: videoSizeText.font.fontName, size: 12)
             documentSizeText.font = UIFont(name: documentSizeText.font.fontName, size: 12)
-            audioSizeText.font = UIFont(name: audioSizeText.font.fontName, size: 12)
-            contactSizeText.font = UIFont(name: contactSizeText.font.fontName, size: 12)
+      
             
             
             buttonSent.titleLabel?.font = buttonSent.titleLabel?.font.withSize(14)
@@ -551,14 +537,12 @@ extension GetAllFilesController{
             imageText.font = UIFont(name: imageText.font.fontName, size: 16)
             videoText.font = UIFont(name: videoText.font.fontName, size: 16)
             documnetText.font = UIFont(name: documnetText.font.fontName, size: 16)
-            audioText.font = UIFont(name: audioText.font.fontName, size: 16)
-            contactText.font = UIFont(name: contactText.font.fontName, size: 16)
+            
             
             imageSizeText.font = UIFont(name: imageSizeText.font.fontName, size: 12)
             videoSizeText.font = UIFont(name: videoSizeText.font.fontName, size: 12)
             documentSizeText.font = UIFont(name: documentSizeText.font.fontName, size: 12)
-            audioSizeText.font = UIFont(name: audioSizeText.font.fontName, size: 12)
-            contactSizeText.font = UIFont(name: contactSizeText.font.fontName, size: 12)
+         
             
             buttonSent.titleLabel?.font = buttonSent.titleLabel?.font.withSize(14)
         }
@@ -573,15 +557,12 @@ extension GetAllFilesController{
             imageText.font = UIFont(name: imageText.font.fontName, size: 18)
             videoText.font = UIFont(name: videoText.font.fontName, size: 18)
             documnetText.font = UIFont(name: documnetText.font.fontName, size: 18)
-            audioText.font = UIFont(name: audioText.font.fontName, size: 18)
-            contactText.font = UIFont(name: contactText.font.fontName, size: 18)
+     
             
             imageSizeText.font = UIFont(name: imageSizeText.font.fontName, size: 14)
             videoSizeText.font = UIFont(name: videoSizeText.font.fontName, size: 14)
             documentSizeText.font = UIFont(name: documentSizeText.font.fontName, size: 14)
-            audioSizeText.font = UIFont(name: audioSizeText.font.fontName, size: 14)
-            contactSizeText.font = UIFont(name: contactSizeText.font.fontName, size: 14)
-            
+         
             buttonSent.titleLabel?.font = buttonSent.titleLabel?.font.withSize(16)
             
         }
@@ -595,14 +576,11 @@ extension GetAllFilesController{
             imageText.font = UIFont(name: imageText.font.fontName, size: 24)
             videoText.font = UIFont(name: videoText.font.fontName, size: 24)
             documnetText.font = UIFont(name: documnetText.font.fontName, size: 24)
-            audioText.font = UIFont(name: audioText.font.fontName, size: 24)
-            contactText.font = UIFont(name: contactText.font.fontName, size: 24)
-            
+        
             imageSizeText.font = UIFont(name: imageSizeText.font.fontName, size: 20)
             videoSizeText.font = UIFont(name: videoSizeText.font.fontName, size: 20)
             documentSizeText.font = UIFont(name: documentSizeText.font.fontName, size: 20)
-            audioSizeText.font = UIFont(name: audioSizeText.font.fontName, size: 20)
-            contactSizeText.font = UIFont(name: contactSizeText.font.fontName, size: 20)
+         
             buttonSent.titleLabel?.font = buttonSent.titleLabel?.font.withSize(22)
         }
         // ipad pro 10.5
@@ -618,14 +596,12 @@ extension GetAllFilesController{
             imageText.font = UIFont(name: imageText.font.fontName, size: 22)
             videoText.font = UIFont(name: videoText.font.fontName, size: 22)
             documnetText.font = UIFont(name: documnetText.font.fontName, size: 22)
-            audioText.font = UIFont(name: audioText.font.fontName, size: 22)
-            contactText.font = UIFont(name: contactText.font.fontName, size: 22)
+       
             
             imageSizeText.font = UIFont(name: imageSizeText.font.fontName, size: 18)
             videoSizeText.font = UIFont(name: videoSizeText.font.fontName, size: 18)
             documentSizeText.font = UIFont(name: documentSizeText.font.fontName, size: 18)
-            audioSizeText.font = UIFont(name: audioSizeText.font.fontName, size: 18)
-            contactSizeText.font = UIFont(name: contactSizeText.font.fontName, size: 18)
+           
             buttonSent.titleLabel?.font = buttonSent.titleLabel?.font.withSize(20)
         }
         // ipad pro 9.7 , ipad air 2, ipad mini 4
@@ -639,14 +615,12 @@ extension GetAllFilesController{
             imageText.font = UIFont(name: imageText.font.fontName, size: 22)
             videoText.font = UIFont(name: videoText.font.fontName, size: 22)
             documnetText.font = UIFont(name: documnetText.font.fontName, size: 22)
-            audioText.font = UIFont(name: audioText.font.fontName, size: 22)
-            contactText.font = UIFont(name: contactText.font.fontName, size: 22)
+
             
             imageSizeText.font = UIFont(name: imageSizeText.font.fontName, size: 18)
             videoSizeText.font = UIFont(name: videoSizeText.font.fontName, size: 18)
             documentSizeText.font = UIFont(name: documentSizeText.font.fontName, size: 18)
-            audioSizeText.font = UIFont(name: audioSizeText.font.fontName, size: 18)
-            contactSizeText.font = UIFont(name: contactSizeText.font.fontName, size: 18)
+    
             buttonSent.titleLabel?.font = buttonSent.titleLabel?.font.withSize(20)
         }
     }

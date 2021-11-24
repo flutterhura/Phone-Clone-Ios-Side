@@ -6,26 +6,27 @@
 //
 
 import Foundation
+import UIKit
 class Utils {
-    static func bytesToMbs(bytes : Int64) -> String {
-        var conversion :Double?
-        
-               if (bytes < 1024) {
-                conversion = Double(bytes)
-                return String(format: "%.1f",conversion!) + " Bytes"
-               } else if (bytes < 1048576) {
-                conversion = Double(bytes) / 1024;
-                return String(format: "%.1f",conversion!) + " KB"
-               } else if (bytes < 1073741824) {
-                conversion = Double(bytes) / 1048576;
-                return String(format: "%.1f",conversion!) + " MB"
-               } else {
-                conversion = Double(bytes) / 1073741824;
-                return String(format: "%.1f",conversion!) + " GB"
-               }
-    }
+    static func converByteToHumanReadable(bytes:Int64) -> String {
+         let formatter:ByteCountFormatter = ByteCountFormatter()
+         formatter.countStyle = .binary
+
+         return formatter.string(fromByteCount: Int64(bytes))
+     }
+
     static func fileMetaData(fileUrl : URL) -> String
     {
         return fileUrl.lastPathComponent + ":" + String(fileUrl.fileSize) + ":" + fileUrl.path
+    }
+}
+extension UIViewController{
+    func showAlert(title:String,msg:String,handlerOK:((UIAlertAction) -> Void)?){
+        let alert = UIAlertController(title: title, message: msg, preferredStyle: .alert)
+        let action = UIAlertAction(title: "OK", style: .cancel, handler: handlerOK)
+        alert.addAction(action)
+        DispatchQueue.main.async {
+            self.present(alert, animated: true, completion: nil)
+        }
     }
 }

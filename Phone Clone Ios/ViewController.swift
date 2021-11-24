@@ -7,6 +7,7 @@
 
 import UIKit
 import Lottie
+import Photos
 
 class ViewController: UIViewController, SideNavigationViewControllerDelegate{
 
@@ -48,12 +49,56 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
     
     @IBOutlet weak var OldTextArrowBottom: NSLayoutConstraint!
     
+    var hereToQrCodeNewOrOld: Character?
+    var countOfViewDidLoad = 0
     override func viewDidLoad() {
         super.viewDidLoad()
         self.LoadLottieAnimation()
         self.ScreenSizesAll()
         self.SideNavigationBackground.isHidden=true
+    }
+    func testingAndGettingAllVideos(){
         
+        var size: Int64 = 0
+        var count = 0
+        let manager = PHImageManager.default()
+            let option = PHVideoRequestOptions()
+        PHPhotoLibrary.requestAuthorization { (status) -> Void in
+                    let allVidOptions = PHFetchOptions()
+    
+            allVidOptions.predicate = NSPredicate(format: "mediaType = %d", PHAssetMediaType.video.rawValue)
+                    allVidOptions.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
+            let allVids = PHAsset.fetchAssets(with: allVidOptions)
+        
+                  let resources = PHAssetResource.assetResources(for: allVids[0]) // your PHAssetNo
+          
+                       var sizeOnDiskTest: Int64? = 0
+
+                       if let resource = resources.first {
+                         let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
+                         sizeOnDiskTest = Int64(bitPattern: UInt64(unsignedInt64!))
+                          
+                           print("file size test 0 \(sizeOnDiskTest)")
+                       
+                       }
+            allVids.enumerateObjects { (single, index, bool) in
+                
+//     
+                let resources = PHAssetResource.assetResources(for: single) // your PHAssetNo
+        
+                     var sizeOnDisk: Int64? = 0
+
+                     if let resource = resources.first {
+                       let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
+                       sizeOnDisk = Int64(bitPattern: UInt64(unsignedInt64!))
+                         size = size + sizeOnDisk!
+                     
+                     }
+                
+            }
+            print("completed so total == \(size)")
+
+                }
     }
     func HideSideNavigation() {
         self.hideSideNavigationView()
@@ -230,6 +275,18 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
                 self.sideViewController?.delegate = self
             }
         }
+        //NewPhone
+        if (segue.identifier == "ViewControllerToQrCode"){
+            if let controller = segue.destination as? QrCodeScannerViewController
+            {
+                if self.hereToQrCodeNewOrOld == Constants.NewPhone{
+                    controller.checkForDestination = Constants.NewPhone
+                }else if self.hereToQrCodeNewOrOld == Constants.OldPhone {
+                    controller.checkForDestination = Constants.OldPhone
+                }
+            }
+            
+        }
     }
     func hexStringToUIColor (hex:String) -> UIColor {
         var cString:String = hex.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
@@ -263,12 +320,13 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         if let touch = touches.first
         {
             if OldPhoneView == touch.view{
+                self.hereToQrCodeNewOrOld = Constants.OldPhone
                 performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
-              
-              //performSegue(withIdentifier: "mainToReciver", sender: self)
             }
             if NewPhoneView == touch.view{
+                self.hereToQrCodeNewOrOld = Constants.NewPhone
                 performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
+       
             }
             if AboutAppView == touch.view{
                

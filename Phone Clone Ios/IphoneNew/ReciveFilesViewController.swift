@@ -30,6 +30,7 @@ class ReciveFilesViewController: UIViewController {
     var fileIsComming : Bool = false
     var metaDataRecives : Bool = false
     var tellAndroidReadyness : Bool = false
+    var fileCommingFileTime : Bool = false
     var fileMetaData: [String]?
     var counterDelegate = 0
     var fileURL : URL?
@@ -46,7 +47,7 @@ class ReciveFilesViewController: UIViewController {
     var fileConnectionRequest = 0
     var recingFilesSize = 0
     var numberOfFiles : Int32 = 0
-    
+    var fileIsComingFirstTime = false
     @IBOutlet weak var totalData: UILabel!
     @IBOutlet weak var recivingDataProgressUI: UIView!
     @IBOutlet weak var totalProgressBar: SemiCircleProgress!
@@ -302,23 +303,42 @@ extension ReciveFilesViewController : StreamDelegate {
         // here we are geting the folder name and its path to save further in the folder
         
         fileURL = folderURL.appendingPathComponent(fileName)
-        if FileManager.default.fileExists(atPath: fileURL!.path) {
-            if let fileHandle = FileHandle(forWritingAtPath: fileURL!.path) {
-                //  seekToEndOfFile, writes data at the last of file(appends not override)
-                fileHandle.seekToEndOfFile()
-                fileHandle.write(data)
-                fileHandle.closeFile()
-                print("close here")
-                print("write")
-            }
-            else {
-                print("Can't open file to write.")
+        let fileManager = FileManager.default
+        if fileManager.fileExists(atPath: fileURL!.path) {
+            if self.fileIsComingFirstTime{
+                do{
+                        try fileManager.removeItem(atPath: fileURL!.path)
+                    print("file removed \(fileURL!.path)")
+                    self.fileIsComingFirstTime = false
+                    do{
+                        try data.write(to: fileURL!, options: .atomic)
+                        print("first time")
+                    }catch {
+                        print("Unable to write in new file.")
+                    }
+                    }catch let error {
+                        print("error occurred, here are the details:\n \(error)")
+                    }
+            }else{
+                
+                if let fileHandle = FileHandle(forWritingAtPath: fileURL!.path) {
+                    //  seekToEndOfFile, writes data at the last of file(appends not override)
+                    fileHandle.seekToEndOfFile()
+                    fileHandle.write(data)
+                    fileHandle.closeFile()
+                    print("close here")
+                    print("write")
+                }
+                else {
+                    print("Can't open file to write.")
+                }
             }
             
         }
         else {
             // if file does not exist write data for the first time
             do{
+                self.fileIsComingFirstTime = false
                 try data.write(to: fileURL!, options: .atomic)
                 print("first time")
             }catch {
@@ -354,12 +374,10 @@ extension ReciveFilesViewController : StreamDelegate {
             }
             if aStream === self.inputstreamSocket{
                 print("erroe input")
-                sleep(2)
-                if self.connectionRequest < 6{
-                    print("ip \(self.host!) port \(self.port!)")
-                    print("connection request \(self.connectionRequest)")
-                    self.MakeCommunicationWithAndroid(ip: self.host!, portshost: self.port!)
-                }
+                showAlert(title: "Connection Interpreted", msg: "Connection is interpreted due to un expected reasons", handlerOK: {
+                    action in
+                    self.performSegue(withIdentifier: "recivingFromAndroidToMain", sender: self)
+                })
             }
             if aStream === self.fileInputStream {
                 //                print("error occure on the file socket")
@@ -502,7 +520,7 @@ extension ReciveFilesViewController : StreamDelegate {
             if aStream === self.fileInputStream {
                 let countOfBytes = 4096
                 if metaDataRecives {
-                    
+                   
                     var lengthOfFile = 0
                     var buffer = [UInt8](repeating: 0, count: countOfBytes) //this breaks the bytes into groups of 4 bytes each
                     let getBytes = BlockOperation()
@@ -572,7 +590,7 @@ extension ReciveFilesViewController : StreamDelegate {
                                             self.inCommingDataProgress.progress = persentage
                                             persentage = persentage * 100
                                             self.recivingPersentage.text = "\( String(format: "%.1f", persentage)) %"
-                                            self.dataRecivedInMb.text = "\(Utils.bytesToMbs(bytes: Int64(self.recingFilesSize))) / \(Utils.bytesToMbs(bytes: self.sizeOfCommingData))"
+                                            self.dataRecivedInMb.text = "\(Utils.converByteToHumanReadable(bytes: Int64(self.recingFilesSize))) / \(Utils.converByteToHumanReadable(bytes: self.sizeOfCommingData))"
                                             
                                         }
                                         print("numberOfFilesRecived = \(self.numberOfFilesRecived)")
@@ -602,6 +620,7 @@ extension ReciveFilesViewController : StreamDelegate {
                         switch mybytes {
                         case Constants.FileMetaData:
                             print("in the else part")
+                            self.fileIsComingFirstTime = true
                             let bufferMeta = [UInt8](repeating: 0, count: 1)
                             var getData : Data = Data(_: bufferMeta)
                             getData = self.GetAllResolvedMetaData(inputStream: fileInputStream!)
