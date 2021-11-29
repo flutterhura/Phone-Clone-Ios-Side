@@ -29,4 +29,15 @@ extension UIViewController{
             self.present(alert, animated: true, completion: nil)
         }
     }
+    func showAlert(title:String,msg:String,handlerOK:((UIAlertAction) -> Void)?,handlerNo:((UIAlertAction) -> Void)?){
+        let alert = UIAlertController(title: title, message: msg, preferredStyle: .alert)
+        let actionOk = UIAlertAction(title: "Yes", style: .default, handler: handlerOK)
+        let actionNo = UIAlertAction(title: "No", style: .cancel, handler: handlerNo)
+        
+        alert.addAction(actionOk)
+        alert.addAction(actionNo)
+        DispatchQueue.main.async {
+            self.present(alert, animated: true, completion: nil)
+        }
+    }
 }

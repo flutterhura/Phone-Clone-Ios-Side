@@ -66,7 +66,7 @@ class SendingFilesToAndroidFromIphon: UIViewController{
     
     override func viewDidLoad() {
         super.viewDidLoad()
-     
+        UIApplication.shared.isIdleTimerDisabled = true
         self.setFontSizeMultiScreen()
         self.setTextToMbs()
         Comunicator.shared.connectionDelegate = self
@@ -84,7 +84,19 @@ class SendingFilesToAndroidFromIphon: UIViewController{
         self.textDocumentsMbs.text = Utils.converByteToHumanReadable(bytes: Int64(self.documentsDataInBytes))
     }
     
-  
+    @IBAction func goBackButton(_ sender: UIButton) {
+        showAlert(title: "Warning", msg: "Are you sure to turn off", handlerOK: {
+            action in
+            Comunicator.shared.fileOutputstream?.close()
+            Comunicator.shared.fileInputstream?.close()
+            Comunicator.shared.inputstream?.close()
+            Comunicator.shared.outputstream?.close()
+            self.performSegue(withIdentifier: "sendingFilesToAndroidToMain", sender: self)
+        },handlerNo: {_ in
+         
+        })
+    }
+    
     func readyForFile(){
         print("ready sending")
         Comunicator.shared.readyToReciveFile(type: Constants.readyToReciveAFile)
@@ -107,7 +119,7 @@ class SendingFilesToAndroidFromIphon: UIViewController{
             toastLabel.removeFromSuperview()
         })
     }
-
+    
     func initFileSendingConnection(filePort : Int){
         //this is port number
         Stream.getStreamsToHost(withName: self.host!, port: filePort,inputStream: &self.fileInputstream, outputStream: &self.fileOutputstream)
@@ -117,7 +129,7 @@ class SendingFilesToAndroidFromIphon: UIViewController{
         self.fileInputstream?.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
         self.fileOutputstream?.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
         self.fileInputstream?.open()
-      
+        
         print("Here the file input stream will open")
         self.fileOutputstream?.open()
         blockOperations.start()
@@ -260,7 +272,7 @@ extension SendingFilesToAndroidFromIphon {
             break
         default:
             print("all files are sended")
-        
+            
             break
         }
     }
@@ -277,10 +289,10 @@ extension SendingFilesToAndroidFromIphon {
         let persentageI = Float(self.sendedImagesSize) / Float(self.imagesDataInBytes)
         
         print("sent \(self.sendedImagesSize) totalImage \(self.imagesDataInBytes) persentage \(persentageI) here the text \( String(format: "%.1f", persentageI)) %")
-            //self.showToast(message: "hello in the thread", font: .systemFont(ofSize: 12.0))
+        //self.showToast(message: "hello in the thread", font: .systemFont(ofSize: 12.0))
         self.imageProgressBar.progress = persentageI
         
-                self.imagePersentageText.text = "\( String(format: "%.1f", persentageI * 100)) %"
+        self.imagePersentageText.text = "\( String(format: "%.1f", persentageI * 100)) %"
         
     }
     func updateVideoProgressBar(){
@@ -301,9 +313,9 @@ extension SendingFilesToAndroidFromIphon {
         let persentageT = Float(self.sendedFileSize) / Float(self.totalDataInBytes)
         print("sended \(self.sendedFileSize) total \(self.totalDataInBytes) persentage \(persentageT)")
         
-            self.totalPersentageText.text = "\( String(format: "%.1f", persentageT*100)) %"
+        self.totalPersentageText.text = "\( String(format: "%.1f", persentageT*100)) %"
         self.totalProgressBar.setProgress(persentageT, animated: true)
-         //   self.totalProgressBar.setProgress(persentageT, animated: true)
+        //   self.totalProgressBar.setProgress(persentageT, animated: true)
         
         
         
@@ -320,13 +332,15 @@ extension SendingFilesToAndroidFromIphon : ConnectionProtocol{
         DispatchQueue.main.async {
             self.showAlert(title: "Connection Interpreted", msg: "Connection is interpreted due to un expected reasons", handlerOK: {
                 action in
+                Comunicator.shared.inputstream?.close()
+                Comunicator.shared.outputstream?.close()
                 self.performSegue(withIdentifier: "sendingFilesToAndroidToMain", sender: self)
             })
-         
+            
         }
     }
     func disconnected() {
-       
+        
         print("disconnected msg")
     }
     
@@ -339,14 +353,26 @@ extension SendingFilesToAndroidFromIphon : ConnectionProtocol{
 }
 // extention for msg socket messages
 extension SendingFilesToAndroidFromIphon : MsgFromAndroid {
-    func FileRecivingSocketFromAndroid(host: String, port: Int32) {
+    func SocketFromAndroidForFile(host: String, port: Int32) {
         self.host = host
         self.port = Int(port)
         DispatchQueue.main.async {
-                self.initFileSendingConnection(filePort: Int(port))
+            self.initFileSendingConnection(filePort: Int(port))
         }
-            
     }
+    
+    func transferCompleted() {
+        
+    }
+    
+    func numberOfFiles(noFiles: Int32) {
+        
+    }
+    
+    func fileFolder(folderName: String) {
+        
+    }
+    
     func storageFromAndroid(data: Int64) {
         
     }
@@ -355,86 +381,86 @@ extension SendingFilesToAndroidFromIphon : MsgFromAndroid {
 extension SendingFilesToAndroidFromIphon : StreamDelegate{
     func stream(_ aStream: Stream, handle eventCode: Stream.Event)
     {
-            switch eventCode {
-                // this enevt code is for the connection
-            case Stream.Event.openCompleted :
-                if aStream === self.fileOutputstream{
-//                    print("output stream is opened mean connected")
-                    switch(self.sendingType){
-                    case self.sendingImages:
-                        print("sending the image")
-                        self.ImageListAssest![self.numberOfSendedImage].requestContentEditingInput(with: PHContentEditingInputRequestOptions()) { (input, _) in
-                            let url = input?.fullSizeImageURL
-                            print("image url \(url)")
-                            self.sentFileToAndroid(fileUrl: url!)
-                        }
-                        break
-                    case self.sendingVideo:
-                        let assesChech = self.VideoListAssest![self.numberOfSendedVideo].requestContentEditingInput(with: PHContentEditingInputRequestOptions(), completionHandler: { (contentEditingInput, dictInfo) in
-                                 let strURL = (contentEditingInput!.audiovisualAsset as? AVURLAsset)?.url.absoluteString
-                                 
-                                 let url = URL(string: strURL!)
-                            self.sentFileToAndroid(fileUrl: url!)
-                             })
-                       
+        switch eventCode {
+            // this enevt code is for the connection
+        case Stream.Event.openCompleted :
+            if aStream === self.fileOutputstream{
+                //                    print("output stream is opened mean connected")
+                switch(self.sendingType){
+                case self.sendingImages:
+                    print("sending the image")
+                    self.ImageListAssest![self.numberOfSendedImage].requestContentEditingInput(with: PHContentEditingInputRequestOptions()) { (input, _) in
+                        let url = input?.fullSizeImageURL
+                        print("image url \(url)")
+                        self.sentFileToAndroid(fileUrl: url!)
+                    }
+                    break
+                case self.sendingVideo:
+                    let assesChech = self.VideoListAssest![self.numberOfSendedVideo].requestContentEditingInput(with: PHContentEditingInputRequestOptions(), completionHandler: { (contentEditingInput, dictInfo) in
+                        let strURL = (contentEditingInput!.audiovisualAsset as? AVURLAsset)?.url.absoluteString
                         
-                        break
-                    case self.sendingDocument:
-                        self.sentFileToAndroid(fileUrl: self.DocumnetUrl![self.numberOfSendedDocument])
-                        break
-                    default:
-                        print("in the default method")
-                    }
+                        let url = URL(string: strURL!)
+                        self.sentFileToAndroid(fileUrl: url!)
+                    })
                     
-                }
-//                print("input stream is opened mean connected")
-                break
-            case Stream.Event.errorOccurred:
-                if aStream === self.fileOutputstream{
-//                    print("error ocure mean connection is not establised")
-                 
-                        self.readyForFile()
-                }
-//                print("error ocure mean connection is not establised input")
-                break
-            case Stream.Event.endEncountered:
-                if aStream === self.fileInputstream{
-//                    print("end encounted mean socket is closed")
                     
-                    self.fileInputstream?.remove(from: RunLoop.current, forMode: RunLoop.Mode.default)
-                    self.fileOutputstream?.remove(from: RunLoop.current, forMode: RunLoop.Mode.default)
-                    print("check details \(self.currentFileSendingSize)")
-                    DispatchQueue.global().async {
-                        self.onFileProgressUpdate(size: self.currentFileSendingSize)
-                    }
-                    
+                    break
+                case self.sendingDocument:
+                    self.sentFileToAndroid(fileUrl: self.DocumnetUrl![self.numberOfSendedDocument])
+                    break
+                default:
+                    print("in the default method")
                 }
-//                print("end encounted mean socket is closed")
-                break
-            case Stream.Event.hasSpaceAvailable:
-                if aStream === self.fileOutputstream{
-//                    print("output stream has space")
-                }
-//                print("input stream has space")
-                break
-            case Stream.Event.hasBytesAvailable:
-                if aStream === self.fileOutputstream{
-//                    print("out put stream have bytes")
-                }
-                if aStream === self.fileInputstream {
-//                    print("file input stream have bytes mean that data is comming ")
-                    var buffer = [UInt8](repeating: 0, count: 1) //this breaks the bytes into groups of
-                    self.fileInputstream?.read(&buffer, maxLength: 1)
-                    let dataa = Data(_: buffer)
-                    for data in dataa {
-                        print("input coming  data \(data)")
-                    }
-                    
-                }
-                break
-            default:
-                print("some other case")
+                
             }
+            //                print("input stream is opened mean connected")
+            break
+        case Stream.Event.errorOccurred:
+            if aStream === self.fileOutputstream{
+                //                    print("error ocure mean connection is not establised")
+                
+                self.readyForFile()
+            }
+            //                print("error ocure mean connection is not establised input")
+            break
+        case Stream.Event.endEncountered:
+            if aStream === self.fileInputstream{
+                //                    print("end encounted mean socket is closed")
+                
+                self.fileInputstream?.remove(from: RunLoop.current, forMode: RunLoop.Mode.default)
+                self.fileOutputstream?.remove(from: RunLoop.current, forMode: RunLoop.Mode.default)
+                print("check details \(self.currentFileSendingSize)")
+                DispatchQueue.global().async {
+                    self.onFileProgressUpdate(size: self.currentFileSendingSize)
+                }
+                
+            }
+            //                print("end encounted mean socket is closed")
+            break
+        case Stream.Event.hasSpaceAvailable:
+            if aStream === self.fileOutputstream{
+                //                    print("output stream has space")
+            }
+            //                print("input stream has space")
+            break
+        case Stream.Event.hasBytesAvailable:
+            if aStream === self.fileOutputstream{
+                //                    print("out put stream have bytes")
+            }
+            if aStream === self.fileInputstream {
+                //                    print("file input stream have bytes mean that data is comming ")
+                var buffer = [UInt8](repeating: 0, count: 1) //this breaks the bytes into groups of
+                self.fileInputstream?.read(&buffer, maxLength: 1)
+                let dataa = Data(_: buffer)
+                for data in dataa {
+                    print("input coming  data \(data)")
+                }
+                
+            }
+            break
+        default:
+            print("some other case")
+        }
     }
 }
 // this extention is for the sending file
@@ -466,7 +492,7 @@ extension SendingFilesToAndroidFromIphon {
             default:
                 print("in the default")
             }
-          
+            
             let stringMsg = Utils.fileMetaData(fileUrl: fileUrl)
             print("string meta data \(stringMsg) and file size actual \(self.currentFileSendingSize)")
             let encodedDataArray = [UInt8](stringMsg.utf8)
@@ -478,39 +504,39 @@ extension SendingFilesToAndroidFromIphon {
             }
             
             self.counter += 1
-                //            print("file size \(url.fileSize)")
-                //            print("writen counter \(counter)")
-                var newInputStreamFile:InputStream
-                newInputStreamFile = InputStream(url: fileUrl)!
-                
-                newInputStreamFile.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
-                newInputStreamFile.open()
-                let maxReadLength = 2048
-                
-                var counter = 0
+            //            print("file size \(url.fileSize)")
+            //            print("writen counter \(counter)")
+            var newInputStreamFile:InputStream
+            newInputStreamFile = InputStream(url: fileUrl)!
             
-                while newInputStreamFile.hasBytesAvailable {
-                    counter += 1
-                    //                print("avalable \(counter)")
-                    var buffer = [UInt8](repeating: 0, count: maxReadLength) //this breaks the bytes into groups of 4 bytes
-                    let numberOfBytesRead = newInputStreamFile.read(&buffer, maxLength : maxReadLength)
-                    
-                    //                print("numberOfBytesRead \(numberOfBytesRead)")
-                    //print("\(buffer) buffer count buffer \(buffer.count)")
-                    
-                    if(numberOfBytesRead < maxReadLength){
-                        let result = self.fileOutputstream?.write(buffer.dropLast(maxReadLength-numberOfBytesRead), maxLength: numberOfBytesRead)
-                        //                    print("bytes written \(result) count \(counter) in true")
-                    }else{
-                        let result = self.fileOutputstream?.write(buffer, maxLength: numberOfBytesRead)
-                        //                    print("bytes written \(result) count \(counter) in false")
-                    }
-                    
+            newInputStreamFile.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
+            newInputStreamFile.open()
+            let maxReadLength = 2048
+            
+            var counter = 0
+            
+            while newInputStreamFile.hasBytesAvailable {
+                counter += 1
+                //                print("avalable \(counter)")
+                var buffer = [UInt8](repeating: 0, count: maxReadLength) //this breaks the bytes into groups of 4 bytes
+                let numberOfBytesRead = newInputStreamFile.read(&buffer, maxLength : maxReadLength)
+                
+                //                print("numberOfBytesRead \(numberOfBytesRead)")
+                //print("\(buffer) buffer count buffer \(buffer.count)")
+                
+                if(numberOfBytesRead < maxReadLength){
+                    let result = self.fileOutputstream?.write(buffer.dropLast(maxReadLength-numberOfBytesRead), maxLength: numberOfBytesRead)
+                    //                    print("bytes written \(result) count \(counter) in true")
+                }else{
+                    let result = self.fileOutputstream?.write(buffer, maxLength: numberOfBytesRead)
+                    //                    print("bytes written \(result) count \(counter) in false")
                 }
-                print("reading loop complete")
-                newInputStreamFile.remove(from: RunLoop.current, forMode: RunLoop.Mode.default)
-                newInputStreamFile.close()
-         
+                
+            }
+            print("reading loop complete")
+            newInputStreamFile.remove(from: RunLoop.current, forMode: RunLoop.Mode.default)
+            newInputStreamFile.close()
+            
         }
         
     }

@@ -17,6 +17,8 @@ class DoneController: UIViewController {
     }
     
     @IBAction func GoToMainScrenn(_ sender: Any) {
+        Comunicator.shared.outputstream?.close()
+        Comunicator.shared.inputstream?.close()
         self.performSegue(withIdentifier: "doneToMainScreen", sender: self)
     }
 }

@@ -49,6 +49,7 @@
 		46725D3026E360A70073768F /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1E26E360A70073768F /* Poppins-SemiBold.ttf */; };
 		46725D3126E360A70073768F /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1F26E360A70073768F /* Poppins-Italic.ttf */; };
 		46725D3226E360A70073768F /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */; };
+		46B3E67B27549E6C0018958C /* NsdAndBonjureLisner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46B3E67A27549E6C0018958C /* NsdAndBonjureLisner.swift */; };
 		46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */; };
 		46CCAFA72748C70F000C75D2 /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46CCAFA62748C70F000C75D2 /* SplashScreenViewController.swift */; };
 		46CCAFAA2748C82C000C75D2 /* green.gif in Resources */ = {isa = PBXBuildFile; fileRef = 46CCAFA92748C82C000C75D2 /* green.gif */; };
@@ -127,6 +128,7 @@
 		46725D1E26E360A70073768F /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
 		46725D1F26E360A70073768F /* Poppins-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Italic.ttf"; sourceTree = "<group>"; };
 		46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
+		46B3E67A27549E6C0018958C /* NsdAndBonjureLisner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NsdAndBonjureLisner.swift; sourceTree = "<group>"; };
 		46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAllFilesController.swift; sourceTree = "<group>"; };
 		46CCAFA62748C70F000C75D2 /* SplashScreenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
 		46CCAFA92748C82C000C75D2 /* green.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; name = green.gif; path = "../../../../Downloads/New folder/green.gif"; sourceTree = "<group>"; };
@@ -175,6 +177,7 @@
 			isa = PBXGroup;
 			children = (
 				46222B6227365CC2008D5FA0 /* ComunicatorClass.swift */,
+				46B3E67A27549E6C0018958C /* NsdAndBonjureLisner.swift */,
 			);
 			path = Communicator;
 			sourceTree = "<group>";
@@ -603,6 +606,7 @@
 				462CC0CE271AA92B00A905F6 /* ReciveFilesViewController.swift in Sources */,
 				466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */,
 				46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */,
+				46B3E67B27549E6C0018958C /* NsdAndBonjureLisner.swift in Sources */,
 				464F849326ECD661004B7A78 /* AboutViewController.swift in Sources */,
 				464F849826ECDB49004B7A78 /* How2ViewController.swift in Sources */,
 				4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */,

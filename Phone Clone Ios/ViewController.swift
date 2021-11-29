@@ -10,7 +10,7 @@ import Lottie
 import Photos
 
 class ViewController: UIViewController, SideNavigationViewControllerDelegate{
-
+    
     @IBOutlet weak var AboutAppView: UIView!
     @IBOutlet weak var NewPhoneView: UIView!
     @IBOutlet weak var OldPhoneView: UIView!
@@ -49,7 +49,7 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
     
     @IBOutlet weak var OldTextArrowBottom: NSLayoutConstraint!
     
-    var hereToQrCodeNewOrOld: Character?
+    var hereToQrCodeNewOrOld: UInt8?
     var countOfViewDidLoad = 0
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -62,50 +62,50 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         var size: Int64 = 0
         var count = 0
         let manager = PHImageManager.default()
-            let option = PHVideoRequestOptions()
+        let option = PHVideoRequestOptions()
         PHPhotoLibrary.requestAuthorization { (status) -> Void in
-                    let allVidOptions = PHFetchOptions()
-    
+            let allVidOptions = PHFetchOptions()
+            
             allVidOptions.predicate = NSPredicate(format: "mediaType = %d", PHAssetMediaType.video.rawValue)
-                    allVidOptions.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
+            allVidOptions.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
             let allVids = PHAsset.fetchAssets(with: allVidOptions)
-        
-                  let resources = PHAssetResource.assetResources(for: allVids[0]) // your PHAssetNo
-          
-                       var sizeOnDiskTest: Int64? = 0
-
-                       if let resource = resources.first {
-                         let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
-                         sizeOnDiskTest = Int64(bitPattern: UInt64(unsignedInt64!))
-                          
-                           print("file size test 0 \(sizeOnDiskTest)")
-                       
-                       }
+            
+            let resources = PHAssetResource.assetResources(for: allVids[0]) // your PHAssetNo
+            
+            var sizeOnDiskTest: Int64? = 0
+            
+            if let resource = resources.first {
+                let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
+                sizeOnDiskTest = Int64(bitPattern: UInt64(unsignedInt64!))
+                
+                print("file size test 0 \(sizeOnDiskTest)")
+                
+            }
             allVids.enumerateObjects { (single, index, bool) in
                 
-//     
+                //
                 let resources = PHAssetResource.assetResources(for: single) // your PHAssetNo
-        
-                     var sizeOnDisk: Int64? = 0
-
-                     if let resource = resources.first {
-                       let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
-                       sizeOnDisk = Int64(bitPattern: UInt64(unsignedInt64!))
-                         size = size + sizeOnDisk!
-                     
-                     }
+                
+                var sizeOnDisk: Int64? = 0
+                
+                if let resource = resources.first {
+                    let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
+                    sizeOnDisk = Int64(bitPattern: UInt64(unsignedInt64!))
+                    size = size + sizeOnDisk!
+                    
+                }
                 
             }
             print("completed so total == \(size)")
-
-                }
+            
+        }
     }
     func HideSideNavigation() {
         self.hideSideNavigationView()
     }
     
     var sideViewController : SideNavigationViewController?
-  
+    
     
     @IBAction func tagGestureClickLisner(_ sender: UITapGestureRecognizer) {
         self.hideSideNavigationView()
@@ -195,7 +195,7 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         
         // ipad pro 10.5
         else if (self.view.frame.width == 834 || self.view.frame.width == 820 ||
-                    self.view.frame.width == 810) {
+                 self.view.frame.width == 810) {
             
             makeCurveAndShadowCenterViews(cornerRadius: 18, borderWidth: 5, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
             makeCurveAndShadowBottomViews(cornerRadius: 18, borderWidth: 7)
@@ -221,7 +221,7 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
     func UiElimentsSettings(stackViewSetting:Float,OldViewLeading:Float,OldViewTop:Float,NewViewTop:Float,NewViewLeading:Float,textConstrain:Float,arrowConstrain:Float) {
         StackViewCenter.spacing=CGFloat(stackViewSetting)
         oldViewLeadingCordinate.constant=CGFloat(OldViewLeading)
-  
+        
         oldPhoneTopCordinates.constant=CGFloat(OldViewTop)
         newPhoneTopContrains.constant=CGFloat(NewViewTop)
         newPhoneLeadingConstrain.constant=CGFloat(NewViewLeading)
@@ -229,7 +229,7 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         NewTextBottomConstrain.constant=CGFloat(textConstrain)
         OldTextBottomConstrain.constant=CGFloat(textConstrain)
         OldPhoneTextConstrainLeading.constant=CGFloat(textConstrain)
-   
+        
         NewTextArrowBottomConstrain.constant=CGFloat(textConstrain+3)
         NewTextArrowRightConstrain.constant=CGFloat(arrowConstrain)
         OldTextArrowRightConstrain.constant=CGFloat(arrowConstrain)
@@ -246,14 +246,14 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
     }
     func AllText(toolbarHeadingValue:Float,toolbarSubHeadingValue:Float,NewOldValue:Float,HowAboutValue:Float) {
         //text Sizes
-   
+        
         toolbarHeading.font = UIFont(name: toolbarHeading.font.fontName, size: CGFloat(toolbarHeadingValue))
-    
+        
         toolbarSubheading.font = UIFont(name: toolbarSubheading.font.fontName, size: CGFloat(toolbarSubHeadingValue))
-    
+        
         OldPhoneText.font = UIFont(name: OldPhoneText.font.fontName, size: CGFloat(NewOldValue))
         NewPhoneText.font = UIFont(name: NewPhoneText.font.fontName, size: CGFloat(NewOldValue))
-    
+        
         HowToUseAppText.font = UIFont(name: HowToUseAppText.font.fontName, size: CGFloat(HowAboutValue))
         AboutTheAppText.font = UIFont(name: AboutTheAppText.font.fontName, size: CGFloat(HowAboutValue))
     }
@@ -279,10 +279,10 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         if (segue.identifier == "ViewControllerToQrCode"){
             if let controller = segue.destination as? QrCodeScannerViewController
             {
-                if self.hereToQrCodeNewOrOld == Constants.NewPhone{
-                    controller.checkForDestination = Constants.NewPhone
-                }else if self.hereToQrCodeNewOrOld == Constants.OldPhone {
-                    controller.checkForDestination = Constants.OldPhone
+                if self.hereToQrCodeNewOrOld == Constants.newClick{
+                    controller.checkForDestination = Constants.newClick
+                }else if self.hereToQrCodeNewOrOld == Constants.oldClick {
+                    controller.checkForDestination = Constants.oldClick
                 }
             }
             
@@ -320,20 +320,20 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         if let touch = touches.first
         {
             if OldPhoneView == touch.view{
-                self.hereToQrCodeNewOrOld = Constants.OldPhone
+                self.hereToQrCodeNewOrOld = Constants.oldClick
                 performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
             }
             if NewPhoneView == touch.view{
-                self.hereToQrCodeNewOrOld = Constants.NewPhone
+                self.hereToQrCodeNewOrOld = Constants.newClick
                 performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
-       
+                
             }
             if AboutAppView == touch.view{
-               
+                
                 performSegue(withIdentifier: "ViewToAbout", sender: self)
             }
             if HowToUseAppView == touch.view{
-               
+                
                 performSegue(withIdentifier: "ViewToHow1", sender: self)
             }
         }

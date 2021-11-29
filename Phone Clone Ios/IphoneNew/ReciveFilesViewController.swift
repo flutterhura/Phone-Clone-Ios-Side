@@ -17,7 +17,7 @@ class ReciveFilesViewController: UIViewController {
     var port: Int?
     var numberOfFilesRecived = 0
     var connectionRequest = 0
-    var phoneUsedStorage: Int64 = 0
+    var phoneFreeStorage: Int64 = 0
     var currentConnectedIp: String?
     var endOfFile = false
     var folderUrl : URL?
@@ -66,16 +66,19 @@ class ReciveFilesViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.startDiscoveryingNsd()
+        UIApplication.shared.isIdleTimerDisabled = true
+        Comunicator.shared.connectionDelegate = self
+        Comunicator.shared.MsgDelegate = self
         self.userProgressBar.isHidden = true
         self.recivingDataProgressUI.isHidden = true
         self.inCommingDataProgress.layer.cornerRadius = 10
         self.inCommingDataProgress.clipsToBounds = true
-//            self.inCommingDataProgress.layer.sublayers![1].cornerRadius = 4
-//            self.inCommingDataProgress.subviews[1].clipsToBounds = true
-        phoneUsedStorage = UIDevice.current.freeDiskSpaceInBytes
+        //            self.inCommingDataProgress.layer.sublayers![1].cornerRadius = 4
+        //            self.inCommingDataProgress.subviews[1].clipsToBounds = true
+        phoneFreeStorage = UIDevice.current.freeDiskSpaceInBytes
         totalStorage = UIDevice.current.totalDiskSpaceInBytes
         usedStorage = UIDevice.current.usedDiskSpaceInBytes
+        
         let persentage = Float(usedStorage!) / Float(totalStorage!)
         print("persentage \(persentage)")
         totalProgressBar.setProgress(progress: CGFloat(persentage), animated: true)
@@ -93,8 +96,9 @@ class ReciveFilesViewController: UIViewController {
         totalProgressBar.fonttitle = UIFont(name: "Poppins", size: 12)!
         totalProgressBar.title = "Used Data"
         totalProgressBar.percentLabelFormat = "%.1f%%"
-        // FileInCommingProgress()
-        // Do any additional setup after loading the view.
+        
+   
+     
     }
     func progressnCommingDataSemiBar(persent :CGFloat)  {
         self.userProgressBar.isHidden = false
@@ -113,6 +117,19 @@ class ReciveFilesViewController: UIViewController {
         userProgressBar.percentLabelFormat = "%.1f%%"
     }
     
+    @IBAction func GoBackButton(_ sender: Any) {
+        showAlert(title: "Warning", msg: "Are you sure to turn off", handlerOK: {
+            action in
+            self.inputstreamSocket?.close()
+            self.outputstreamSocket?.close()
+            self.fileInputStream?.close()
+            self.fileOutputStream?.close()
+            self.performSegue(withIdentifier: "recivingFromAndroidToMain", sender: self)
+            
+        },handlerNo: {_ in
+            
+        })
+    }
     //make network in ios and android using stream
     // or with other device using sockets
     func MakeCommunicationWithAndroid(ip:String , portshost:Int)
@@ -160,15 +177,15 @@ class ReciveFilesViewController: UIViewController {
     }
     func FileInCommingProgress() {
         UIView.animateKeyframes(withDuration: 1, delay: 0.0, options: [], animations: {
-//            self.totalDataToTop.constant = 20
-//            self.barSpaceToTotalData.constant = 20
+            //            self.totalDataToTop.constant = 20
+            //            self.barSpaceToTotalData.constant = 20
             self.totalData.transform = self.totalData.transform.translatedBy( x: 0.0, y: -25.0  )
             self.progressBarView.transform = self.totalData.transform.translatedBy( x: 0.0, y: -25.0  )
             self.recivingDataProgressUI.transform = self.totalData.transform.translatedBy( x: 0.0, y: -45.0  )
         }, completion: {_ in
             print("Completed")
-//
-
+            //
+            
             self.recivingDataProgressUI.isHidden = false
         })
     }
@@ -307,7 +324,7 @@ extension ReciveFilesViewController : StreamDelegate {
         if fileManager.fileExists(atPath: fileURL!.path) {
             if self.fileIsComingFirstTime{
                 do{
-                        try fileManager.removeItem(atPath: fileURL!.path)
+                    try fileManager.removeItem(atPath: fileURL!.path)
                     print("file removed \(fileURL!.path)")
                     self.fileIsComingFirstTime = false
                     do{
@@ -316,9 +333,9 @@ extension ReciveFilesViewController : StreamDelegate {
                     }catch {
                         print("Unable to write in new file.")
                     }
-                    }catch let error {
-                        print("error occurred, here are the details:\n \(error)")
-                    }
+                }catch let error {
+                    print("error occurred, here are the details:\n \(error)")
+                }
             }else{
                 
                 if let fileHandle = FileHandle(forWritingAtPath: fileURL!.path) {
@@ -466,14 +483,14 @@ extension ReciveFilesViewController : StreamDelegate {
                                 self.sizeOfCommingData = resolveLong()
                                 print("incomming \(sizeOfCommingData) phone used \(usedStorage) total \(totalStorage)")
                                 let Persentage :Float?
-                                if self.phoneUsedStorage > self.sizeOfCommingData {
-                                    print("totalStorage \(self.sizeOfCommingData) avalable space \(self.phoneUsedStorage)")
+                                if self.phoneFreeStorage > self.sizeOfCommingData {
+                                    print("totalStorage \(self.sizeOfCommingData) avalable space \(self.phoneFreeStorage)")
                                     Persentage = Float((self.sizeOfCommingData + self.usedStorage!)) / Float( self.totalStorage!)
                                     self.progressnCommingDataSemiBar(persent: CGFloat(Persentage!))
-                                    self.sentMsgToAndroid(type: Constants.totalStorageOfIos, size: self.phoneUsedStorage)
+                                    self.sentMsgToAndroid(type: Constants.totalStorageOfIos, size: self.phoneFreeStorage)
                                 }
                                 else {
-                                    self.sentMsgToAndroid(type: Constants.totalStorageOfIos, size: self.phoneUsedStorage)
+                                    self.sentMsgToAndroid(type: Constants.totalStorageOfIos, size: self.phoneFreeStorage)
                                     print("no data is not able to transfering")
                                 }
                                 break
@@ -520,7 +537,7 @@ extension ReciveFilesViewController : StreamDelegate {
             if aStream === self.fileInputStream {
                 let countOfBytes = 4096
                 if metaDataRecives {
-                   
+                    
                     var lengthOfFile = 0
                     var buffer = [UInt8](repeating: 0, count: countOfBytes) //this breaks the bytes into groups of 4 bytes each
                     let getBytes = BlockOperation()
@@ -694,6 +711,91 @@ extension ReciveFilesViewController : StreamDelegate {
         return dataString
     }
 }
+
+// extentions for connection
+ // extention for msg socket connected check
+extension ReciveFilesViewController : ConnectionProtocol{
+    func connected() {
+        
+    }
+    
+    func connectionFailed() {
+        showAlert(title: "Connection Interpreted", msg: "Connection is interpreted due to un expected reasons", handlerOK: {
+            action in
+            Comunicator.shared.inputstream?.close()
+            Comunicator.shared.outputstream?.close()
+            self.performSegue(withIdentifier: "recivingFromAndroidToMain", sender: self)
+        })
+    }
+    
+    func disconnected() {
+        
+    }
+    
+    func failed(host: String, port: Int) {
+        
+    }
+}
+// extention for msg socket messages
+extension ReciveFilesViewController : MsgFromAndroid {
+    func storageFromAndroid(data: Int64) {
+        print("Android total storage in iphone reciving side")
+        // sending file iphone storage to android
+        self.sizeOfCommingData = data
+        print("incomming \(sizeOfCommingData) phone used \(self.phoneFreeStorage) total \(totalStorage)")
+            let Persentage :Float?
+            if self.phoneFreeStorage > self.sizeOfCommingData {
+                print("totalStorage \(self.sizeOfCommingData) avalable space \(self.phoneFreeStorage)")
+                Persentage = Float((self.sizeOfCommingData + self.usedStorage!)) / Float( self.totalStorage!)
+                DispatchQueue.main.async {
+                    self.progressnCommingDataSemiBar(persent: CGFloat(Persentage!))
+                    
+                }
+                Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+            }
+            else {
+                Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                print("no data is not able to transfering")
+            }
+    }
+    
+    func SocketFromAndroidForFile(host: String, port: Int32) {
+        DispatchQueue.main.async {
+            self.fileCorrepted = true
+            self.endOfFile = false
+            print("in the case 10")
+            self.currentConnectedIp = host
+            self.portFile = port
+         
+            print(self.portFile)
+            print(self.currentConnectedIp!)
+            self.MakeFileSocketConnection()
+        }
+   
+    }
+    
+    func transferCompleted() {
+        DispatchQueue.main.async {
+            self.performSegue(withIdentifier: "fileRecivingToDone", sender: self)
+        }
+    }
+    
+    func numberOfFiles(noFiles: Int32) {
+        DispatchQueue.main.async {
+            print("number of files\(noFiles)")
+            if noFiles != 0 {
+                self.FileInCommingProgress()
+            }
+        }
+        
+    }
+    
+    func fileFolder(folderName: String) {
+        self.inComingFileType = folderName
+    }
+}
+
+
 extension UIDevice {
     func MBFormatter(_ bytes: Int64) -> String {
         let formatter = ByteCountFormatter()
