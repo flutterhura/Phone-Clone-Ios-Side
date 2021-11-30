@@ -118,7 +118,7 @@ class Comunicator : NSObject,StreamDelegate{
                     print("erroe input")
                     
                     print("Input = endEncountered\n")
-                    self.connectionDelegate?.disconnected()
+                    self.connectionDelegate?.connectionFailed()
                 }
                 
                 break

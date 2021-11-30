@@ -14,6 +14,7 @@
 		462CC0CE271AA92B00A905F6 /* ReciveFilesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462CC0CD271AA92B00A905F6 /* ReciveFilesViewController.swift */; };
 		462CD61126EB66B5000F9EEA /* QrCodeScannerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */; };
 		4637BFC9272BD8EB00977F50 /* DoneController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4637BFC8272BD8EB00977F50 /* DoneController.swift */; };
+		463AB96D27562C1E0004A198 /* connection_lines.json in Resources */ = {isa = PBXBuildFile; fileRef = 463AB96C27562C1E0004A198 /* connection_lines.json */; };
 		463F2F02274CD0880065BE22 /* SendingFilesToAndroidFromIphon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 463F2F01274CD0880065BE22 /* SendingFilesToAndroidFromIphon.swift */; };
 		4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */; };
 		4642019A26E8DBD90003E635 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 4642019926E8DBD90003E635 /* Lottie */; };
@@ -87,6 +88,7 @@
 		462CC0CD271AA92B00A905F6 /* ReciveFilesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReciveFilesViewController.swift; sourceTree = "<group>"; };
 		462CD61026EB66B5000F9EEA /* QrCodeScannerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QrCodeScannerViewController.swift; sourceTree = "<group>"; };
 		4637BFC8272BD8EB00977F50 /* DoneController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoneController.swift; sourceTree = "<group>"; };
+		463AB96C27562C1E0004A198 /* connection_lines.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = connection_lines.json; path = "../../../../Desktop/phone clone animations/connection_lines.json"; sourceTree = "<group>"; };
 		463F2F01274CD0880065BE22 /* SendingFilesToAndroidFromIphon.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SendingFilesToAndroidFromIphon.swift; sourceTree = "<group>"; };
 		4642019626E8BCFF0003E635 /* SideNavigationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideNavigationViewController.swift; sourceTree = "<group>"; };
 		4642019C26E8DD350003E635 /* home_screen.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; name = home_screen.json; path = "../../../../Downloads/New folder/home_screen.json"; sourceTree = "<group>"; };
@@ -186,6 +188,7 @@
 			isa = PBXGroup;
 			children = (
 				46D64D51273BBA3B000F952E /* loading.json */,
+				463AB96C27562C1E0004A198 /* connection_lines.json */,
 				4642019C26E8DD350003E635 /* home_screen.json */,
 			);
 			path = Animations;
@@ -485,6 +488,7 @@
 				46725D3026E360A70073768F /* Poppins-SemiBold.ttf in Resources */,
 				46725D2D26E360A70073768F /* Poppins-Bold.ttf in Resources */,
 				46725D2126E360A70073768F /* Poppins-ExtraLight.ttf in Resources */,
+				463AB96D27562C1E0004A198 /* connection_lines.json in Resources */,
 				46725D2426E360A70073768F /* Poppins-BoldItalic.ttf in Resources */,
 				46725D2526E360A70073768F /* Poppins-Light.ttf in Resources */,
 				46725D2926E360A70073768F /* Poppins-ExtraBold.ttf in Resources */,

@@ -6,17 +6,37 @@
 //
 
 import Foundation
+protocol connectionLisner{
+    func getIpAndPort (ip : String, port : Int)
+}
 class NsdAndBonjureLisner : NSObject{
     //variables of lissning service
     let bonjourBrowser = NetServiceBrowser()
     var discoveredService: NetService?
+    private let queue =
+    DispatchQueue(label: "com.hura.phonecloneios.project.bonjure",
+                  attributes: .concurrent)
+    var connectionLisnerCallback : connectionLisner?
+    // this thing make it a singolton class
+    static let shared = NsdAndBonjureLisner()
+    var firstTime = true
     func startDiscovery() {
-        bonjourBrowser.delegate = self
-        self.bonjourBrowser.searchForServices(ofType: "_http._tcp.", inDomain: "local")
+        if firstTime {
+            queue.async {
+                print("first time")
+                self.bonjourBrowser.delegate = self
+                self.bonjourBrowser.searchForServices(ofType: "_http._tcp.", inDomain: "local")
+            }
+          
+            firstTime = false
+        }
+        
+        print("every time")
     }
     
 }
 extension NsdAndBonjureLisner : NetServiceBrowserDelegate, NetServiceDelegate {
+    
     func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
         discoveredService = service
         discoveredService?.delegate = self
@@ -54,7 +74,9 @@ extension NsdAndBonjureLisner : NetServiceBrowserDelegate, NetServiceDelegate {
         if sender.name=="phoneClone"{
             print(ipAddress)
             print(sender.port)
-//            initNetworkCommunication(ip: ipAddress, portshost: sender.port)
+            print("in the singolton class")
+            self.connectionLisnerCallback?.getIpAndPort(ip: ipAddress, port: sender.port)
+            //            initNetworkCommunication(ip: ipAddress, portshost: sender.port)
             
         }
         

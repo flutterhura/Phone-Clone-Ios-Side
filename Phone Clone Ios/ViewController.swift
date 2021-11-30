@@ -53,53 +53,14 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
     var countOfViewDidLoad = 0
     override func viewDidLoad() {
         super.viewDidLoad()
+        print("in the view controller method on load in main screen")
         self.LoadLottieAnimation()
         self.ScreenSizesAll()
+        NsdAndBonjureLisner.shared.startDiscovery()
+//        NsdAndBonjureLisner.shared.connectionLisnerCallback = sel
         self.SideNavigationBackground.isHidden=true
     }
-    func testingAndGettingAllVideos(){
-        
-        var size: Int64 = 0
-        var count = 0
-        let manager = PHImageManager.default()
-        let option = PHVideoRequestOptions()
-        PHPhotoLibrary.requestAuthorization { (status) -> Void in
-            let allVidOptions = PHFetchOptions()
-            
-            allVidOptions.predicate = NSPredicate(format: "mediaType = %d", PHAssetMediaType.video.rawValue)
-            allVidOptions.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: true)]
-            let allVids = PHAsset.fetchAssets(with: allVidOptions)
-            
-            let resources = PHAssetResource.assetResources(for: allVids[0]) // your PHAssetNo
-            
-            var sizeOnDiskTest: Int64? = 0
-            
-            if let resource = resources.first {
-                let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
-                sizeOnDiskTest = Int64(bitPattern: UInt64(unsignedInt64!))
-                
-                print("file size test 0 \(sizeOnDiskTest)")
-                
-            }
-            allVids.enumerateObjects { (single, index, bool) in
-                
-                //
-                let resources = PHAssetResource.assetResources(for: single) // your PHAssetNo
-                
-                var sizeOnDisk: Int64? = 0
-                
-                if let resource = resources.first {
-                    let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
-                    sizeOnDisk = Int64(bitPattern: UInt64(unsignedInt64!))
-                    size = size + sizeOnDisk!
-                    
-                }
-                
-            }
-            print("completed so total == \(size)")
-            
-        }
-    }
+    
     func HideSideNavigation() {
         self.hideSideNavigationView()
     }
@@ -258,6 +219,7 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         AboutTheAppText.font = UIFont(name: AboutTheAppText.font.fontName, size: CGFloat(HowAboutValue))
     }
     func LoadLottieAnimation() {
+      
         PhoneAnimationLottie.loopMode = .loop
         PhoneAnimationLottie.play()
     }
@@ -447,3 +409,10 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
     }
 }
 
+extension ViewController : connectionLisner{
+    func getIpAndPort(ip: String, port: Int) {
+        print("in the view controller \(ip) \(port)")
+    }
+    
+    
+}

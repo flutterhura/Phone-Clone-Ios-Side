@@ -67,8 +67,7 @@ class ReciveFilesViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         UIApplication.shared.isIdleTimerDisabled = true
-        Comunicator.shared.connectionDelegate = self
-        Comunicator.shared.MsgDelegate = self
+    
         self.userProgressBar.isHidden = true
         self.recivingDataProgressUI.isHidden = true
         self.inCommingDataProgress.layer.cornerRadius = 10
@@ -98,7 +97,8 @@ class ReciveFilesViewController: UIViewController {
         totalProgressBar.percentLabelFormat = "%.1f%%"
         
    
-     
+        Comunicator.shared.connectionDelegate = self
+        Comunicator.shared.MsgDelegate = self
     }
     func progressnCommingDataSemiBar(persent :CGFloat)  {
         self.userProgressBar.isHidden = false
@@ -120,10 +120,9 @@ class ReciveFilesViewController: UIViewController {
     @IBAction func GoBackButton(_ sender: Any) {
         showAlert(title: "Warning", msg: "Are you sure to turn off", handlerOK: {
             action in
-            self.inputstreamSocket?.close()
-            self.outputstreamSocket?.close()
-            self.fileInputStream?.close()
-            self.fileOutputStream?.close()
+            Comunicator.shared.inputstream?.close()
+            Comunicator.shared.outputstream?.close()
+          
             self.performSegue(withIdentifier: "recivingFromAndroidToMain", sender: self)
             
         },handlerNo: {_ in

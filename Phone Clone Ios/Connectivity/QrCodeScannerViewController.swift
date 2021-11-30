@@ -9,6 +9,7 @@ import AVFoundation
 import MultipeerConnectivity
 import NetworkExtension
 import Foundation
+import Lottie
 import SystemConfiguration.CaptiveNetwork
 import Network
 
@@ -31,17 +32,48 @@ class QrCodeScannerViewController: UIViewController {
     var qrCode = 0
     
     var checkForDestination: UInt8?
+    // animation background
     
+    @IBOutlet weak var animationBackground: UIView!
+    @IBOutlet weak var androidUiView: UIView!
+    @IBOutlet weak var iphoneUiView: UIView!
+    @IBOutlet weak var lotiAnimationOfConnection: AnimationView!
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        qrCode += 1
-        print("qrcode \(qrCode)")
-        
-        
+        print("in the view controller")
         avCaptureSession = AVCaptureSession()
+        self.AllScrrenCameraView.isHidden = true
+        self.viewForScanner.isHidden = false
+        self.animationView.isHidden = false
+        StartTheQrCodeScanner(firstTime: true)
+        connectingDialogAnimation()
+        NsdAndBonjureLisner.shared.connectionLisnerCallback = self
+    }
+    func LoadLottieAnimation(start:Bool) {
+        if start {
+            lotiAnimationOfConnection.loopMode = .loop
+            lotiAnimationOfConnection.play()
+        }else{
+            lotiAnimationOfConnection.stop()
+            
+        }
+        
+    }
+    func connectingDialogAnimation(){
+        self.androidUiView.layer.cornerRadius = self.androidUiView.layer.bounds.width / 2
+        self.androidUiView.clipsToBounds = true
+        animationBackground.layer.cornerRadius = 12
+        self.iphoneUiView.layer.cornerRadius = self.iphoneUiView.layer.bounds.width / 2
+        self.iphoneUiView.clipsToBounds = true
+        
+    }
+    
+    func StartTheQrCodeScanner(firstTime:Bool){
         DispatchQueue.main.asyncAfter(deadline: .now()) {
+            
             guard let videoCaptureDevice = AVCaptureDevice.default(for: .video) else {
+                print("av capture device")
                 self.failedTheQrCode()
                 return
             }
@@ -50,6 +82,7 @@ class QrCodeScannerViewController: UIViewController {
             do {
                 avVideoInput = try AVCaptureDeviceInput(device: videoCaptureDevice)
             } catch {
+                print("in the av videos layer")
                 self.failedTheQrCode()
                 return
             }
@@ -57,6 +90,7 @@ class QrCodeScannerViewController: UIViewController {
             if (self.avCaptureSession.canAddInput(avVideoInput)) {
                 self.avCaptureSession.addInput(avVideoInput)
             } else {
+                print("av capture session")
                 self.failedTheQrCode()
                 return
             }
@@ -69,22 +103,23 @@ class QrCodeScannerViewController: UIViewController {
                 metadataOutput.setMetadataObjectsDelegate(self, queue: DispatchQueue.main)
                 metadataOutput.metadataObjectTypes = [.ean8, .ean13, .pdf417, .qr]
             } else {
+                print("capture session in the last")
                 self.failedTheQrCode()
                 return
             }
-            
+            if firstTime{
+                self.createScanningFrame()
+                self.createScanningIndicator()
+            }
             self.avPreviewLayer = AVCaptureVideoPreviewLayer(session: self.avCaptureSession)
             self.avPreviewLayer.frame = self.viewForScanner.layer.bounds
             self.avPreviewLayer.videoGravity = .resizeAspectFill
             self.viewForScanner.layer.addSublayer(self.avPreviewLayer)
             self.AllScrrenCameraView.isHidden = true
             self.avCaptureSession.startRunning()
-            self.createScanningFrame()
-            self.createScanningIndicator()
             
         }
     }
-    
     func startDiscovery() {
         bonjourBrowser.delegate = self
         self.bonjourBrowser.searchForServices(ofType: "_http._tcp.", inDomain: "local")
@@ -103,7 +138,6 @@ class QrCodeScannerViewController: UIViewController {
             Comunicator.shared.fileInputstream?.close()
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
-            self.stopDiscovery()
             self.dismiss(animated: true, completion: nil)
         },handlerNo: {_ in
             
@@ -122,7 +156,7 @@ class QrCodeScannerViewController: UIViewController {
         
         let squareWidth = animationView.frame.width * 0.6
         let xOffset = animationView.frame.width * 0.2
-        let yOffset = animationView.frame.midY - (squareWidth / 2)
+        let yOffset = animationView.frame.midY - (squareWidth / 1)
         layer.frame = CGRect(x: xOffset, y: yOffset, width: squareWidth, height: height)
         
         self.animationView.layer.insertSublayer(layer, at: 0)
@@ -145,8 +179,8 @@ class QrCodeScannerViewController: UIViewController {
         let lineLength: CGFloat = 15
         let squareWidth = animationView.frame.width * 0.6
         let topLeftPosX = animationView.frame.width * 0.2
-        let topLeftPosY = animationView.frame.midY - (squareWidth / 2)
-        let btmLeftPosY = animationView.frame.midY + (squareWidth / 2)
+        let topLeftPosY = animationView.frame.midY - (squareWidth / 1)
+        let btmLeftPosY = animationView.frame.midY + (squareWidth / 5)
         let btmRightPosX = animationView.frame.midX + (squareWidth / 2)
         let topRightPosX = animationView.frame.width * 0.8
         
@@ -174,7 +208,7 @@ class QrCodeScannerViewController: UIViewController {
         
         let shape = CAShapeLayer()
         shape.path = path.cgPath
-        shape.strokeColor = UIColor.white.cgColor
+        shape.strokeColor = UIColor.green.cgColor
         shape.lineWidth = 3
         shape.fillColor = UIColor.clear.cgColor
         
@@ -268,69 +302,128 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
         return ssid
     }
     func found(code: String) {
-        avCaptureSession.stopRunning()
-        self.viewForScanner.isHidden = true
-        self.AllScrrenCameraView.isHidden = false
-        self.animationView.isHidden = true
+        self.avCaptureSession.stopRunning()
+        
         let qrCodeBackGround = BlockOperation()
         qrCodeBackGround.addExecutionBlock {
+            print("qr \(code)")
             let QrCodeSSPassword = code.components(separatedBy: "password")
             
-            self.SSIDname = QrCodeSSPassword[0]
-            let Password: String = QrCodeSSPassword[1]
-            print("\(self.SSIDname!) \(Password)")
-            let configuration = NEHotspotConfiguration.init(ssid: self.SSIDname!, passphrase: Password, isWEP: false)
             
-            //        configuration.joinOnce = true
-            NEHotspotConfigurationManager.shared.apply(configuration, completionHandler: {
-                (error) in
-                print("NEHotspotConfigurationManager error > \(String(describing: error))")
-                if error != nil {
-                    if error?.localizedDescription == "already associated."
-                    {
-                        print(self.getWiFiSsid())
-                        print(self.SSIDname!)
-                        if self.getWiFiSsid() == self.SSIDname! {
-                            OperationQueue().addOperation {
-                                print("in the if")
-                                self.startDiscovery()
-                            }
-                        }
-                        
-                    }
-                    else{
-                        print("No Connected")
-                    }
-                }
-                else {
-                    print("Connected else part")
-                    // sleeo the thread for 3 secound so the socket is making connection succusfully
-                    print(self.getWiFiSsid())
-                    print(self.SSIDname!)
-                    if self.getWiFiSsid() == self.SSIDname! {
-                        print("in the if")
-                        OperationQueue().addOperation {
-                            self.startDiscovery()
-                        }
+            print("\(self.checkForDestination)")
+            if QrCodeSSPassword.count == 4 {
+                self.SSIDname = QrCodeSSPassword[0]
+                let Password: String = QrCodeSSPassword[1]
+                let typeOfAndroidSelectedScreen : String = QrCodeSSPassword[2]
+                let sameAppOnAndroid : String = QrCodeSSPassword[3]
+                if sameAppOnAndroid == "phoneClone"{
+                    DispatchQueue.main.async {
+                        self.LoadLottieAnimation(start: true)
+                        self.viewForScanner.isHidden = true
+                        self.AllScrrenCameraView.isHidden = false
+                        self.animationView.isHidden = true
                     }
                     
-                    //                    print(self.getWiFiSsid())
-                    //                    if self.getWiFiSsid() == self.SSIDname! {
-                    //                        if self.checkForDestination == Constants.OldPhone{
-                    //
-                    //                        }
-                    //                        else {
-                    //
-                    //                        }
-                    //                    }else{
-                    //                        print("not connected \(self.getWiFiSsid())")
-                    //                    }
+                    if typeOfAndroidSelectedScreen == "new" && self.checkForDestination == Constants.oldClick{
+                        
+                     
+                        self.makeAConnectionWithHotSpot(password: Password)
+                    }else if typeOfAndroidSelectedScreen == "old" && self.checkForDestination == Constants.newClick {
+                        
+                        self.makeAConnectionWithHotSpot(password: Password)
+                    }else{
+                        DispatchQueue.main.async {
+                            self.showAlert(title: "Warning", msg: "Transferning role is not be same on both devices", handlerOK: {
+                                _ in
+                                self.dismiss(animated: true, completion: nil)
+                            })
+                        }
+                    }
+                }else{
+                    self.showAlert(title: "Wrong Qr Code", msg: "Plz Select Qr Code On Android Side", handlerOK: {
+                        _ in
+                        if (self.avCaptureSession?.isRunning == false) {
+                            self.avCaptureSession = AVCaptureSession()
+                            
+                            self.avCaptureSession.startRunning()
+                            self.StartTheQrCodeScanner(firstTime: false)
+                        }
+                    })
                 }
-            })
+                
+            }
+            else{
+                self.showAlert(title: "Wrong Qr Code", msg: "Plz Select Qr Code On Android Side", handlerOK: {
+                    _ in
+                    if (self.avCaptureSession?.isRunning == false) {
+                        self.avCaptureSession = AVCaptureSession()
+                        
+                        self.avCaptureSession.startRunning()
+                        self.StartTheQrCodeScanner(firstTime: false)
+                    }
+                })
+                
+            }
+            
+            
+            //            print("\(self.SSIDname!) \(Password) \(typeOfAndroidSelectedScreen) \(sameAppOnAndroid)")
+            //            print("geting size \(QrCodeSSPassword.count)")
             
         }
         let qOp = OperationQueue()
         qOp.addOperation(qrCodeBackGround)
+    }
+    func makeAConnectionWithHotSpot (password:String){
+        let configuration = NEHotspotConfiguration.init(ssid: self.SSIDname!, passphrase: password, isWEP: false)
+        NEHotspotConfigurationManager.shared.apply(configuration, completionHandler: {
+            (error) in
+            print("NEHotspotConfigurationManager error > \(String(describing: error))")
+            if error != nil {
+                if error?.localizedDescription == "already associated."
+                {
+                    print(self.getWiFiSsid())
+                    print(self.SSIDname!)
+                    if self.getWiFiSsid() == self.SSIDname! {
+                        //                            OperationQueue().addOperation {
+                        //                                print("in the if")
+                        //                                self.startDiscovery()
+                        
+                        //                            }
+                    }
+                    
+                }
+                else{
+
+                    print("No Connected")
+                }
+            }
+            else {
+                print("Connected else part")
+                // sleeo the thread for 3 secound so the socket is making connection succusfully
+                print(self.getWiFiSsid())
+                print(self.SSIDname!)
+                if self.getWiFiSsid() == self.SSIDname! {
+                    print("in the if")
+                    //                        OperationQueue().addOperation {
+                    //                            self.startDiscovery()
+                    //                        }
+                    
+                    
+                }
+                
+                //                    print(self.getWiFiSsid())
+                //                    if self.getWiFiSsid() == self.SSIDname! {
+                //                        if self.checkForDestination == Constants.OldPhone{
+                //
+                //                        }
+                //                        else {
+                //
+                //                        }
+                //                    }else{
+                //                        print("not connected \(self.getWiFiSsid())")
+                //                    }
+            }
+        })
     }
     func monitorWifi(){
         
@@ -340,7 +433,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                 print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) connected")
                 if self.SSIDname == self.getWiFiSsid(){
                     self.mon.cancel()
-                    self.stopDiscovery()
+                    print("in the connection if")
                     DispatchQueue.main.async {
                         Comunicator.shared.initNetworkCommunication(ip: self.host, portshost: self.port)
                         Comunicator.shared.connectionDelegate = self
@@ -422,9 +515,9 @@ extension QrCodeScannerViewController : clickForTransfer{
         if self.checkForDestination == Constants.newClick{
             DispatchQueue.main.async {
                 self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
-            
+                
             }
-        
+            
         }
     }
     
@@ -490,6 +583,16 @@ extension QrCodeScannerViewController : MsgFromAndroid{
             
         }
         
+    }
+    
+    
+}
+extension QrCodeScannerViewController : connectionLisner{
+    func getIpAndPort(ip: String, port: Int) {
+        self.host = ip
+        self.port = port
+        print("the ip \(ip) port \(port)")
+        self.monitorWifi()
     }
     
     
