@@ -56,8 +56,7 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         print("in the view controller method on load in main screen")
         self.LoadLottieAnimation()
         self.ScreenSizesAll()
-        NsdAndBonjureLisner.shared.startDiscovery()
-//        NsdAndBonjureLisner.shared.connectionLisnerCallback = sel
+      
         self.SideNavigationBackground.isHidden=true
     }
     
@@ -409,10 +408,3 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
     }
 }
 
-extension ViewController : connectionLisner{
-    func getIpAndPort(ip: String, port: Int) {
-        print("in the view controller \(ip) \(port)")
-    }
-    
-    
-}

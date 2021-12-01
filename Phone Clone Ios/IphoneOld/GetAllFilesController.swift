@@ -56,6 +56,8 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     var position:Int?
     // size of all the data in the variable
     var totalDataInBytes :Int64 = 0
+    var totalDataInBytesAfterChecks :Int64 = 0
+    
     var imagesDataInBytes :Int64 = 0
     var videoDataInBytes :Int64 = 0
     var documentsDataInBytes :Int64 = 0
@@ -65,7 +67,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     
     var imagesRetrived:Bool = false , videoRetrive:Bool = false
     
-    
+    var imageCheck = false , videoCheck = false ,documentCheck = false
     
     var androidIncommingData: Int64 = 0
     override func viewDidLoad() {
@@ -74,7 +76,6 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         print("android in comming Data \(self.androidIncommingData)")
         buttonSent.isEnabled = false
         setFontSizeMultiScreen()
-        
         Comunicator.shared.MsgDelegate = self
         Comunicator.shared.connectionDelegate = self
         self.LoadLottieAnimation(play: false)
@@ -83,10 +84,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             self.fetchAllVideos()
             print("featching complete")
         }
-        
-        
     }
-    
     @IBAction func goBackButton(_ sender: UIButton) {
         showAlert(title: "Warning", msg: "Are you sure to turn off", handlerOK: {
             action in
@@ -101,7 +99,34 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     }
     @IBAction func NextScreen(_ sender: UIButton) {
         print("in the next screeen")
-        performSegue(withIdentifier: "getAllFilesToSentAllFiles", sender: self)
+        if !imageCheck && !videoCheck && !documentCheck{
+            showToast(message: "No Data For Send", font: UIFont.systemFont(ofSize: 12))
+        }else{
+            var okayToMove = true
+            if imageCheck{
+                if imagesDataInBytes == 0{
+                    okayToMove = false
+                }
+            }
+            if videoCheck {
+                if videoDataInBytes == 0{
+                    okayToMove = false
+                }
+            }
+            if documentCheck {
+                if documentsDataInBytes == 0{
+                    okayToMove = false
+                }
+            }
+            if okayToMove{
+                Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: totalDataInBytesAfterChecks)
+                performSegue(withIdentifier: "getAllFilesToSentAllFiles", sender: self)
+            }else{
+                showToast(message: "You Checked Some Empty Type", font: UIFont.systemFont(ofSize: 12))
+            }
+            
+        }
+        
         print("in the sent button ")
     }
     
@@ -121,57 +146,162 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         
     }
     @IBAction func checkBoxSelected(_ sender: UIButton) {
-        
         if sender.isSelected {
-            sender.isSelected=false
-            
-            imageCheckBox.isSelected=false
-            videoCheckBox.isSelected=false
-            documentCheckBox.isSelected=false
-            
+            self.setTextOfRemvoveText(checkedStatus: true, typeStatus: Constants.fileTypeImage)
+            self.setTextOfRemvoveText(checkedStatus: true, typeStatus: Constants.fileTypeVideo)
+            self.setTextOfRemvoveText(checkedStatus: true, typeStatus: Constants.fileTypeDocuments)
         }else{
-            sender.isSelected=true
-            
-            imageCheckBox.isSelected=true
-            videoCheckBox.isSelected=true
-            documentCheckBox.isSelected=true
-            
+            self.setTextOfRemvoveText(checkedStatus: false, typeStatus: Constants.fileTypeImage)
+            self.setTextOfRemvoveText(checkedStatus: false, typeStatus: Constants.fileTypeVideo)
+            self.setTextOfRemvoveText(checkedStatus: false, typeStatus: Constants.fileTypeDocuments)
+        }
+        if imageCheckBox.isSelected && videoCheckBox.isSelected && documentCheckBox.isSelected{
+            sender.isSelected = true
+        }else{
+            sender.isSelected = false
         }
         
     }
+    func setTextOfRemvoveText(checkedStatus:Bool,typeStatus : UInt8){
+        switch typeStatus{
+        case Constants.fileTypeImage:
+            if checkedStatus{
+                print("in the image check mean true ")
+                totalDataInBytesAfterChecks = totalDataInBytes - imagesDataInBytes
+                if totalDataInBytesAfterChecks < self.androidIncommingData{
+                    buttonSent.isEnabled = true
+                }else{
+                    buttonSent.isEnabled = false
+                }
+                print(Utils.converByteToHumanReadable(bytes: totalDataInBytesAfterChecks))
+                self.imageCheck = false
+                self.imageCheckBox.isSelected = false
+                self.imageSizeText.text = "0 MB"
+            }else{
+                
+                totalDataInBytesAfterChecks = totalDataInBytes + imagesDataInBytes
+                print(Utils.converByteToHumanReadable(bytes: totalDataInBytesAfterChecks))
+                
+                if totalDataInBytesAfterChecks < self.androidIncommingData{
+                    buttonSent.isEnabled = true
+                }else{
+                    buttonSent.isEnabled = false
+                }
+                if imagesDataInBytes != 0 {
+                    print("in the image check mean false ")
+                    self.imageCheck = true
+                    self.imageCheckBox.isSelected = true
+                    self.imageSizeText.text =  Utils.converByteToHumanReadable(bytes: Int64(self.imagesDataInBytes))
+                    if (videoCheckBox.isSelected && documentCheckBox.isSelected){
+                        selectedAllCheckBox.isSelected=true
+                    }
+                }else{
+                    showToast(message: "Their Is No Image", font: UIFont.systemFont(ofSize: 14))
+                }
+            }
+            
+            break
+        case Constants.fileTypeVideo:
+            if checkedStatus{
+                
+                totalDataInBytesAfterChecks = totalDataInBytes - videoDataInBytes
+                print(Utils.converByteToHumanReadable(bytes: totalDataInBytesAfterChecks))
+                
+                if totalDataInBytesAfterChecks < self.androidIncommingData{
+                    buttonSent.isEnabled = true
+                }else{
+                    buttonSent.isEnabled = false
+                }
+                self.videoCheck = false
+                self.videoCheckBox.isSelected = false
+                self.videoSizeText.text = "0 MB"
+            }else{
+                totalDataInBytesAfterChecks = totalDataInBytes + videoDataInBytes
+                print(Utils.converByteToHumanReadable(bytes: totalDataInBytesAfterChecks))
+                
+                if totalDataInBytesAfterChecks < self.androidIncommingData{
+                    buttonSent.isEnabled = true
+                }else{
+                    buttonSent.isEnabled = false
+                }
+                if videoDataInBytes != 0{
+                    self.videoCheck = true
+                    self.videoCheckBox.isSelected = true
+                    self.videoSizeText.text =  Utils.converByteToHumanReadable(bytes: Int64(self.videoDataInBytes))
+                    if (imageCheckBox.isSelected && documentCheckBox.isSelected){
+                        selectedAllCheckBox.isSelected=true
+                    }
+                }else{
+                    showToast(message: "Their Is No Video", font: UIFont.systemFont(ofSize: 14))
+                    
+                }
+                
+            }
+            break
+        case Constants.fileTypeDocuments:
+            if checkedStatus{
+                totalDataInBytesAfterChecks = totalDataInBytes - documentsDataInBytes
+                print(Utils.converByteToHumanReadable(bytes: totalDataInBytesAfterChecks))
+                
+                if totalDataInBytesAfterChecks < self.androidIncommingData{
+                    buttonSent.isEnabled = true
+                }else{
+                    buttonSent.isEnabled = false
+                }
+                self.documentCheck = false
+                self.documentCheckBox.isSelected = false
+                self.documentSizeText.text = "0 MB"
+            }else{
+                totalDataInBytesAfterChecks = totalDataInBytes + documentsDataInBytes
+                print(Utils.converByteToHumanReadable(bytes: totalDataInBytesAfterChecks))
+                
+                if totalDataInBytesAfterChecks < self.androidIncommingData{
+                    buttonSent.isEnabled = true
+                }else{
+                    buttonSent.isEnabled = false
+                }
+                if documentsDataInBytes != 0{
+                    self.documentCheck = true
+                    self.documentCheckBox.isSelected = true
+                    self.documentSizeText.text =  Utils.converByteToHumanReadable(bytes: Int64(self.documentsDataInBytes))
+                    if (videoCheckBox.isSelected && imageCheckBox.isSelected ){
+                        selectedAllCheckBox.isSelected=true
+                    }
+                }else{
+                    showToast(message: "Their Is No Document", font: UIFont.systemFont(ofSize: 14))
+                    
+                }
+                
+            }
+            break
+        default:
+            print("in the default")
+        }
+    }
     @IBAction func checkBoxImage(_ sender: UIButton) {
         if sender.isSelected {
-            sender.isSelected=false
-            selectedAllCheckBox.isSelected=false
+            setTextOfRemvoveText(checkedStatus: true, typeStatus: Constants.fileTypeImage)
         }else{
-            sender.isSelected=true
-            if (videoCheckBox.isSelected && documentCheckBox.isSelected){
-                selectedAllCheckBox.isSelected=true
-            }
+            setTextOfRemvoveText(checkedStatus: false, typeStatus: Constants.fileTypeImage)
+            
         }
     }
     
     @IBAction func chekBoxVideo(_ sender: UIButton) {
         if sender.isSelected {
-            sender.isSelected = false
-            selectedAllCheckBox.isSelected = false
+            setTextOfRemvoveText(checkedStatus: true, typeStatus: Constants.fileTypeVideo)
         }else{
-            sender.isSelected=true
-            if (imageCheckBox.isSelected && documentCheckBox.isSelected){
-                selectedAllCheckBox.isSelected=true
-            }
+            setTextOfRemvoveText(checkedStatus: false, typeStatus: Constants.fileTypeVideo)
+            
         }
     }
     
     @IBAction func checkBoxDocument(_ sender: UIButton) {
         if sender.isSelected {
-            sender.isSelected=false
-            selectedAllCheckBox.isSelected=false
+            setTextOfRemvoveText(checkedStatus: true, typeStatus: Constants.fileTypeDocuments)
         }else{
-            sender.isSelected=true
-            if (videoCheckBox.isSelected && imageCheckBox.isSelected ){
-                selectedAllCheckBox.isSelected=true
-            }
+            setTextOfRemvoveText(checkedStatus: false, typeStatus: Constants.fileTypeDocuments)
+            
         }
     }
     
@@ -219,15 +349,30 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             self.showToast(message: "Already Picked", font: .systemFont(ofSize: 12.0))
         }else{
             do {
+                
+                documentCheckBox.isSelected = true
+                self.documentCheck = true
+                
                 let resources = try url.resourceValues(forKeys:[.fileSizeKey])
-                let name: NSString=url.lastPathComponent as! NSString
+                
                 let fileSize = resources.fileSize!
+                let name: NSString=url.lastPathComponent as! NSString
                 let pathExtention = name.pathExtension
                 self.documentsDataInBytes = self.documentsDataInBytes + Int64(fileSize)
-                self.DocumnetList?.append(FileDetailsModel(FileName: name as String, FilePath: url, FileSize: fileSize, FileType: pathExtention))
+                
                 self.documnetPathArray?.append(url)
+                
                 self.documentSizeText.text = Utils.converByteToHumanReadable(bytes: Int64(self.documentsDataInBytes))
-                print ("picker size \(self.DocumnetList?.count)")
+                
+                self.totalDataInBytes = self.totalDataInBytes + Int64(fileSize)
+                self.totalDataInBytesAfterChecks = self.totalDataInBytes
+                self.documentCheck = true
+                if self.totalDataInBytes < self.androidIncommingData{
+                    self.buttonSent.isEnabled = true
+                }else{
+                    self.buttonSent.isEnabled = false
+                    
+                }
                 
             } catch {
                 print("Error: \(error)")
@@ -250,16 +395,32 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if (segue.identifier == "getAllFilesToSentAllFiles") {
+            print("image \(self.imageCheck) video \(self.videoCheck) document \(self.documentCheck)")
             let sentFile = segue.destination as! SendingFilesToAndroidFromIphon
-            
-            sentFile.ImageListAssest = self.ImageListAssest
-            sentFile.VideoListAssest = self.VideoListAssest
-            sentFile.totalDataInBytes = self.totalDataInBytes
-            sentFile.imagesDataInBytes = self.imagesDataInBytes
-            sentFile.videoDataInBytes = self.videoDataInBytes
-            sentFile.documentsDataInBytes = self.documentsDataInBytes
-            
-            
+            if self.imageCheck && imagesDataInBytes != 0 {
+                sentFile.ImageListAssest = self.ImageListAssest
+                sentFile.imagesDataInBytes = self.imagesDataInBytes
+            }else{
+                sentFile.ImageListAssest = PHFetchResult()
+                sentFile.imagesDataInBytes = 0
+                
+            }
+            if self.videoCheck && videoDataInBytes != 0{
+                sentFile.VideoListAssest = self.VideoListAssest
+                sentFile.videoDataInBytes = self.videoDataInBytes
+                
+            }else{
+                sentFile.VideoListAssest = PHFetchResult()
+                sentFile.videoDataInBytes = 0
+            }
+            if self.documentCheck && documentsDataInBytes != 0{
+                sentFile.documentsDataInBytes = self.documentsDataInBytes
+                sentFile.DocumnetUrl = self.documnetPathArray
+            }else{
+                sentFile.documentsDataInBytes = 0
+                sentFile.DocumnetUrl =  [URL]()
+            }
+            sentFile.totalDataInBytes = self.totalDataInBytesAfterChecks
         }
     }
     func LoadLottieAnimation(play : Bool) {
@@ -277,9 +438,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         
     }
     func getPhotos() {
-        
         var countData = 0
-        
         PHPhotoLibrary.requestAuthorization { (status) in
             switch status {
             case .authorized:
@@ -306,19 +465,32 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                         }
                     }
                     DispatchQueue.main.async {
+                        self.imageCheck = true
                         self.totalDataInBytes = self.totalDataInBytes + Int64(self.imagesDataInBytes)
+                        
+                        self.totalDataInBytesAfterChecks = self.totalDataInBytes
+                        
                         self.LoadLottieAnimation(play: false)
                         self.imageSizeText.text = Utils.converByteToHumanReadable(bytes: Int64(self.imagesDataInBytes))
                         self.imagesRetrived = true
                         self.imageCheckBox.isSelected = true
                         print("imagesRetrived is true")
                         if self.imagesRetrived && self.videoRetrive {
-                            self.buttonSent.isEnabled = true
-                            print("msg sent to android")
-                            Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                             
+                            print("msg sent to android")
+                            if self.totalDataInBytes < self.androidIncommingData{
+                                DispatchQueue.main.async {
+                                    self.buttonSent.isEnabled = false
+                                }
+                                Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                            }
+                            else{
+                                DispatchQueue.main.async {
+                                    self.buttonSent.isEnabled = true
+                                }
+                                Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                            }
                         }
-                        
                     }
                     
                 }else{
@@ -337,7 +509,6 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         }
         print("images completed")
     }
-    
     func fetchAllVideos()
     {
         
@@ -370,9 +541,10 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                         
                     }
                     DispatchQueue.main.async {
+                        self.videoCheck = true
                         self.videoCheckBox.isSelected = true
                         self.totalDataInBytes = self.totalDataInBytes + Int64(self.videoDataInBytes)
-                        
+                        self.totalDataInBytesAfterChecks = self.totalDataInBytes
                         self.LoadLottieAnimation(play: false)
                         self.videoSizeText.text = Utils.converByteToHumanReadable(bytes:Int64(self.videoDataInBytes))
                         self.videoRetrive = true
@@ -389,11 +561,20 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                     self.videoRetrive = true
                     if self.imagesRetrived && self.videoRetrive {
                         print("msg sent to android")
-                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                        if self.totalDataInBytes < self.androidIncommingData{
+                            DispatchQueue.main.async {
+                                self.buttonSent.isEnabled = false
+                            }
+                            Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                        }
+                        else{
+                            DispatchQueue.main.async {
+                                self.buttonSent.isEnabled = true
+                            }
+                            Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                        }
                         
                         
-                        //                                if self.totalDataInBytes < self.androidIncommingData{}
-                        //                                else{}
                     }
                 }
                 break
@@ -412,9 +593,6 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             }}
         
     }
-    
-    
-    
 }
 
 

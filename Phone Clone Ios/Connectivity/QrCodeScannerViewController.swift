@@ -14,6 +14,7 @@ import SystemConfiguration.CaptiveNetwork
 import Network
 
 class QrCodeScannerViewController: UIViewController {
+    
     var host : String = ""
     var port: Int = 0
     var androidIncommingData :Int64 = 0
@@ -31,6 +32,7 @@ class QrCodeScannerViewController: UIViewController {
     @IBOutlet weak var viewForScanner: UIView!
     var qrCode = 0
     
+    @IBOutlet weak var connectingLable: UILabel!
     var checkForDestination: UInt8?
     // animation background
     
@@ -48,13 +50,18 @@ class QrCodeScannerViewController: UIViewController {
         self.animationView.isHidden = false
         StartTheQrCodeScanner(firstTime: true)
         connectingDialogAnimation()
+        NsdAndBonjureLisner.shared.startDiscovery()
         NsdAndBonjureLisner.shared.connectionLisnerCallback = self
+    
     }
     func LoadLottieAnimation(start:Bool) {
         if start {
+            connectingLable.text = "Connecting"
             lotiAnimationOfConnection.loopMode = .loop
             lotiAnimationOfConnection.play()
         }else{
+            
+                connectingLable.text = "Plz Wait"
             lotiAnimationOfConnection.stop()
             
         }
@@ -317,19 +324,23 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                 let typeOfAndroidSelectedScreen : String = QrCodeSSPassword[2]
                 let sameAppOnAndroid : String = QrCodeSSPassword[3]
                 if sameAppOnAndroid == "phoneClone"{
-                    DispatchQueue.main.async {
-                        self.LoadLottieAnimation(start: true)
-                        self.viewForScanner.isHidden = true
-                        self.AllScrrenCameraView.isHidden = false
-                        self.animationView.isHidden = true
-                    }
-                    
+            
                     if typeOfAndroidSelectedScreen == "new" && self.checkForDestination == Constants.oldClick{
+                        DispatchQueue.main.async {
+                            self.LoadLottieAnimation(start: false)
+                            self.viewForScanner.isHidden = true
+                            self.AllScrrenCameraView.isHidden = false
+                            self.animationView.isHidden = true
+                        }
                         
-                     
                         self.makeAConnectionWithHotSpot(password: Password)
                     }else if typeOfAndroidSelectedScreen == "old" && self.checkForDestination == Constants.newClick {
-                        
+                        DispatchQueue.main.async {
+                            self.LoadLottieAnimation(start: false)
+                            self.viewForScanner.isHidden = true
+                            self.AllScrrenCameraView.isHidden = false
+                            self.animationView.isHidden = true
+                        }
                         self.makeAConnectionWithHotSpot(password: Password)
                     }else{
                         DispatchQueue.main.async {
@@ -381,10 +392,17 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
             if error != nil {
                 if error?.localizedDescription == "already associated."
                 {
+                    DispatchQueue.main.async {
+                        self.LoadLottieAnimation(start: true)
+                        self.viewForScanner.isHidden = true
+                        self.AllScrrenCameraView.isHidden = false
+                        self.animationView.isHidden = true
+                    }
                     print(self.getWiFiSsid())
                     print(self.SSIDname!)
                     if self.getWiFiSsid() == self.SSIDname! {
-                        //                            OperationQueue().addOperation {
+                        self.monitorWifi()
+                        //                                      OperationQueue().addOperation {
                         //                                print("in the if")
                         //                                self.startDiscovery()
                         
@@ -393,7 +411,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     
                 }
                 else{
-
+                    
                     print("No Connected")
                 }
             }
@@ -404,6 +422,13 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                 print(self.SSIDname!)
                 if self.getWiFiSsid() == self.SSIDname! {
                     print("in the if")
+                    DispatchQueue.main.async {
+                        self.LoadLottieAnimation(start: true)
+                        self.viewForScanner.isHidden = true
+                        self.AllScrrenCameraView.isHidden = false
+                        self.animationView.isHidden = true
+                    }
+                    self.monitorWifi()
                     //                        OperationQueue().addOperation {
                     //                            self.startDiscovery()
                     //                        }
@@ -435,10 +460,18 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     self.mon.cancel()
                     print("in the connection if")
                     DispatchQueue.main.async {
-                        Comunicator.shared.initNetworkCommunication(ip: self.host, portshost: self.port)
-                        Comunicator.shared.connectionDelegate = self
-                        Comunicator.shared.MsgDelegate = self
-                        Comunicator.shared.clickTransfer = self
+                        if self.port != 0{
+                            Comunicator.shared.initNetworkCommunication(ip: self.host, portshost: self.port)
+                            Comunicator.shared.connectionDelegate = self
+                            Comunicator.shared.MsgDelegate = self
+                            Comunicator.shared.clickTransfer = self
+                        }else{
+                            self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
+                                _ in
+                                self.dismiss(animated: true, completion: nil)
+                            })
+                        }
+                        
                     }
                     
                 }
@@ -537,9 +570,13 @@ extension QrCodeScannerViewController : ConnectionProtocol {
     }
     
     func connectionFailed() {
-        
+        self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
+            _ in
+            self.dismiss(animated: true, completion: nil)
+        })
     }
     func connected() {
+  
         if self.checkForDestination == Constants.newClick{
             DispatchQueue.main.async {
                 self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
@@ -550,6 +587,10 @@ extension QrCodeScannerViewController : ConnectionProtocol {
     }
     func disconnected() {
         print("disconnected")
+        self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
+            _ in
+            self.dismiss(animated: true, completion: nil)
+        })
     }
     
 }
@@ -592,7 +633,7 @@ extension QrCodeScannerViewController : connectionLisner{
         self.host = ip
         self.port = port
         print("the ip \(ip) port \(port)")
-        self.monitorWifi()
+        
     }
     
     

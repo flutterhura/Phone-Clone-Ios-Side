@@ -71,6 +71,7 @@ class SendingFilesToAndroidFromIphon: UIViewController{
         self.setTextToMbs()
         Comunicator.shared.connectionDelegate = self
         Comunicator.shared.MsgDelegate = self
+        
         self.sendAllFilesToAndroid()
         
     }
@@ -93,7 +94,7 @@ class SendingFilesToAndroidFromIphon: UIViewController{
             Comunicator.shared.outputstream?.close()
             self.performSegue(withIdentifier: "sendingFilesToAndroidToMain", sender: self)
         },handlerNo: {_ in
-         
+            
         })
     }
     
@@ -468,6 +469,7 @@ extension SendingFilesToAndroidFromIphon {
     
     func sentFileToAndroid(fileUrl : URL){
         OperationQueue().addOperation {
+            
             switch (self.sendingType){
             case self.sendingImages:
                 let resources = PHAssetResource.assetResources(for: self.ImageListAssest![self.numberOfSendedImage]) // your PHAssetNo
@@ -481,14 +483,22 @@ extension SendingFilesToAndroidFromIphon {
                 break
             case self.sendingVideo:
                 let resources = PHAssetResource.assetResources(for: self.VideoListAssest![self.numberOfSendedVideo]) // your PHAssetNo
-                
                 if let resource = resources.first {
                     let unsignedInt64 = resource.value(forKey: "fileSize") as? CLong
                     let sizeOnDisk = Int64(bitPattern: UInt64(unsignedInt64!))
                     self.currentFileSendingSize = sizeOnDisk
-                    
                 }
                 break
+            case self.sendingDocument:
+                do {
+                    let resources = try fileUrl.resourceValues(forKeys:[.fileSizeKey])
+                    let fileSize = resources.fileSize!
+                    self.currentFileSendingSize = Int64(fileSize)
+                }catch {
+                    print("Error: \(error)")
+                }
+                break
+                
             default:
                 print("in the default")
             }
@@ -548,20 +558,24 @@ extension SendingFilesToAndroidFromIphon {
             
         case self.sendingImages:
             if (sendingImagesFirst && self.ImageListAssest?.count != 0) {
-                //                print("images numbers \(self.ImageListAssest?.count)")
+                
+                
+                print("images numbers \(self.ImageListAssest?.count)")
                 sendingImagesFirst = false
                 Comunicator.shared.sendFileTypeToAndroid(msgType: Constants.fileTypeImage)
                 sendAllFilesToAndroid()
             } else {
                 if (self.numberOfSendedImage < self.ImageListAssest!.count && self.ImageListAssest?.count != 0) {
                     // this is actual working lines
-                    //                    print("sended number of files \(self.numberOfSendedImage)")
+                    print("sended number of files \(self.numberOfSendedImage)")
                     self.readyForFile()
                 } else {
+                    print("VideoListAssest \(self.VideoListAssest)")
                     if(self.VideoListAssest!.count != 0){
+                        print("in the video")
                         sendingType = sendingVideo
                     }else{
-                        sendingType = 5
+                        sendingType = sendingDocument
                     }
                     
                     print("image end \(sendingType) \(self.ImageListAssest?.count)")
@@ -593,11 +607,13 @@ extension SendingFilesToAndroidFromIphon {
             }
             break
         case self.sendingDocument:
+            print("document\(self.DocumnetUrl?.count)")
             if (documentSendingFirst && self.DocumnetUrl?.count != 0) {
                 documentSendingFirst = false
                 Comunicator.shared.sendFileTypeToAndroid(msgType: Constants.fileTypeDocuments)
                 sendAllFilesToAndroid()
             } else {
+                print("\(self.numberOfSendedDocument) < \(self.DocumnetUrl!.count) && \(self.DocumnetUrl?.count) != 0")
                 if (self.numberOfSendedDocument < self.DocumnetUrl!.count && self.DocumnetUrl?.count != 0) {
                     // this is actual working lines
                     self.readyForFile()

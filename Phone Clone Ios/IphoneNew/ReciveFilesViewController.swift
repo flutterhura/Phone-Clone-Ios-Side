@@ -184,7 +184,7 @@ class ReciveFilesViewController: UIViewController {
         }, completion: {_ in
             print("Completed")
             //
-            
+           
             self.recivingDataProgressUI.isHidden = false
         })
     }
@@ -341,6 +341,7 @@ extension ReciveFilesViewController : StreamDelegate {
                     //  seekToEndOfFile, writes data at the last of file(appends not override)
                     fileHandle.seekToEndOfFile()
                     fileHandle.write(data)
+                    
                     fileHandle.closeFile()
                     print("close here")
                     print("write")

@@ -16,10 +16,12 @@ class NsdAndBonjureLisner : NSObject{
     private let queue =
     DispatchQueue(label: "com.hura.phonecloneios.project.bonjure",
                   attributes: .concurrent)
+    
     var connectionLisnerCallback : connectionLisner?
     // this thing make it a singolton class
     static let shared = NsdAndBonjureLisner()
     var firstTime = true
+  
     func startDiscovery() {
         if firstTime {
             queue.async {
@@ -27,7 +29,6 @@ class NsdAndBonjureLisner : NSObject{
                 self.bonjourBrowser.delegate = self
                 self.bonjourBrowser.searchForServices(ofType: "_http._tcp.", inDomain: "local")
             }
-          
             firstTime = false
         }
         
