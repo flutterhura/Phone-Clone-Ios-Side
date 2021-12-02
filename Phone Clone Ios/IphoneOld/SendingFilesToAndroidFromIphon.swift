@@ -16,9 +16,7 @@ class SendingFilesToAndroidFromIphon: UIViewController{
     @IBOutlet weak var imageUiView: UIView!
     @IBOutlet weak var toolbarHeading: UILabel!
     
-    var counter = 0
-    
-    
+
     var DocumnetUrl : Array<URL>?
     
     var totalDataInBytes :Int64 = 0
@@ -46,6 +44,7 @@ class SendingFilesToAndroidFromIphon: UIViewController{
     // variables for sockets
     var host: String?
     var port: Int?
+    var curentFileSendingBytes = 0
     var sendedFileSize: Int64 = 0, sendedImagesSize: Int32 = 0, sendedVideosSize: Int32 = 0 ,sendedDocumentsSize: Int32 = 0
     var currentFileSendingSize: Int64 = 0
     
@@ -277,6 +276,39 @@ extension SendingFilesToAndroidFromIphon {
             break
         }
     }
+    func onFileProgressUpdate50(size: Int64){
+        print("sending type \(sendingType)")
+        switch(sendingType){
+        case sendingImages:
+            sendedImagesSize = sendedImagesSize + Int32(size)
+            self.sendedFileSize = self.sendedFileSize + size
+            DispatchQueue.main.async {
+                self.updateImageProgressBar()
+                self.updateTotalProgressBar()
+            }
+            break
+        case sendingVideo:
+            sendedVideosSize = sendedVideosSize + Int32(size)
+            self.sendedFileSize = self.sendedFileSize + size
+            DispatchQueue.main.async {
+                self.updateVideoProgressBar()
+                self.updateTotalProgressBar()
+            }
+            break
+        case sendingDocument:
+            self.sendedDocumentsSize = self.sendedDocumentsSize + Int32(size)
+            self.sendedFileSize = self.sendedFileSize + size
+            DispatchQueue.main.async {
+                self.updateDocumentProgressBar()
+                self.updateTotalProgressBar()
+            }
+            break
+        default:
+            print("all files are sended")
+            
+            break
+        }
+    }
     
     func onFileSendingFailed(metaData: String, error: String) {
         
@@ -432,7 +464,8 @@ extension SendingFilesToAndroidFromIphon : StreamDelegate{
                 self.fileOutputstream?.remove(from: RunLoop.current, forMode: RunLoop.Mode.default)
                 print("check details \(self.currentFileSendingSize)")
                 DispatchQueue.global().async {
-                    self.onFileProgressUpdate(size: self.currentFileSendingSize)
+                    self.onFileProgressUpdate(size: Int64(self.curentFileSendingBytes))
+                    self.curentFileSendingBytes = 0
                 }
                 
             }
@@ -504,7 +537,6 @@ extension SendingFilesToAndroidFromIphon {
             }
             
             let stringMsg = Utils.fileMetaData(fileUrl: fileUrl)
-            print("string meta data \(stringMsg) and file size actual \(self.currentFileSendingSize)")
             let encodedDataArray = [UInt8](stringMsg.utf8)
             let result = withUnsafePointer(to: encodedDataArray.count) {
                 let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
@@ -512,8 +544,6 @@ extension SendingFilesToAndroidFromIphon {
                 print(resultO)
                 self.fileOutputstream?.write(encodedDataArray, maxLength: encodedDataArray.count)
             }
-            
-            self.counter += 1
             //            print("file size \(url.fileSize)")
             //            print("writen counter \(counter)")
             var newInputStreamFile:InputStream
@@ -524,24 +554,25 @@ extension SendingFilesToAndroidFromIphon {
             let maxReadLength = 2048
             
             var counter = 0
+            self.curentFileSendingBytes = 0
             
             while newInputStreamFile.hasBytesAvailable {
                 counter += 1
-                //                print("avalable \(counter)")
-                var buffer = [UInt8](repeating: 0, count: maxReadLength) //this breaks the bytes into groups of 4 bytes
+                var buffer = [UInt8](repeating: 0, count: maxReadLength) //this breaks the bytes into
                 let numberOfBytesRead = newInputStreamFile.read(&buffer, maxLength : maxReadLength)
-                
-                //                print("numberOfBytesRead \(numberOfBytesRead)")
-                //print("\(buffer) buffer count buffer \(buffer.count)")
-                
+                self.curentFileSendingBytes = self.curentFileSendingBytes + numberOfBytesRead
                 if(numberOfBytesRead < maxReadLength){
                     let result = self.fileOutputstream?.write(buffer.dropLast(maxReadLength-numberOfBytesRead), maxLength: numberOfBytesRead)
-                    //                    print("bytes written \(result) count \(counter) in true")
                 }else{
                     let result = self.fileOutputstream?.write(buffer, maxLength: numberOfBytesRead)
-                    //                    print("bytes written \(result) count \(counter) in false")
                 }
-                
+                if counter % 50 == 0{
+                    DispatchQueue.main.async {
+                        print("self readed size \(self.curentFileSendingBytes)")
+                        self.onFileProgressUpdate50(size: Int64(self.curentFileSendingBytes))
+                        self.curentFileSendingBytes = 0
+                    }
+                }
             }
             print("reading loop complete")
             newInputStreamFile.remove(from: RunLoop.current, forMode: RunLoop.Mode.default)

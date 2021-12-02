@@ -64,6 +64,10 @@ class ReciveFilesViewController: UIViewController {
     @IBOutlet weak var dataRecivedInMb: UILabel!
     @IBOutlet weak var recivingPersentage: UILabel!
     
+    //reciving file size
+    var recivingFileSize = 0
+    var counterOfLoop = 0
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         UIApplication.shared.isIdleTimerDisabled = true
@@ -551,6 +555,7 @@ extension ReciveFilesViewController : StreamDelegate {
                     writeFile.addExecutionBlock {
                         print("in the write")
                         if(lengthOfFile > 0){
+                       
                             var dataa:Data
                             if(lengthOfFile < countOfBytes){
                                 dataa = Data(bytes: buffer.dropLast(countOfBytes-lengthOfFile))
@@ -558,9 +563,8 @@ extension ReciveFilesViewController : StreamDelegate {
                                 print("count \(dataa.count)")
                             }else{
                                 dataa = Data(bytes: buffer)
-                                
                             }
-                            
+                            self.recivingFileSize = self.recivingFileSize + dataa.count
                             if self.counterDelegate == 0 {
                                 self.folderUrl = self.makeFolderTree(mainFolder: self.inComingFileType!)
                                 self.writeToFile(data: dataa, fileName: self.fileMetaData![1],folderURL: self.folderUrl!)
@@ -569,6 +573,18 @@ extension ReciveFilesViewController : StreamDelegate {
                                 self.writeToFile(data: dataa, fileName: self.fileMetaData![1],folderURL: self.folderUrl!)
                             }
                             self.counterDelegate += 1
+                            if self.counterDelegate % 50 == 0{
+                                self.recingFilesSize = self.recingFilesSize + self.recivingFileSize
+                                var persentage = Float(self.recingFilesSize) / Float(self.sizeOfCommingData)
+                                DispatchQueue.main.async {
+                                    self.inCommingDataProgress.progress = persentage
+                                    persentage = persentage * 100
+                                    self.recivingPersentage.text = "\( String(format: "%.1f", persentage)) %"
+                                    self.dataRecivedInMb.text = "\(Utils.converByteToHumanReadable(bytes: Int64(self.recingFilesSize))) / \(Utils.converByteToHumanReadable(bytes: self.sizeOfCommingData))"
+                                    
+                                }
+                                self.recivingFileSize = 0
+                            }
                             print("\(self.counterDelegate) bytes name \(self.inComingFileType)")
                             
                         } else if lengthOfFile < 0{
@@ -600,7 +616,7 @@ extension ReciveFilesViewController : StreamDelegate {
                                         print("file = endEncountered mean socket input is closed\n")
                                         self.fileMetaData?.removeAll()
                                         self.metaDataRecives = false
-                                        self.recingFilesSize = self.recingFilesSize + fileSize!
+                                        self.recingFilesSize = self.recingFilesSize + self.recivingFileSize
                                         var persentage = Float(self.recingFilesSize) / Float(self.sizeOfCommingData)
                                         
                                         DispatchQueue.main.async {
@@ -650,6 +666,7 @@ extension ReciveFilesViewController : StreamDelegate {
                             fileMetaData = msg.components(separatedBy: ":")
                             metaDataRecives = true
                             self.counterDelegate = 0
+                            self.recivingFileSize = 0
                             print(fileMetaData)
                             break
                         default:

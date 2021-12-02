@@ -1470,7 +1470,7 @@ new Phone.</string>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bL9-Su-mej" userLabel="selectAllView">
                                         <rect key="frame" x="0.0" y="0.0" width="358" height="102"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select All Avalable" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vZV-AS-RzS" userLabel="4SelectedLabels">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select All Available" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vZV-AS-RzS" userLabel="4SelectedLabels">
                                                 <rect key="frame" x="43" y="39.666666666666657" width="272" height="22.666666666666671"/>
                                                 <fontDescription key="fontDescription" name="Poppins-Regular" family="Poppins" pointSize="16"/>
                                                 <color key="textColor" name="appMainColor"/>
@@ -2662,6 +2662,10 @@ to new phone.</string>
                         <outlet property="RateUsText" destination="X8Z-za-ICv" id="8s6-qm-rc8"/>
                         <outlet property="ShareTextData" destination="Ht8-YH-EF3" id="PWq-za-61V"/>
                         <outlet property="TransferAllData" destination="Rgj-qj-aYX" id="EBd-4d-GFd"/>
+                        <outlet property="aboutUsView" destination="KTo-kf-E28" id="e7G-3Z-qt2"/>
+                        <outlet property="privacyPolicyView" destination="3xH-Jv-a3A" id="NnI-FJ-nwy"/>
+                        <outlet property="rateUsView" destination="FsZ-kg-5Up" id="v0R-FJ-8u5"/>
+                        <outlet property="shareUsView" destination="sBS-PA-UFm" id="ROq-6Q-JWW"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="d6k-te-EWg" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2670,8 +2674,9 @@ to new phone.</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
+        <segue reference="ANm-82-z0t"/>
         <segue reference="Ud8-UR-4eQ"/>
-        <segue reference="kxJ-V3-BoH"/>
+        <segue reference="37a-bl-thh"/>
         <segue reference="E17-DX-ypV"/>
         <segue reference="MZm-gq-pfb"/>
         <segue reference="iQD-qA-ahc"/>

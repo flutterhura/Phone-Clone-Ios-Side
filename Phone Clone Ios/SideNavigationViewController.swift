@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import StoreKit
 
 protocol SideNavigationViewControllerDelegate {
     func HideSideNavigation()
@@ -15,12 +16,17 @@ class SideNavigationViewController: UIViewController {
     
     @IBOutlet weak var PhoneCloneText: UILabel!
     @IBOutlet weak var TransferAllData: UILabel!
-    @IBOutlet weak var PrefernceText: UILabel!
-    @IBOutlet weak var HistoryTextView: UILabel!
+
     @IBOutlet weak var RateUsText: UILabel!
     @IBOutlet weak var ShareTextData: UILabel!
     @IBOutlet weak var AboutTextData: UILabel!
     @IBOutlet weak var PrivacyPolicyTextData: UILabel!
+    
+    @IBOutlet weak var rateUsView: UIView!
+    @IBOutlet weak var shareUsView: UIView!
+    @IBOutlet weak var aboutUsView: UIView!
+    @IBOutlet weak var privacyPolicyView: UIView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         ScreenSizesAll()         // Do any additional setup after loading the view.
@@ -31,6 +37,7 @@ class SideNavigationViewController: UIViewController {
         
     }
     
+   
     func ScreenSizesAll() {
         // iphone 5s,SE screen width 320
         if (self.view.frame.width == 320) {
@@ -55,13 +62,49 @@ class SideNavigationViewController: UIViewController {
     func textSizes(phoneClone:Float,transfer:Float,PrefHistory:Float,rsap:Float) {
         PhoneCloneText.font = UIFont(name: PhoneCloneText.font.fontName, size: CGFloat(phoneClone))
         TransferAllData.font = UIFont(name: TransferAllData.font.fontName, size: CGFloat(transfer))
-        PrefernceText.font = UIFont(name: PrefernceText.font.fontName, size: CGFloat(PrefHistory))
-        HistoryTextView.font = UIFont(name: HistoryTextView.font.fontName, size: CGFloat(PrefHistory))
+
     
         RateUsText.font = UIFont(name: RateUsText.font.fontName, size: CGFloat(rsap))
         ShareTextData.font = UIFont(name: ShareTextData.font.fontName, size: CGFloat(rsap))
         AboutTextData.font = UIFont(name: AboutTextData.font.fontName, size: CGFloat(rsap))
         PrivacyPolicyTextData.font = UIFont(name: PrivacyPolicyTextData.font.fontName, size: CGFloat(rsap))
     
+    }
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if let touch = touches.first
+        {
+            if rateUsView == touch.view{
+                rateApp()
+            }
+            if aboutUsView == touch.view{
+                
+            }
+            if privacyPolicyView == touch.view{
+                
+            }
+            if shareUsView == touch.view{
+                if let name = URL(string: "https://itunes.apple.com/us/app/myapp/idxxxxxxxx?ls=1&mt=8"), !name.absoluteString.isEmpty {
+                  let objectsToShare = [name]
+                  let activityVC = UIActivityViewController(activityItems: objectsToShare, applicationActivities: nil)
+                  self.present(activityVC, animated: true, completion: nil)
+                } else {
+                  // show alert for not available
+                }
+            }
+            
+        }
+    }
+    func rateApp() {
+        if #available(iOS 10.3, *) {
+            SKStoreReviewController.requestReview()
+
+        } else if let url = URL(string: "itms-apps://itunes.apple.com/app/" + "appId") {
+            if #available(iOS 10, *) {
+                UIApplication.shared.open(url, options: [:], completionHandler: nil)
+
+            } else {
+                UIApplication.shared.openURL(url)
+            }
+        }
     }
 }

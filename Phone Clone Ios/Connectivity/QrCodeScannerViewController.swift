@@ -31,16 +31,13 @@ class QrCodeScannerViewController: UIViewController {
     @IBOutlet weak var AllScrrenCameraView: UIView!
     @IBOutlet weak var viewForScanner: UIView!
     var qrCode = 0
-    
     @IBOutlet weak var connectingLable: UILabel!
     var checkForDestination: UInt8?
     // animation background
-    
     @IBOutlet weak var animationBackground: UIView!
     @IBOutlet weak var androidUiView: UIView!
     @IBOutlet weak var iphoneUiView: UIView!
     @IBOutlet weak var lotiAnimationOfConnection: AnimationView!
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         print("in the view controller")
@@ -60,10 +57,8 @@ class QrCodeScannerViewController: UIViewController {
             lotiAnimationOfConnection.loopMode = .loop
             lotiAnimationOfConnection.play()
         }else{
-            
-                connectingLable.text = "Plz Wait"
+            connectingLable.text = "Please Wait"
             lotiAnimationOfConnection.stop()
-            
         }
         
     }
@@ -75,7 +70,6 @@ class QrCodeScannerViewController: UIViewController {
         self.iphoneUiView.clipsToBounds = true
         
     }
-    
     func StartTheQrCodeScanner(firstTime:Bool){
         DispatchQueue.main.asyncAfter(deadline: .now()) {
             
@@ -221,32 +215,27 @@ class QrCodeScannerViewController: UIViewController {
         
         self.animationView.layer.insertSublayer(shape, at: 0)
     }
-    
     func failedTheQrCode() {
         let ac = UIAlertController(title: "Scanner not supported", message: "Please use a device with a camera. Because this device does not support scanning a code", preferredStyle: .alert)
         ac.addAction(UIAlertAction(title: "OK", style: .default))
         present(ac, animated: true)
         avCaptureSession = nil
     }
-    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         if (avCaptureSession?.isRunning == false) {
             avCaptureSession.startRunning()
         }
     }
-    
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         if (avCaptureSession?.isRunning == true) {
             avCaptureSession.stopRunning()
         }
     }
-    
     override var prefersStatusBarHidden: Bool {
         return true
     }
-    
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
         return .portrait
     }
