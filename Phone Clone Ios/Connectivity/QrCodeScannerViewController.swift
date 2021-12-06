@@ -38,17 +38,22 @@ class QrCodeScannerViewController: UIViewController {
     @IBOutlet weak var androidUiView: UIView!
     @IBOutlet weak var iphoneUiView: UIView!
     @IBOutlet weak var lotiAnimationOfConnection: AnimationView!
+    var iosMsgConter = 1;
+    var portsRecived = false
+    var connectedWithAndroid = false
+    var satisfiedConnection = false
     override func viewDidLoad() {
         super.viewDidLoad()
         print("in the view controller")
         avCaptureSession = AVCaptureSession()
+        NsdLisner.shared.startDiscovery()
+        NsdLisner.shared.serviceLisnerCall = self
         self.AllScrrenCameraView.isHidden = true
         self.viewForScanner.isHidden = false
         self.animationView.isHidden = false
         StartTheQrCodeScanner(firstTime: true)
         connectingDialogAnimation()
-        NsdAndBonjureLisner.shared.startDiscovery()
-        NsdAndBonjureLisner.shared.connectionLisnerCallback = self
+        self.monitorWifi()
     
     }
     func LoadLottieAnimation(start:Bool) {
@@ -390,7 +395,8 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     print(self.getWiFiSsid())
                     print(self.SSIDname!)
                     if self.getWiFiSsid() == self.SSIDname! {
-                        self.monitorWifi()
+                        self.connectedWithAndroid = true
+//                        self.monitorWifi()
                         //                                      OperationQueue().addOperation {
                         //                                print("in the if")
                         //                                self.startDiscovery()
@@ -400,7 +406,13 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     
                 }
                 else{
-                    
+                    DispatchQueue.main.async {
+                        self.showAlert(title: "Error", msg: "Connection Error Please try again", handlerOK: {
+                            _ in
+                            self.dismiss(animated: true, completion: nil)
+                        })
+                    }
+                   
                     print("No Connected")
                 }
             }
@@ -410,14 +422,15 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                 print(self.getWiFiSsid())
                 print(self.SSIDname!)
                 if self.getWiFiSsid() == self.SSIDname! {
+                    self.connectedWithAndroid = true
                     print("in the if")
                     DispatchQueue.main.async {
-                        self.LoadLottieAnimation(start: true)
+                                            self.LoadLottieAnimation(start: true)
                         self.viewForScanner.isHidden = true
                         self.AllScrrenCameraView.isHidden = false
                         self.animationView.isHidden = true
                     }
-                    self.monitorWifi()
+                  
                     //                        OperationQueue().addOperation {
                     //                            self.startDiscovery()
                     //                        }
@@ -440,36 +453,61 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
         })
     }
     func monitorWifi(){
-        
         mon.pathUpdateHandler = {
             p in
             if p.status == .satisfied {
                 print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) connected")
-                if self.SSIDname == self.getWiFiSsid(){
-                    self.mon.cancel()
-                    print("in the connection if")
-                    DispatchQueue.main.async {
-                        if self.port != 0{
-                            Comunicator.shared.initNetworkCommunication(ip: self.host, portshost: self.port)
-                            Comunicator.shared.connectionDelegate = self
-                            Comunicator.shared.MsgDelegate = self
-                            Comunicator.shared.clickTransfer = self
-                        }else{
-                            self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
-                                _ in
-                                self.dismiss(animated: true, completion: nil)
-                            })
+                if self.connectedWithAndroid {
+                    self.satisfiedConnection = true
+                    if self.SSIDname == self.getWiFiSsid(){
+                        
+                        if self.portsRecived{
+                            
+                            self.mon.cancel()
+                            print("in the connection if")
+                            
+                            DispatchQueue.main.async {
+                                if self.port != 0{
+                                    Comunicator.shared.initNetworkCommunication(ip: self.host, portshost: self.port)
+                                    Comunicator.shared.connectionDelegate = self
+                                    Comunicator.shared.MsgDelegate = self
+                                    Comunicator.shared.clickTransfer = self
+                                }else{
+                                    self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
+                                        _ in
+                                        
+                                            self.navigationController!.viewControllers.removeAll()
+
+                                        self.dismiss(animated: true, completion: nil)
+                                    })
+                                }
+                                
+                            }
                         }
+                       
                         
                     }
-                    
+                    else{
+                        self.showAlert(title: "Error", msg: "HotsPort Is Closed On Android Side Re try Again", handlerOK: {
+                            _ in
+                            self.dismiss(animated: true, completion: nil)
+                        })
+                    }
                 }
+            
             } else if p.status == .requiresConnection {
                 
                 print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) require")
                 
             } else if p.status == .unsatisfied {
-                
+                if self.connectedWithAndroid{
+                    if self.satisfiedConnection {
+                        self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
+                            _ in
+                            self.dismiss(animated: true, completion: nil)
+                        })
+                    }
+                }
                 print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) unsatisfy")
             } else {
                 
@@ -584,6 +622,10 @@ extension QrCodeScannerViewController : ConnectionProtocol {
     
 }
 extension QrCodeScannerViewController : MsgFromAndroid{
+    func sentIphoneStorageAgainToAndroid() {
+        
+    }
+    
     func SocketFromAndroidForFile(host: String, port: Int32) {
         
     }
@@ -605,10 +647,27 @@ extension QrCodeScannerViewController : MsgFromAndroid{
     func storageFromAndroid(data: Int64) {
         print("data from android \(data)")
         if self.checkForDestination == Constants.oldClick{
-            DispatchQueue.main.async {
+            self.iosMsgConter += 1
+            if self.iosMsgConter == 1{
                 self.androidIncommingData = data
-                self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
+            }else if self.iosMsgConter == 2{
+                if self.androidIncommingData == data {
+                    DispatchQueue.main.async {
+                        self.androidIncommingData = data
+                        self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
+                    }
+                }else{
+                    // request to send andoir sent msg again
+                    Comunicator.shared.requestToAndroidToSentMsgAgain()
+                }
+                
+            }else if self.iosMsgConter == 3 {
+                DispatchQueue.main.async {
+                    self.androidIncommingData = data
+                    self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
+                }
             }
+           
         }else{
             
         }
@@ -617,10 +676,11 @@ extension QrCodeScannerViewController : MsgFromAndroid{
     
     
 }
-extension QrCodeScannerViewController : connectionLisner{
+extension QrCodeScannerViewController : serviceLisner{
     func getIpAndPort(ip: String, port: Int) {
         self.host = ip
         self.port = port
+        self.portsRecived = true
         print("the ip \(ip) port \(port)")
         
     }

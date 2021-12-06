@@ -40,5 +40,8 @@ class Constants{
 
     static let oldClick :UInt8 = 20
     static let newClick :UInt8 = 21
+    // sent iphone storage agin to android
+    static let sentMsgAgainToAndroid :UInt8 = 22
+    
     
 }

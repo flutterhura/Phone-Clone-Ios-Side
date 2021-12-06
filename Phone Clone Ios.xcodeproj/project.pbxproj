@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		308AB030DAA643B621872C03 /* Pods_Phone_Clone_Ios.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B43792AA48BAB758A5D9C45F /* Pods_Phone_Clone_Ios.framework */; };
 		337A31E43326F4B50ADA1C24 /* Pods_Phone_Clone_IosTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DC05EB8062525CCC20B0BFE1 /* Pods_Phone_Clone_IosTests.framework */; };
+		461AFC14275B47D000711695 /* NsdLisner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 461AFC13275B47D000711695 /* NsdLisner.swift */; };
 		46222B6327365CC2008D5FA0 /* ComunicatorClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46222B6227365CC2008D5FA0 /* ComunicatorClass.swift */; };
 		462CC0CC271A9DF000A905F6 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462CC0CB271A9DF000A905F6 /* Constants.swift */; };
 		462CC0CE271AA92B00A905F6 /* ReciveFilesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 462CC0CD271AA92B00A905F6 /* ReciveFilesViewController.swift */; };
@@ -50,7 +51,6 @@
 		46725D3026E360A70073768F /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1E26E360A70073768F /* Poppins-SemiBold.ttf */; };
 		46725D3126E360A70073768F /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1F26E360A70073768F /* Poppins-Italic.ttf */; };
 		46725D3226E360A70073768F /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */; };
-		46B3E67B27549E6C0018958C /* NsdAndBonjureLisner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46B3E67A27549E6C0018958C /* NsdAndBonjureLisner.swift */; };
 		46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */; };
 		46CCAFA72748C70F000C75D2 /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46CCAFA62748C70F000C75D2 /* SplashScreenViewController.swift */; };
 		46CCAFAA2748C82C000C75D2 /* green.gif in Resources */ = {isa = PBXBuildFile; fileRef = 46CCAFA92748C82C000C75D2 /* green.gif */; };
@@ -83,6 +83,7 @@
 		0C900492BF80F9B36133114D /* Pods-Phone Clone IosTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Phone Clone IosTests.release.xcconfig"; path = "Target Support Files/Pods-Phone Clone IosTests/Pods-Phone Clone IosTests.release.xcconfig"; sourceTree = "<group>"; };
 		0DC699905D143833C03BA933 /* Pods-Phone Clone IosTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Phone Clone IosTests.debug.xcconfig"; path = "Target Support Files/Pods-Phone Clone IosTests/Pods-Phone Clone IosTests.debug.xcconfig"; sourceTree = "<group>"; };
 		345CE9AF49C9C3D1463D0D09 /* Pods-Phone Clone Ios-Phone Clone IosUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Phone Clone Ios-Phone Clone IosUITests.debug.xcconfig"; path = "Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		461AFC13275B47D000711695 /* NsdLisner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NsdLisner.swift; sourceTree = "<group>"; };
 		46222B6227365CC2008D5FA0 /* ComunicatorClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComunicatorClass.swift; sourceTree = "<group>"; };
 		462CC0CB271A9DF000A905F6 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		462CC0CD271AA92B00A905F6 /* ReciveFilesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReciveFilesViewController.swift; sourceTree = "<group>"; };
@@ -130,7 +131,6 @@
 		46725D1E26E360A70073768F /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
 		46725D1F26E360A70073768F /* Poppins-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Italic.ttf"; sourceTree = "<group>"; };
 		46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
-		46B3E67A27549E6C0018958C /* NsdAndBonjureLisner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NsdAndBonjureLisner.swift; sourceTree = "<group>"; };
 		46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAllFilesController.swift; sourceTree = "<group>"; };
 		46CCAFA62748C70F000C75D2 /* SplashScreenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
 		46CCAFA92748C82C000C75D2 /* green.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; name = green.gif; path = "../../../../Downloads/New folder/green.gif"; sourceTree = "<group>"; };
@@ -179,7 +179,7 @@
 			isa = PBXGroup;
 			children = (
 				46222B6227365CC2008D5FA0 /* ComunicatorClass.swift */,
-				46B3E67A27549E6C0018958C /* NsdAndBonjureLisner.swift */,
+				461AFC13275B47D000711695 /* NsdLisner.swift */,
 			);
 			path = Communicator;
 			sourceTree = "<group>";
@@ -608,9 +608,9 @@
 				46545E4226E770D0004A37C6 /* FileDetailsModels.swift in Sources */,
 				46F507EA272D339000DA1402 /* SemiCircleProgress.swift in Sources */,
 				462CC0CE271AA92B00A905F6 /* ReciveFilesViewController.swift in Sources */,
+				461AFC14275B47D000711695 /* NsdLisner.swift in Sources */,
 				466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */,
 				46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */,
-				46B3E67B27549E6C0018958C /* NsdAndBonjureLisner.swift in Sources */,
 				464F849326ECD661004B7A78 /* AboutViewController.swift in Sources */,
 				464F849826ECDB49004B7A78 /* How2ViewController.swift in Sources */,
 				4642019726E8BCFF0003E635 /* SideNavigationViewController.swift in Sources */,
@@ -796,6 +796,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = LDKW7AUHLM;
 				INFOPLIST_FILE = "Phone Clone Ios/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.7;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -817,6 +818,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = LDKW7AUHLM;
 				INFOPLIST_FILE = "Phone Clone Ios/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 14.7;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

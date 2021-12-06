@@ -483,12 +483,15 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                                     self.buttonSent.isEnabled = false
                                 }
                                 Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                                Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                             }
                             else{
                                 DispatchQueue.main.async {
                                     self.buttonSent.isEnabled = true
                                 }
                                 Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                                Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+                              
                             }
                         }
                     }
@@ -552,6 +555,8 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                             self.buttonSent.isEnabled = true
                             
                             print("msg sent to android")
+                          
+                            Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                             Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                             
                         }
@@ -565,12 +570,16 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                             DispatchQueue.main.async {
                                 self.buttonSent.isEnabled = false
                             }
+                        
+                            Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                             Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                         }
                         else{
                             DispatchQueue.main.async {
                                 self.buttonSent.isEnabled = true
                             }
+                        
+                            Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                             Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                         }
                         
@@ -628,6 +637,10 @@ extension GetAllFilesController : ConnectionProtocol {
 }
 
 extension GetAllFilesController : MsgFromAndroid{
+    func sentIphoneStorageAgainToAndroid() {
+        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
+    }
+    
     func SocketFromAndroidForFile(host: String, port: Int32) {
         
     }

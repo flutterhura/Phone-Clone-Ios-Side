@@ -10,12 +10,13 @@ import Photos
 
 class SendingFilesToAndroidFromIphon: UIViewController{
     // these are for the ui view
+   
     @IBOutlet weak var totalDataUIView: UIView!
     @IBOutlet weak var documentUiView: UIView!
     @IBOutlet weak var videoUiView: UIView!
     @IBOutlet weak var imageUiView: UIView!
     @IBOutlet weak var toolbarHeading: UILabel!
-    
+
 
     var DocumnetUrl : Array<URL>?
     
@@ -30,10 +31,18 @@ class SendingFilesToAndroidFromIphon: UIViewController{
     
     var blockOperations = BlockOperation()
     
+    //........
+    // total data in android
     @IBOutlet weak var textImagesMbs: UILabel!
     @IBOutlet weak var textTotalMbs: UILabel!
     @IBOutlet weak var textDocumentsMbs: UILabel!
     @IBOutlet weak var textVideosMbs: UILabel!
+    // sended data text to android
+    @IBOutlet weak var sendedTotalDataText: UILabel!
+    @IBOutlet weak var sendedImagesDataText: UILabel!
+    @IBOutlet weak var sendedVideoDataText: UILabel!
+    @IBOutlet weak var sendedDocumentDataText: UILabel!
+    //........
     
     var fileInputstream: InputStream?
     var fileOutputstream: OutputStream?
@@ -320,39 +329,31 @@ extension SendingFilesToAndroidFromIphon {
     func updateImageProgressBar(){
         print("sended \(self.sendedImagesSize) totalImage \(self.imagesDataInBytes)")
         let persentageI = Float(self.sendedImagesSize) / Float(self.imagesDataInBytes)
-        
         print("sent \(self.sendedImagesSize) totalImage \(self.imagesDataInBytes) persentage \(persentageI) here the text \( String(format: "%.1f", persentageI)) %")
-        //self.showToast(message: "hello in the thread", font: .systemFont(ofSize: 12.0))
+        self.sendedImagesDataText.text = Utils.converByteToHumanReadable(bytes: Int64(self.sendedImagesSize))
         self.imageProgressBar.progress = persentageI
-        
         self.imagePersentageText.text = "\( String(format: "%.1f", persentageI * 100)) %"
-        
     }
     func updateVideoProgressBar(){
         let persentageV = Float(self.sendedVideosSize) / Float(self.videoDataInBytes)
         
         print("sended \(self.sendedVideosSize) totalVideos \(self.videoDataInBytes) persentage \(persentageV)")
+        self.sendedVideoDataText.text = Utils.converByteToHumanReadable(bytes: Int64(self.sendedVideosSize))
         self.videosPersentageText.text = "\( String(format: "%.1f", persentageV * 100)) %"
         self.videosProgressBar.setProgress(persentageV, animated: true)
     }
     func updateDocumentProgressBar(){
         let persentageD = Float(self.sendedDocumentsSize) / Float(self.documentsDataInBytes)
         print("sended \(self.sendedDocumentsSize) totalDocuments \(self.documentsDataInBytes) persentage \(persentageD)")
-        
+        self.sendedDocumentDataText.text = Utils.converByteToHumanReadable(bytes: Int64(self.sendedDocumentsSize))
         self.textDocumentPersentage.text = "\( String(format: "%.1f", persentageD)) %"
         self.documentProgressBar.setProgress(persentageD, animated: true)
     }
     func updateTotalProgressBar(){
         let persentageT = Float(self.sendedFileSize) / Float(self.totalDataInBytes)
-        print("sended \(self.sendedFileSize) total \(self.totalDataInBytes) persentage \(persentageT)")
-        
+        self.sendedTotalDataText.text = Utils.converByteToHumanReadable(bytes: Int64(self.sendedFileSize))
         self.totalPersentageText.text = "\( String(format: "%.1f", persentageT*100)) %"
         self.totalProgressBar.setProgress(persentageT, animated: true)
-        //   self.totalProgressBar.setProgress(persentageT, animated: true)
-        
-        
-        
-        
     }
 }
 // extention for msg socket connected check
@@ -386,6 +387,10 @@ extension SendingFilesToAndroidFromIphon : ConnectionProtocol{
 }
 // extention for msg socket messages
 extension SendingFilesToAndroidFromIphon : MsgFromAndroid {
+    func sentIphoneStorageAgainToAndroid() {
+        
+    }
+    
     func SocketFromAndroidForFile(host: String, port: Int32) {
         self.host = host
         self.port = Int(port)
@@ -502,7 +507,6 @@ extension SendingFilesToAndroidFromIphon {
     
     func sentFileToAndroid(fileUrl : URL){
         OperationQueue().addOperation {
-            
             switch (self.sendingType){
             case self.sendingImages:
                 let resources = PHAssetResource.assetResources(for: self.ImageListAssest![self.numberOfSendedImage]) // your PHAssetNo
@@ -586,11 +590,8 @@ extension SendingFilesToAndroidFromIphon {
 extension SendingFilesToAndroidFromIphon {
     func sendAllFilesToAndroid(){
         switch (self.sendingType) {
-            
         case self.sendingImages:
             if (sendingImagesFirst && self.ImageListAssest?.count != 0) {
-                
-                
                 print("images numbers \(self.ImageListAssest?.count)")
                 sendingImagesFirst = false
                 Comunicator.shared.sendFileTypeToAndroid(msgType: Constants.fileTypeImage)
@@ -631,8 +632,6 @@ extension SendingFilesToAndroidFromIphon {
                     }else{
                         sendingType = 5
                     }
-                    
-                    
                     sendAllFilesToAndroid()
                 }
             }
@@ -658,6 +657,7 @@ extension SendingFilesToAndroidFromIphon {
             break
         default:
             DispatchQueue.main.async {
+                Comunicator.shared.fileCompleted(type: 7)
                 self.performSegue(withIdentifier: "SendingFileToDoneScreen", sender: self)
             }
         }

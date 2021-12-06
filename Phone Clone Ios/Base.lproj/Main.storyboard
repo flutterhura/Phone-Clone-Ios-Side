@@ -1833,6 +1833,18 @@ new Phone.</string>
                                                 <color key="textColor" name="appMainColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="/" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1BV-zd-e7o">
+                                                <rect key="frame" x="144" y="67.333333333333343" width="5.3333333333333428" height="17"/>
+                                                <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                <color key="textColor" name="appMainColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0MB" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0io-5w-I6k">
+                                                <rect key="frame" x="159.33333333333334" y="67.333333333333343" width="24.666666666666657" height="17"/>
+                                                <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                <color key="textColor" name="appMainColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
                                         </subviews>
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <constraints>
@@ -1846,11 +1858,14 @@ new Phone.</string>
                                             <constraint firstItem="soL-ra-b1J" firstAttribute="top" secondItem="8Bu-nt-ev1" secondAttribute="bottom" id="7Zj-19-mB8"/>
                                             <constraint firstItem="hOb-ae-f6b" firstAttribute="top" secondItem="FM4-9I-zCl" secondAttribute="bottom" id="7kc-WK-tdC"/>
                                             <constraint firstItem="soL-ra-b1J" firstAttribute="top" secondItem="8Rc-y7-cN0" secondAttribute="bottom" id="B8Y-cT-XMk"/>
+                                            <constraint firstItem="1BV-zd-e7o" firstAttribute="leading" secondItem="Bzj-tX-ihh" secondAttribute="trailing" constant="10" id="BBI-CE-s5o"/>
                                             <constraint firstItem="8Bu-nt-ev1" firstAttribute="leading" secondItem="A82-1J-Hud" secondAttribute="leading" id="EAT-jv-NwO"/>
                                             <constraint firstAttribute="bottom" secondItem="soL-ra-b1J" secondAttribute="bottom" id="Juc-3V-ffv"/>
                                             <constraint firstItem="8Rc-y7-cN0" firstAttribute="top" secondItem="FM4-9I-zCl" secondAttribute="bottom" id="Md9-FN-zGu"/>
                                             <constraint firstItem="soL-ra-b1J" firstAttribute="height" secondItem="A82-1J-Hud" secondAttribute="height" multiplier="0.15" id="NHW-Dq-2Jb"/>
+                                            <constraint firstItem="0io-5w-I6k" firstAttribute="centerY" secondItem="A82-1J-Hud" secondAttribute="centerY" id="NwC-U3-quf"/>
                                             <constraint firstItem="Bzj-tX-ihh" firstAttribute="leading" secondItem="hOb-ae-f6b" secondAttribute="trailing" id="QA9-Mu-Zsq"/>
+                                            <constraint firstItem="1BV-zd-e7o" firstAttribute="centerY" secondItem="A82-1J-Hud" secondAttribute="centerY" id="Rlf-KB-iLa"/>
                                             <constraint firstItem="FM4-9I-zCl" firstAttribute="height" secondItem="A82-1J-Hud" secondAttribute="height" multiplier="0.15" id="UqB-Ge-kM1"/>
                                             <constraint firstItem="rJI-YR-YOt" firstAttribute="leading" secondItem="hOb-ae-f6b" secondAttribute="trailing" id="VOh-y0-GyB"/>
                                             <constraint firstItem="L96-vW-eY8" firstAttribute="height" secondItem="A82-1J-Hud" secondAttribute="height" multiplier="0.575472" id="WTJ-yf-bvJ"/>
@@ -1862,6 +1877,7 @@ new Phone.</string>
                                             <constraint firstItem="rJI-YR-YOt" firstAttribute="top" secondItem="FM4-9I-zCl" secondAttribute="bottom" id="c4F-42-c6m"/>
                                             <constraint firstItem="hOb-ae-f6b" firstAttribute="leading" secondItem="L96-vW-eY8" secondAttribute="trailing" id="d5H-36-vS6"/>
                                             <constraint firstAttribute="trailing" secondItem="soL-ra-b1J" secondAttribute="trailing" id="dkz-5s-5LH"/>
+                                            <constraint firstItem="0io-5w-I6k" firstAttribute="leading" secondItem="1BV-zd-e7o" secondAttribute="trailing" constant="10" id="gZA-j2-FWJ"/>
                                             <constraint firstAttribute="trailing" secondItem="FM4-9I-zCl" secondAttribute="trailing" id="nhp-np-UIA"/>
                                             <constraint firstItem="Bzj-tX-ihh" firstAttribute="centerY" secondItem="A82-1J-Hud" secondAttribute="centerY" id="onu-CB-1W1"/>
                                             <constraint firstItem="FM4-9I-zCl" firstAttribute="top" secondItem="A82-1J-Hud" secondAttribute="top" id="p8l-rP-agz"/>
@@ -1917,12 +1933,25 @@ new Phone.</string>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="/" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TSa-Pp-2k1">
+                                                        <rect key="frame" x="131.66666666666666" y="63.666666666666629" width="5.3333333333333428" height="17"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                        <color key="textColor" name="appMainColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0MB" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LBB-WV-ZkX">
+                                                        <rect key="frame" x="147" y="63.666666666666629" width="24.666666666666657" height="17"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                        <color key="textColor" name="appMainColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
                                                 </subviews>
                                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstItem="di6-bq-pJn" firstAttribute="top" secondItem="GZp-pH-hsu" secondAttribute="bottom" id="2jo-3P-yqe"/>
                                                     <constraint firstItem="JLx-FV-ahm" firstAttribute="top" secondItem="GZp-pH-hsu" secondAttribute="bottom" id="37P-PU-a4T"/>
                                                     <constraint firstItem="5ws-a0-Vg9" firstAttribute="top" secondItem="mjC-BH-atm" secondAttribute="bottom" id="3Rc-3q-zNI"/>
+                                                    <constraint firstItem="LBB-WV-ZkX" firstAttribute="leading" secondItem="TSa-Pp-2k1" secondAttribute="trailing" constant="10" id="6cX-zt-Btn"/>
                                                     <constraint firstItem="JLx-FV-ahm" firstAttribute="width" secondItem="wir-8r-zUj" secondAttribute="width" multiplier="0.15" id="6wg-Hq-Eyd"/>
                                                     <constraint firstItem="iWG-eg-Kyt" firstAttribute="top" secondItem="Bs9-79-56t" secondAttribute="bottom" constant="4" id="79R-Ep-ZL5"/>
                                                     <constraint firstAttribute="bottom" secondItem="5ws-a0-Vg9" secondAttribute="bottom" id="A01-8l-MBa"/>
@@ -1930,6 +1959,7 @@ new Phone.</string>
                                                     <constraint firstItem="di6-bq-pJn" firstAttribute="width" secondItem="wir-8r-zUj" secondAttribute="width" multiplier="0.1" id="ELp-Ps-kJV"/>
                                                     <constraint firstItem="5ws-a0-Vg9" firstAttribute="top" secondItem="JLx-FV-ahm" secondAttribute="bottom" id="GRU-Sw-vew"/>
                                                     <constraint firstAttribute="trailing" secondItem="5ws-a0-Vg9" secondAttribute="trailing" id="HXl-tP-INH"/>
+                                                    <constraint firstItem="iWG-eg-Kyt" firstAttribute="top" secondItem="LBB-WV-ZkX" secondAttribute="bottom" constant="4" id="IU4-4B-lnX"/>
                                                     <constraint firstItem="mjC-BH-atm" firstAttribute="width" secondItem="wir-8r-zUj" secondAttribute="width" multiplier="0.05" id="Krg-IC-aMS"/>
                                                     <constraint firstItem="GZp-pH-hsu" firstAttribute="height" secondItem="wir-8r-zUj" secondAttribute="height" multiplier="0.1" id="LpN-Wm-pEc"/>
                                                     <constraint firstItem="JLx-FV-ahm" firstAttribute="leading" secondItem="mjC-BH-atm" secondAttribute="trailing" id="Pzx-EN-1bb"/>
@@ -1938,7 +1968,9 @@ new Phone.</string>
                                                     <constraint firstItem="rir-LL-ETA" firstAttribute="leading" secondItem="iWG-eg-Kyt" secondAttribute="trailing" id="Uud-hQ-V1L"/>
                                                     <constraint firstItem="PdS-H9-K2M" firstAttribute="top" secondItem="GZp-pH-hsu" secondAttribute="bottom" id="VQb-Ag-dj9"/>
                                                     <constraint firstItem="rir-LL-ETA" firstAttribute="leading" secondItem="nde-9a-fFa" secondAttribute="trailing" id="WBo-Ga-9VX"/>
+                                                    <constraint firstItem="iWG-eg-Kyt" firstAttribute="top" secondItem="TSa-Pp-2k1" secondAttribute="bottom" constant="4" id="Z4m-lT-b1r"/>
                                                     <constraint firstItem="5ws-a0-Vg9" firstAttribute="height" secondItem="wir-8r-zUj" secondAttribute="height" multiplier="0.2" id="cr6-LT-22v"/>
+                                                    <constraint firstItem="TSa-Pp-2k1" firstAttribute="leading" secondItem="Bs9-79-56t" secondAttribute="trailing" constant="10" id="d8n-9o-YXd"/>
                                                     <constraint firstItem="PdS-H9-K2M" firstAttribute="leading" secondItem="di6-bq-pJn" secondAttribute="trailing" id="dSg-6J-lA7"/>
                                                     <constraint firstItem="rir-LL-ETA" firstAttribute="top" secondItem="GZp-pH-hsu" secondAttribute="bottom" id="dsG-MG-DIN"/>
                                                     <constraint firstItem="mjC-BH-atm" firstAttribute="top" secondItem="GZp-pH-hsu" secondAttribute="bottom" id="eoa-Tb-uHI"/>
@@ -1998,10 +2030,23 @@ new Phone.</string>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="/" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VIe-qr-HJK">
+                                                        <rect key="frame" x="131.66666666666666" y="63.666666666666686" width="5.3333333333333428" height="17"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                        <color key="textColor" name="appMainColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0MB" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3eT-la-8Bh">
+                                                        <rect key="frame" x="147" y="63.666666666666686" width="24.666666666666657" height="17"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                        <color key="textColor" name="appMainColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
                                                 </subviews>
                                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
                                                     <constraint firstItem="Sfd-NB-cNY" firstAttribute="leading" secondItem="ymJ-Tn-QdC" secondAttribute="trailing" id="20c-52-0Ys"/>
+                                                    <constraint firstItem="VIe-qr-HJK" firstAttribute="leading" secondItem="syy-cx-rTH" secondAttribute="trailing" constant="10" id="387-gK-GUX"/>
                                                     <constraint firstItem="MP0-TP-lZv" firstAttribute="leading" secondItem="CZS-Vu-p0w" secondAttribute="leading" id="4Tm-nK-8Mq"/>
                                                     <constraint firstAttribute="trailing" secondItem="G27-Tf-Osf" secondAttribute="trailing" id="6S2-VK-QA6"/>
                                                     <constraint firstItem="MP0-TP-lZv" firstAttribute="top" secondItem="4Rb-Lf-oKF" secondAttribute="bottom" id="70r-ta-N20"/>
@@ -2011,11 +2056,13 @@ new Phone.</string>
                                                     <constraint firstItem="UyO-9h-KOP" firstAttribute="top" secondItem="eem-Qr-VTz" secondAttribute="bottom" id="CSb-Su-CC1"/>
                                                     <constraint firstAttribute="bottom" secondItem="MP0-TP-lZv" secondAttribute="bottom" id="F8B-uT-ToY"/>
                                                     <constraint firstItem="ymJ-Tn-QdC" firstAttribute="leading" secondItem="UyO-9h-KOP" secondAttribute="trailing" id="IIF-aC-ttF"/>
+                                                    <constraint firstItem="Sfd-NB-cNY" firstAttribute="top" secondItem="VIe-qr-HJK" secondAttribute="bottom" constant="4" id="IaK-hx-j3C"/>
                                                     <constraint firstAttribute="trailing" secondItem="eem-Qr-VTz" secondAttribute="trailing" id="Ixc-c4-veQ"/>
                                                     <constraint firstItem="TCH-Xc-v6f" firstAttribute="leading" secondItem="ymJ-Tn-QdC" secondAttribute="trailing" id="M3a-HN-jWI"/>
                                                     <constraint firstItem="MP0-TP-lZv" firstAttribute="height" secondItem="CZS-Vu-p0w" secondAttribute="height" multiplier="0.2" id="M6D-w7-ME9"/>
                                                     <constraint firstItem="G27-Tf-Osf" firstAttribute="width" secondItem="CZS-Vu-p0w" secondAttribute="width" multiplier="0.05" id="N5q-Dq-wEK"/>
                                                     <constraint firstItem="4Rb-Lf-oKF" firstAttribute="leading" secondItem="CZS-Vu-p0w" secondAttribute="leading" id="NJ6-KF-kXG"/>
+                                                    <constraint firstItem="3eT-la-8Bh" firstAttribute="leading" secondItem="VIe-qr-HJK" secondAttribute="trailing" constant="10" id="R8h-m6-p7g"/>
                                                     <constraint firstItem="4Rb-Lf-oKF" firstAttribute="top" secondItem="eem-Qr-VTz" secondAttribute="bottom" id="RVz-NQ-RvI"/>
                                                     <constraint firstItem="UyO-9h-KOP" firstAttribute="leading" secondItem="4Rb-Lf-oKF" secondAttribute="trailing" id="Rx5-pB-Irc"/>
                                                     <constraint firstAttribute="trailing" secondItem="MP0-TP-lZv" secondAttribute="trailing" id="VFa-uH-sjY"/>
@@ -2026,6 +2073,7 @@ new Phone.</string>
                                                     <constraint firstItem="ymJ-Tn-QdC" firstAttribute="top" secondItem="eem-Qr-VTz" secondAttribute="bottom" id="hDo-tV-CP4"/>
                                                     <constraint firstItem="4Rb-Lf-oKF" firstAttribute="width" secondItem="CZS-Vu-p0w" secondAttribute="width" multiplier="0.05" id="hOh-ra-DyR"/>
                                                     <constraint firstItem="TCH-Xc-v6f" firstAttribute="top" secondItem="eem-Qr-VTz" secondAttribute="bottom" id="iu7-Dg-mwV"/>
+                                                    <constraint firstItem="Sfd-NB-cNY" firstAttribute="top" secondItem="3eT-la-8Bh" secondAttribute="bottom" constant="4" id="kVG-8l-IW5"/>
                                                     <constraint firstItem="MP0-TP-lZv" firstAttribute="top" secondItem="UyO-9h-KOP" secondAttribute="bottom" id="kmh-yC-6gA"/>
                                                     <constraint firstItem="eem-Qr-VTz" firstAttribute="height" secondItem="CZS-Vu-p0w" secondAttribute="height" multiplier="0.1" id="ktv-zs-OaE"/>
                                                     <constraint firstItem="MP0-TP-lZv" firstAttribute="top" secondItem="G27-Tf-Osf" secondAttribute="bottom" id="qAx-GL-kVC"/>
@@ -2079,6 +2127,18 @@ new Phone.</string>
                                                         <color key="textColor" name="appMainColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="/" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qhE-jZ-NxH">
+                                                        <rect key="frame" x="131.66666666666666" y="63.666666666666629" width="5.3333333333333428" height="17"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                        <color key="textColor" name="appMainColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0MB" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YLY-5D-SrV">
+                                                        <rect key="frame" x="147" y="63.666666666666629" width="24.666666666666657" height="17"/>
+                                                        <fontDescription key="fontDescription" name="Poppins-Light" family="Poppins" pointSize="12"/>
+                                                        <color key="textColor" name="appMainColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
                                                 </subviews>
                                                 <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <constraints>
@@ -2092,6 +2152,7 @@ new Phone.</string>
                                                     <constraint firstAttribute="bottom" secondItem="y9B-se-7Ps" secondAttribute="bottom" id="CoB-io-YUC"/>
                                                     <constraint firstItem="y9B-se-7Ps" firstAttribute="top" secondItem="dct-Q8-2LL" secondAttribute="bottom" id="DY2-ix-8d7"/>
                                                     <constraint firstItem="y9B-se-7Ps" firstAttribute="leading" secondItem="NsG-T9-gCD" secondAttribute="leading" id="EWa-vA-x4Y"/>
+                                                    <constraint firstItem="qhE-jZ-NxH" firstAttribute="leading" secondItem="35Q-gA-Sae" secondAttribute="trailing" constant="10" id="I5K-GT-ZCR"/>
                                                     <constraint firstItem="y9B-se-7Ps" firstAttribute="top" secondItem="kyw-nX-0p9" secondAttribute="bottom" id="IL2-EP-fWt"/>
                                                     <constraint firstItem="y9B-se-7Ps" firstAttribute="top" secondItem="DSq-f8-cA1" secondAttribute="bottom" id="Inj-QM-R5f"/>
                                                     <constraint firstItem="DSq-f8-cA1" firstAttribute="leading" secondItem="nBf-af-Ps0" secondAttribute="trailing" id="Om7-fu-KYB"/>
@@ -2104,7 +2165,9 @@ new Phone.</string>
                                                     <constraint firstItem="YDT-ZX-n7T" firstAttribute="height" secondItem="NsG-T9-gCD" secondAttribute="height" multiplier="0.1" id="W0I-5J-0qJ"/>
                                                     <constraint firstItem="f4K-v7-3B4" firstAttribute="width" secondItem="NsG-T9-gCD" secondAttribute="width" multiplier="0.05" id="aqz-Y0-0N7"/>
                                                     <constraint firstItem="nBf-af-Ps0" firstAttribute="leading" secondItem="kyw-nX-0p9" secondAttribute="trailing" id="bro-2X-WZE"/>
+                                                    <constraint firstItem="DSq-f8-cA1" firstAttribute="top" secondItem="YLY-5D-SrV" secondAttribute="bottom" constant="4" id="cku-6N-gfl"/>
                                                     <constraint firstItem="f4K-v7-3B4" firstAttribute="top" secondItem="YDT-ZX-n7T" secondAttribute="bottom" id="d9d-G8-f0e"/>
+                                                    <constraint firstItem="DSq-f8-cA1" firstAttribute="top" secondItem="qhE-jZ-NxH" secondAttribute="bottom" constant="4" id="feA-wt-p4c"/>
                                                     <constraint firstItem="f4K-v7-3B4" firstAttribute="leading" secondItem="kGO-B9-ygm" secondAttribute="trailing" id="ffE-Bj-ywl"/>
                                                     <constraint firstItem="dct-Q8-2LL" firstAttribute="top" secondItem="YDT-ZX-n7T" secondAttribute="bottom" id="fwG-L6-4cM"/>
                                                     <constraint firstItem="YDT-ZX-n7T" firstAttribute="leading" secondItem="NsG-T9-gCD" secondAttribute="leading" id="fzP-E4-ThR"/>
@@ -2112,6 +2175,7 @@ new Phone.</string>
                                                     <constraint firstItem="dct-Q8-2LL" firstAttribute="width" secondItem="NsG-T9-gCD" secondAttribute="width" multiplier="0.05" id="jx3-vA-dXq"/>
                                                     <constraint firstItem="35Q-gA-Sae" firstAttribute="leading" secondItem="nBf-af-Ps0" secondAttribute="trailing" id="ka0-i9-Evl"/>
                                                     <constraint firstItem="YDT-ZX-n7T" firstAttribute="top" secondItem="NsG-T9-gCD" secondAttribute="top" id="n7M-TP-LR5"/>
+                                                    <constraint firstItem="YLY-5D-SrV" firstAttribute="leading" secondItem="qhE-jZ-NxH" secondAttribute="trailing" constant="10" id="obh-6W-wEY"/>
                                                     <constraint firstAttribute="trailing" secondItem="YDT-ZX-n7T" secondAttribute="trailing" id="rrH-g6-Hxm"/>
                                                     <constraint firstItem="nBf-af-Ps0" firstAttribute="top" secondItem="YDT-ZX-n7T" secondAttribute="bottom" id="wcQ-fa-Lht"/>
                                                     <constraint firstItem="dct-Q8-2LL" firstAttribute="leading" secondItem="NsG-T9-gCD" secondAttribute="leading" id="wui-Zi-ITi"/>
@@ -2151,11 +2215,15 @@ new Phone.</string>
                         <outlet property="imagePersentageText" destination="nde-9a-fFa" id="nby-Q2-5ay"/>
                         <outlet property="imageProgressBar" destination="iWG-eg-Kyt" id="pS3-QP-fiD"/>
                         <outlet property="imageUiView" destination="wir-8r-zUj" id="LMc-m8-jad"/>
+                        <outlet property="sendedDocumentDataText" destination="35Q-gA-Sae" id="gOk-v0-TD8"/>
+                        <outlet property="sendedImagesDataText" destination="Bs9-79-56t" id="dtP-qz-FbY"/>
+                        <outlet property="sendedTotalDataText" destination="Bzj-tX-ihh" id="Bwn-I9-08k"/>
+                        <outlet property="sendedVideoDataText" destination="syy-cx-rTH" id="fAB-cw-lns"/>
                         <outlet property="textDocumentPersentage" destination="kGO-B9-ygm" id="h4C-L3-PoK"/>
-                        <outlet property="textDocumentsMbs" destination="35Q-gA-Sae" id="RSL-Ef-K23"/>
-                        <outlet property="textImagesMbs" destination="Bs9-79-56t" id="65s-3Q-AQg"/>
-                        <outlet property="textTotalMbs" destination="Bzj-tX-ihh" id="bOo-wP-p1H"/>
-                        <outlet property="textVideosMbs" destination="syy-cx-rTH" id="wEn-PY-Mgv"/>
+                        <outlet property="textDocumentsMbs" destination="YLY-5D-SrV" id="pGu-Fy-Niv"/>
+                        <outlet property="textImagesMbs" destination="LBB-WV-ZkX" id="p7c-7l-UYb"/>
+                        <outlet property="textTotalMbs" destination="0io-5w-I6k" id="3F0-k9-dmq"/>
+                        <outlet property="textVideosMbs" destination="3eT-la-8Bh" id="3CK-Ie-nP4"/>
                         <outlet property="toolbarHeading" destination="pcc-Eq-Oie" id="eYN-6W-q6N"/>
                         <outlet property="totalDataUIView" destination="A82-1J-Hud" id="wK3-PT-Frh"/>
                         <outlet property="totalPersentageText" destination="Uxp-LA-2v1" id="4qz-qr-EW4"/>
@@ -2345,7 +2413,7 @@ new Phone.</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="DDC-39-DrW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-448" y="814"/>
+            <point key="canvasLocation" x="-546" y="805"/>
         </scene>
         <!--Done Controller-->
         <scene sceneID="eIa-bl-sXF">
@@ -2674,12 +2742,11 @@ to new phone.</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="ANm-82-z0t"/>
         <segue reference="Ud8-UR-4eQ"/>
         <segue reference="37a-bl-thh"/>
         <segue reference="E17-DX-ypV"/>
         <segue reference="MZm-gq-pfb"/>
-        <segue reference="iQD-qA-ahc"/>
+        <segue reference="kPA-gl-jUg"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="Done_Image" width="322" height="322"/>

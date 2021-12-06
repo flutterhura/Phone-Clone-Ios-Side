@@ -21,6 +21,7 @@ protocol MsgFromAndroid {
     func transferCompleted()
     func numberOfFiles(noFiles:Int32)
     func fileFolder(folderName : String)
+    func sentIphoneStorageAgainToAndroid()
 }
 protocol clickForTransfer{
     func oldPhoneClickFromAndroid()
@@ -31,6 +32,10 @@ class Comunicator : NSObject,StreamDelegate{
     var connectionDelegate : ConnectionProtocol?
     var clickTransfer : clickForTransfer?
     var MsgDelegate : MsgFromAndroid?
+    
+    
+
+    
     private let queue =
     DispatchQueue(label: "com.hura.phonecloneios.project",
                   attributes: .concurrent)
@@ -49,7 +54,8 @@ class Comunicator : NSObject,StreamDelegate{
     var counterDelegate:Int32 = 0,counterWrite:Int32=0
     static let shared = Comunicator()
     private override init(){}
-    
+   
+  
     func initNetworkCommunication(ip:String , portshost:Int)
     {
         print("msg socket thread \(Thread.current)")
@@ -69,8 +75,6 @@ class Comunicator : NSObject,StreamDelegate{
         
         
     }
-    
-    
     func stream(_ aStream: Stream, handle eventCode: Stream.Event)
     {
         
@@ -152,11 +156,19 @@ class Comunicator : NSObject,StreamDelegate{
                     for data in dataa {
                         print("type \(data)")
                         switch data {
+                        case Constants.sentMsgAgainToAndroid:
+                            self.MsgDelegate?.sentIphoneStorageAgainToAndroid()
+                            break
                         case Constants.androidTotalStorageType:
-                            self.MsgDelegate?.storageFromAndroid(data: self.resolveLong())
+                            do{self.MsgDelegate?.storageFromAndroid(data: self.resolveLong())
+                            }
+                            catch{}
                             break
                         case Constants.readyFileSocketFromAndroid:
-                            self.MsgDelegate?.SocketFromAndroidForFile(host: self.host!,port: self.resolveInt())
+                            do{
+                                self.MsgDelegate?.SocketFromAndroidForFile(host: self.host!,port: self.resolveInt())
+                            }catch{}
+                         
                             break
                             //file reciving msg
                         case Constants.complete:
@@ -262,6 +274,7 @@ class Comunicator : NSObject,StreamDelegate{
         
     }
     func resolveInt() -> Int32 {
+        
         var buffer = [UInt8](repeating: 0, count: 4) //this breaks the bytes into groups of
         self.inputstream?.read(&buffer, maxLength: 4)
         var dataa = Data(_: buffer)
@@ -290,9 +303,19 @@ class Comunicator : NSObject,StreamDelegate{
                 print(resultL)
             }
         }
-        
-        
-        
+           
+    }
+    func fileCompleted(type:Int8)  {
+        queue.async {
+            // int 2 is for the switch check in the
+            let result = withUnsafePointer(to: type) {
+                let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
+                let resultO = self.outputstream?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
+                print(resultO)
+                // INT 8 SENT ONLY ONE BYTE
+            }
+        }
+           
     }
     func readyToReciveFile(type : Int8){
         print("in the readt funtion")
@@ -305,8 +328,17 @@ class Comunicator : NSObject,StreamDelegate{
             }
         }
     }
+    func requestToAndroidToSentMsgAgain(){
+        withUnsafePointer(to: Constants.sentMsgAgainToAndroid) {
+            let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
+            self.outputstream?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
+            
+            // INT 8 SENT ONLY ONE BYTE
+        }
+    }
     
 }
+
 
 
 
