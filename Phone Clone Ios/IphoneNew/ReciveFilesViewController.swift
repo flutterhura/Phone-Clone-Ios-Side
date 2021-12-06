@@ -11,8 +11,7 @@ import UIKit
 
 class ReciveFilesViewController: UIViewController {
     // these 2 variables are for the stream of socket
-    var inputstreamSocket: InputStream?
-    var outputstreamSocket: OutputStream?
+  
     var host: String?
     var port: Int?
     var numberOfFilesRecived = 0
@@ -21,9 +20,7 @@ class ReciveFilesViewController: UIViewController {
     var currentConnectedIp: String?
     var endOfFile = false
     var folderUrl : URL?
-    //variables of lissning service
-    let bonjourBrowser = NetServiceBrowser()
-    var discoveredService: NetService?
+
     
     var msgFromUser = ""
     //this variable is for checking the file is comming or not
@@ -48,6 +45,7 @@ class ReciveFilesViewController: UIViewController {
     var recingFilesSize = 0
     var numberOfFiles : Int32 = 0
     var fileIsComingFirstTime = false
+    
     @IBOutlet weak var totalData: UILabel!
     @IBOutlet weak var recivingDataProgressUI: UIView!
     @IBOutlet weak var totalProgressBar: SemiCircleProgress!
@@ -137,27 +135,7 @@ class ReciveFilesViewController: UIViewController {
     }
     //make network in ios and android using stream
     // or with other device using sockets
-    func MakeCommunicationWithAndroid(ip:String , portshost:Int)
-    {
-        let makingConection = BlockOperation()
-        makingConection.addExecutionBlock {
-            self.connectionRequest += 1
-            self.host = ip     //this is IP number passing as string
-            self.port = portshost               //this is port number
-            Stream.getStreamsToHost(withName: self.host!, port: self.port!,inputStream: &self.inputstreamSocket, outputStream: &self.outputstreamSocket)
-            //here we are going to calling a delegate function
-            self.inputstreamSocket?.delegate = self as? StreamDelegate
-            self.outputstreamSocket?.delegate = self as? StreamDelegate
-            self.inputstreamSocket?.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
-            self.outputstreamSocket?.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
-            self.inputstreamSocket?.open()
-            print("Here the input stream will open")
-            self.outputstreamSocket?.open()
-            print("connected")
-            
-        }
-        makingConection.start()
-    }
+  
     func MakeFileSocketConnection(){
         self.fileConnectionRequest += 1
         Stream.getStreamsToHost(withName: currentConnectedIp!, port: Int(portFile!), inputStream: &fileInputStream, outputStream: &fileOutputStream)
@@ -169,91 +147,20 @@ class ReciveFilesViewController: UIViewController {
         fileOutputStream?.delegate = self as? StreamDelegate
         
     }
-    func startDiscoveryingNsd() {
-        let startingNsd = BlockOperation()
-        startingNsd.addExecutionBlock {
-            self.bonjourBrowser.delegate = self
-            self.bonjourBrowser.searchForServices(ofType: "_http._tcp.", inDomain: "local")
-            
-        }
-        self.bonjourBrowser.stop()
-        startingNsd.start()
-        
-    }
+
     func FileInCommingProgress() {
         UIView.animateKeyframes(withDuration: 1, delay: 0.0, options: [], animations: {
-            //            self.totalDataToTop.constant = 20
-            //            self.barSpaceToTotalData.constant = 20
             self.totalData.transform = self.totalData.transform.translatedBy( x: 0.0, y: -25.0  )
             self.progressBarView.transform = self.totalData.transform.translatedBy( x: 0.0, y: -25.0  )
             self.recivingDataProgressUI.transform = self.totalData.transform.translatedBy( x: 0.0, y: -45.0  )
         }, completion: {_ in
             print("Completed")
-            //
-            
             self.recivingDataProgressUI.isHidden = false
         })
-    }
-    func sentMsgToAndroid(type:Int8,size:Int64)  {
-        // int 2 is for the switch check in the
-        
-        let result = withUnsafePointer(to: type) {
-            let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
-            outputstreamSocket?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
-            // INT 8 SENT ONLY ONE BYTE
-        }
-        print(result)
-        var intSize = size
-        let resultSize = withUnsafePointer(to: &intSize) {
-            let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
-            outputstreamSocket?.write(unsafePointer8, maxLength: MemoryLayout<Int64>.size)
-            // INT 8 SENT ONLY ONE BYTE
-        }
-        print(resultSize)
     }
     
 }
 
-extension ReciveFilesViewController: NetServiceBrowserDelegate, NetServiceDelegate {
-    
-    func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
-        discoveredService = service
-        discoveredService?.delegate = self
-        discoveredService?.resolve(withTimeout: 3)
-    }
-    func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String : NSNumber]) {
-        print(errorDict)
-    }
-    func netServiceBrowser(_ browser: NetServiceBrowser, didRemove service: NetService, moreComing: Bool) {
-        print(service)
-        //        self.discovered.removeAll { $0.name == service.name }
-    }
-    func netServiceDidResolveAddress(_ sender: NetService) {
-        var hostname = [CChar](repeating: 0, count: Int(NI_MAXHOST))
-        guard let data = sender.addresses?.first else { return }
-        data.withUnsafeBytes { ptr in
-            guard let sockaddr_ptr = ptr.baseAddress?.assumingMemoryBound(to: sockaddr.self) else {
-                // handle error
-                return
-            }
-            var sockaddr = sockaddr_ptr.pointee
-            guard getnameinfo(sockaddr_ptr, socklen_t(sockaddr.sa_len), &hostname, socklen_t(hostname.count), nil, 0, NI_NUMERICHOST) == 0 else {
-                return
-            }
-        }
-        let ipAddress = String(cString:hostname)
-        //this is ip address
-        
-        if sender.name == Constants.serviceName{
-            currentConnectedIp = ipAddress
-            print("ip \(ipAddress) port \(sender.port)")
-            MakeCommunicationWithAndroid(ip: ipAddress, portshost: sender.port)
-        }
-        
-        
-    }
-    
-}
 extension ReciveFilesViewController : StreamDelegate {
     
     func makeFolderTree(mainFolder : String) ->URL {
@@ -320,7 +227,6 @@ extension ReciveFilesViewController : StreamDelegate {
         }
         return folderURL
     }
-    
     func writeToFile(data: Data, fileName: String,folderURL:URL){
         // here we are geting the folder name and its path to save further in the folder
         
@@ -373,6 +279,7 @@ extension ReciveFilesViewController : StreamDelegate {
         
         
     }
+    
     func stream(_ aStream: Stream, handle eventCode: Stream.Event)
     {
         print("we are in delegate method")
@@ -380,28 +287,10 @@ extension ReciveFilesViewController : StreamDelegate {
         switch (eventCode)
         {
         case Stream.Event.openCompleted:
-            if(aStream == self.outputstreamSocket)
-            {
-                self.bonjourBrowser.stop()
-                print("msg output:OutPutStream opened")
-            }
-            if aStream === self.fileOutputStream {
-                self.bonjourBrowser.stop()
-                print("file output:OutPutStream opened")
-            }
+          
             break
         case Stream.Event.errorOccurred:
-            if(aStream === self.outputstreamSocket)
-            {
-                print("output:Error Occurred\n")
-            }
-            if aStream === self.inputstreamSocket{
-                print("erroe input")
-                showAlert(title: "Connection Interpreted", msg: "Connection is interpreted due to un expected reasons", handlerOK: {
-                    action in
-                    self.performSegue(withIdentifier: "recivingFromAndroidToMain", sender: self)
-                })
-            }
+      
             if aStream === self.fileInputStream {
                 //                print("error occure on the file socket")
                 //                if self.fileConnectionRequest < 3{
@@ -414,16 +303,13 @@ extension ReciveFilesViewController : StreamDelegate {
             break
             
         case Stream.Event.endEncountered:
-            if(aStream === self.outputstreamSocket)
-            {
-                print("msg output:endEncountered\n")
-            }
+      
             if aStream === self.fileOutputStream{
                 
                 print("file = endEncountered mean socket is closed\n")
             }
             if aStream === self.fileInputStream{
-                numberOfFilesRecived+=1
+                numberOfFilesRecived += 1
                 print("file = endEncountered mean socket input is closed\n")
                 print("file = endEncountered mean socket input is closed\n")
                 self.fileMetaData?.removeAll()
@@ -431,112 +317,16 @@ extension ReciveFilesViewController : StreamDelegate {
                 
                 print("numberOfFilesRecived = \(numberOfFilesRecived)")
             }
-            if aStream === self.inputstreamSocket{
-                
-            }
+           
             break
             
         case Stream.Event.hasSpaceAvailable:
-            if(aStream === self.outputstreamSocket)
-            {
-                print(" 1output:hasSpaceAvailable\n")
-            }
+         
             print("1Input = hasSpaceAvailable\n")
             break
             
         case Stream.Event.hasBytesAvailable:
-            if(aStream === self.outputstreamSocket)
-            {
-                print("output:hasBytesAvailable\n")
-            }
-            if aStream === self.inputstreamSocket
-            {
-                print("Input:hasBytesAvailable\n")
-                var buffer = [UInt8](repeating: 0, count: 1) //this breaks the bytes into groups of 4 bytes each
-                if let length = self.inputstreamSocket?.read(&buffer, maxLength:1) {
-                    if(length > 0){
-                        let dataa = Data(_: buffer)
-                        for mybytes in dataa {
-                            print("case bytes \(mybytes)")
-                            switch mybytes {
-                            case Constants.complete:
-                                self.performSegue(withIdentifier: "fileRecivingToDone", sender: self)
-                                break
-                            case Constants.numberOfFiles:
-                                numberOfFiles = resolveInt()
-                                print("number of files\(numberOfFiles)")
-                                if numberOfFiles != 0 {
-                                    self.FileInCommingProgress()
-                                }
-                                break
-                            case Constants.fileTypeImage:
-                                print("image")
-                                self.inComingFileType = Constants.imageFolder
-                                break
-                            case Constants.fileTypeDocuments:
-                                print("document")
-                                self.inComingFileType = Constants.documentsFolder
-                                break
-                            case Constants.fileTypeVideo:
-                                print("video")
-                                self.inComingFileType = Constants.videoFolder
-                                break
-                            case Constants.fileTypeAudio:
-                                print("audio")
-                                self.inComingFileType = Constants.audioFolder
-                                break
-                            case Constants.androidTotalStorageType:
-                                self.sizeOfCommingData = resolveLong()
-                                print("incomming \(sizeOfCommingData) phone used \(usedStorage) total \(totalStorage)")
-                                let Persentage :Float?
-                                if self.phoneFreeStorage > self.sizeOfCommingData {
-                                    print("totalStorage \(self.sizeOfCommingData) avalable space \(self.phoneFreeStorage)")
-                                    Persentage = Float((self.sizeOfCommingData + self.usedStorage!)) / Float( self.totalStorage!)
-                                    self.progressnCommingDataSemiBar(persent: CGFloat(Persentage!))
-                                    self.sentMsgToAndroid(type: Constants.totalStorageOfIos, size: self.phoneFreeStorage)
-                                }
-                                else {
-                                    self.sentMsgToAndroid(type: Constants.totalStorageOfIos, size: self.phoneFreeStorage)
-                                    print("no data is not able to transfering")
-                                }
-                                break
-                            case Constants.FilePathIsComming:
-                                let bufferMeta = [UInt8](repeating: 0, count: 1)
-                                var getData : Data = Data(_: bufferMeta)
-                                getData = self.GetAllResolvedMetaData(inputStream: fileInputStream!)
-                                
-                                var msg : String = ""
-                                for bytes in getData{
-                                    if bytes != 0{
-                                        msg = msg + String(UnicodeScalar(UInt32(bytes))!)
-                                    }
-                                }
-                                let recivingPath = msg
-                                let path =  fileMetaData![3]
-                                print("path reciving = \(recivingPath) file path \(path)")
-                                if recivingPath == path {
-                                    print("Same File")
-                                }else {
-                                    print("not same File")
-                                }
-                                break
-                            case Constants.FileIsComming:
-                                self.fileCorrepted = true
-                                self.endOfFile = false
-                                print("in the case 10")
-                                self.portFile = resolveInt()
-                                print(portFile)
-                                print(currentConnectedIp!)
-                                MakeFileSocketConnection()
-                                break
-                            default:
-                                print("default")
-                            }
-                        }
-                        
-                    }
-                }
-            }
+          
             if aStream === self.fileOutputStream {
                 print("file outputstrem have data")
             }
@@ -684,31 +474,6 @@ extension ReciveFilesViewController : StreamDelegate {
         }
     }
     
-    func resolveInt() -> Int32 {
-        var buffer = [UInt8](repeating: 0, count: 4) //this breaks the bytes into groups of
-        self.inputstreamSocket?.read(&buffer, maxLength: 4)
-        var dataa = Data(bytes: buffer)
-        dataa.reverse()
-        let number = dataa.withUnsafeBytes( {(pointer: UnsafeRawBufferPointer) -> Int32 in
-            return pointer.load(as: Int32.self)
-        })
-        print("integer \(number)")
-        return number
-        
-    }
-    func resolveLong() -> Int64 {
-        
-        var buffer = [UInt8](repeating: 0, count: 8) //this breaks the bytes into groups of
-        self.inputstreamSocket?.read(&buffer, maxLength: 8)
-        var dataa = Data(bytes: buffer)
-        dataa.reverse()
-        let number = dataa.withUnsafeBytes( {(pointer: UnsafeRawBufferPointer) -> Int64 in
-            return pointer.load(as: Int64.self)
-        })
-        print("long \(number)")
-        //        return number
-        return number
-    }
     func GetAllResolvedMetaData( inputStream : InputStream)  -> Data{
         var bufferString = [UInt8](repeating: 0, count: 1)
         var dataString:Data = Data(_: bufferString)
@@ -729,6 +494,7 @@ extension ReciveFilesViewController : StreamDelegate {
         }
         return dataString
     }
+
 }
 
 // extentions for connection
@@ -854,72 +620,5 @@ extension ReciveFilesViewController : MsgFromAndroid {
 }
 
 
-extension UIDevice {
-    func MBFormatter(_ bytes: Int64) -> String {
-        let formatter = ByteCountFormatter()
-        formatter.allowedUnits = ByteCountFormatter.Units.useMB
-        formatter.countStyle = ByteCountFormatter.CountStyle.decimal
-        formatter.includesUnit = false
-        return formatter.string(fromByteCount: bytes) as String
-    }
-    
-    //MARK: Get String Value
-    var totalDiskSpaceInGB:String {
-        return ByteCountFormatter.string(fromByteCount: totalDiskSpaceInBytes, countStyle: ByteCountFormatter.CountStyle.decimal)
-    }
-    
-    var freeDiskSpaceInGB:String {
-        return ByteCountFormatter.string(fromByteCount: freeDiskSpaceInBytes, countStyle: ByteCountFormatter.CountStyle.decimal)
-    }
-    
-    var usedDiskSpaceInGB:String {
-        return ByteCountFormatter.string(fromByteCount: usedDiskSpaceInBytes, countStyle: ByteCountFormatter.CountStyle.decimal)
-    }
-    
-    var totalDiskSpaceInMB:String {
-        return MBFormatter(totalDiskSpaceInBytes)
-    }
-    
-    var freeDiskSpaceInMB:String {
-        return MBFormatter(freeDiskSpaceInBytes)
-    }
-    
-    var usedDiskSpaceInMB:String {
-        return MBFormatter(usedDiskSpaceInBytes)
-    }
-    
-    //MARK: Get raw value
-    var totalDiskSpaceInBytes:Int64 {
-        guard let systemAttributes = try? FileManager.default.attributesOfFileSystem(forPath: NSHomeDirectory() as String),
-              let space = (systemAttributes[FileAttributeKey.systemSize] as? NSNumber)?.int64Value else { return 0 }
-        return space
-    }
-    
-    /*
-     Total available capacity in bytes for "Important" resources, including space expected to be cleared by purging non-essential and cached resources. "Important" means something that the user or application clearly expects to be present on the local system, but is ultimately replaceable. This would include items that the user has explicitly requested via the UI, and resources that an application requires in order to provide functionality.
-     Examples: A video that the user has explicitly requested to watch but has not yet finished watching or an audio file that the user has requested to download.
-     This value should not be used in determining if there is room for an irreplaceable resource. In the case of irreplaceable resources, always attempt to save the resource regardless of available capacity and handle failure as gracefully as possible.
-     */
-    var freeDiskSpaceInBytes:Int64 {
-        if #available(iOS 11.0, *) {
-            if let space = try? URL(fileURLWithPath: NSHomeDirectory() as String).resourceValues(forKeys: [URLResourceKey.volumeAvailableCapacityForImportantUsageKey]).volumeAvailableCapacityForImportantUsage {
-                return space ?? 0
-            } else {
-                return 0
-            }
-        } else {
-            if let systemAttributes = try? FileManager.default.attributesOfFileSystem(forPath: NSHomeDirectory() as String),
-               let freeSpace = (systemAttributes[FileAttributeKey.systemFreeSize] as? NSNumber)?.int64Value {
-                return freeSpace
-            } else {
-                return 0
-            }
-        }
-    }
-    
-    var usedDiskSpaceInBytes:Int64 {
-        return totalDiskSpaceInBytes - freeDiskSpaceInBytes
-    }
-    
-}
+
 

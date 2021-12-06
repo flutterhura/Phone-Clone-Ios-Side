@@ -468,7 +468,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                             
                             DispatchQueue.main.async {
                                 if self.port != 0{
-                                    Comunicator.shared.initNetworkCommunication(ip: self.host, portshost: self.port)
+                                    Comunicator.shared.initMsgSocket(ip: self.host, portshost: self.port)
                                     Comunicator.shared.connectionDelegate = self
                                     Comunicator.shared.MsgDelegate = self
                                     Comunicator.shared.clickTransfer = self

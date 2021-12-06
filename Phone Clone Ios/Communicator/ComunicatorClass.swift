@@ -56,7 +56,7 @@ class Comunicator : NSObject,StreamDelegate{
     private override init(){}
    
   
-    func initNetworkCommunication(ip:String , portshost:Int)
+    func initMsgSocket(ip:String , portshost:Int)
     {
         print("msg socket thread \(Thread.current)")
         

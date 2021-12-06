@@ -30,7 +30,6 @@ class SendingFilesToAndroidFromIphon: UIViewController{
     
     
     var blockOperations = BlockOperation()
-    
     //........
     // total data in android
     @IBOutlet weak var textImagesMbs: UILabel!
@@ -54,7 +53,7 @@ class SendingFilesToAndroidFromIphon: UIViewController{
     var host: String?
     var port: Int?
     var curentFileSendingBytes = 0
-    var sendedFileSize: Int64 = 0, sendedImagesSize: Int32 = 0, sendedVideosSize: Int32 = 0 ,sendedDocumentsSize: Int32 = 0
+    var sendedFileSize: Int64 = 0, sendedImagesSize: Int32 = 0,fileSizeForUpdater: Int32 = 0, sendedVideosSize: Int32 = 0 ,sendedDocumentsSize: Int32 = 0
     var currentFileSendingSize: Int64 = 0
     
     // persentage uiviews
@@ -239,6 +238,9 @@ extension SendingFilesToAndroidFromIphon {
         switch(sendingType){
         case sendingImages:
             sendedImagesSize = sendedImagesSize + Int32(size)
+            
+                print("image size \(sendedImagesSize) ")
+
             numberOfSendedImage += 1
             print("in the image case \(numberOfSendedImage) sended file size \(self.sendedFileSize)")
             self.sendedFileSize = self.sendedFileSize + size
@@ -250,7 +252,12 @@ extension SendingFilesToAndroidFromIphon {
             DispatchQueue.global(qos: .userInteractive).asyncAfter(deadline: .now() + 1) {
                 self.sendAllFilesToAndroid()
             }
-            
+            DispatchQueue.main.async {
+                if self.totalDataInBytes == self.sendedFileSize{
+                    self.performSegue(withIdentifier: "SendingFileToDoneScreen", sender: self)
+                }
+            }
+        
             
             break
         case sendingVideo:
@@ -262,11 +269,16 @@ extension SendingFilesToAndroidFromIphon {
                 self.updateVideoProgressBar()
                 self.updateTotalProgressBar()
             }
-            
+           
             DispatchQueue.global(qos: .userInteractive).asyncAfter(deadline: .now() + 1) {
                 self.sendAllFilesToAndroid()
             }
-            
+            DispatchQueue.main.async {
+                if self.totalDataInBytes == self.sendedFileSize{
+                    self.performSegue(withIdentifier: "SendingFileToDoneScreen", sender: self)
+                }
+            }
+        
             break
         case sendingDocument:
             self.sendedDocumentsSize = self.sendedDocumentsSize + Int32(size)
@@ -278,6 +290,13 @@ extension SendingFilesToAndroidFromIphon {
                 self.updateTotalProgressBar()
                 self.sendAllFilesToAndroid()
             }
+         
+            DispatchQueue.main.async {
+                if self.totalDataInBytes == self.sendedFileSize{
+                    self.performSegue(withIdentifier: "SendingFileToDoneScreen", sender: self)
+                }
+            }
+        
             break
         default:
             print("all files are sended")
@@ -286,6 +305,7 @@ extension SendingFilesToAndroidFromIphon {
         }
     }
     func onFileProgressUpdate50(size: Int64){
+        self.fileSizeForUpdater = self.fileSizeForUpdater + Int32(size)
         print("sending type \(sendingType)")
         switch(sendingType){
         case sendingImages:
@@ -329,31 +349,42 @@ extension SendingFilesToAndroidFromIphon {
     func updateImageProgressBar(){
         print("sended \(self.sendedImagesSize) totalImage \(self.imagesDataInBytes)")
         let persentageI = Float(self.sendedImagesSize) / Float(self.imagesDataInBytes)
+        
         print("sent \(self.sendedImagesSize) totalImage \(self.imagesDataInBytes) persentage \(persentageI) here the text \( String(format: "%.1f", persentageI)) %")
-        self.sendedImagesDataText.text = Utils.converByteToHumanReadable(bytes: Int64(self.sendedImagesSize))
+        //self.showToast(message: "hello in the thread", font: .systemFont(ofSize: 12.0))
         self.imageProgressBar.progress = persentageI
+        self.sendedImagesDataText.text = Utils.converByteToHumanReadable(bytes: Int64(self.sendedImagesSize))
         self.imagePersentageText.text = "\( String(format: "%.1f", persentageI * 100)) %"
+        
     }
     func updateVideoProgressBar(){
         let persentageV = Float(self.sendedVideosSize) / Float(self.videoDataInBytes)
         
         print("sended \(self.sendedVideosSize) totalVideos \(self.videoDataInBytes) persentage \(persentageV)")
-        self.sendedVideoDataText.text = Utils.converByteToHumanReadable(bytes: Int64(self.sendedVideosSize))
         self.videosPersentageText.text = "\( String(format: "%.1f", persentageV * 100)) %"
+        self.sendedVideoDataText.text = Utils.converByteToHumanReadable(bytes: Int64(self.sendedVideosSize))
         self.videosProgressBar.setProgress(persentageV, animated: true)
     }
     func updateDocumentProgressBar(){
         let persentageD = Float(self.sendedDocumentsSize) / Float(self.documentsDataInBytes)
         print("sended \(self.sendedDocumentsSize) totalDocuments \(self.documentsDataInBytes) persentage \(persentageD)")
+        
         self.sendedDocumentDataText.text = Utils.converByteToHumanReadable(bytes: Int64(self.sendedDocumentsSize))
         self.textDocumentPersentage.text = "\( String(format: "%.1f", persentageD)) %"
         self.documentProgressBar.setProgress(persentageD, animated: true)
     }
     func updateTotalProgressBar(){
         let persentageT = Float(self.sendedFileSize) / Float(self.totalDataInBytes)
+        print("sended \(self.sendedFileSize) total \(self.totalDataInBytes) persentage \(persentageT)")
         self.sendedTotalDataText.text = Utils.converByteToHumanReadable(bytes: Int64(self.sendedFileSize))
+        
         self.totalPersentageText.text = "\( String(format: "%.1f", persentageT*100)) %"
         self.totalProgressBar.setProgress(persentageT, animated: true)
+        //   self.totalProgressBar.setProgress(persentageT, animated: true)
+        
+        
+        
+        
     }
 }
 // extention for msg socket connected check
@@ -469,7 +500,12 @@ extension SendingFilesToAndroidFromIphon : StreamDelegate{
                 self.fileOutputstream?.remove(from: RunLoop.current, forMode: RunLoop.Mode.default)
                 print("check details \(self.currentFileSendingSize)")
                 DispatchQueue.global().async {
-                    self.onFileProgressUpdate(size: Int64(self.curentFileSendingBytes))
+                    self.fileSizeForUpdater = self.fileSizeForUpdater + Int32(self.curentFileSendingBytes)
+                  print("fileSize for update \(self.fileSizeForUpdater )")
+                    var actualFileSize = self.currentFileSendingSize - Int64(self.fileSizeForUpdater)
+                    actualFileSize = actualFileSize + Int64(self.curentFileSendingBytes)
+                    print("file size update \(actualFileSize)")
+                    self.onFileProgressUpdate(size: Int64(actualFileSize))
                     self.curentFileSendingBytes = 0
                 }
                 
@@ -507,6 +543,7 @@ extension SendingFilesToAndroidFromIphon {
     
     func sentFileToAndroid(fileUrl : URL){
         OperationQueue().addOperation {
+            
             switch (self.sendingType){
             case self.sendingImages:
                 let resources = PHAssetResource.assetResources(for: self.ImageListAssest![self.numberOfSendedImage]) // your PHAssetNo
@@ -555,20 +592,23 @@ extension SendingFilesToAndroidFromIphon {
             
             newInputStreamFile.schedule(in: RunLoop.current, forMode: RunLoop.Mode.default)
             newInputStreamFile.open()
-            let maxReadLength = 2048
-            
+            let maxReadLength = 4096
             var counter = 0
+            self.fileSizeForUpdater = 0
             self.curentFileSendingBytes = 0
             
             while newInputStreamFile.hasBytesAvailable {
                 counter += 1
                 var buffer = [UInt8](repeating: 0, count: maxReadLength) //this breaks the bytes into
                 let numberOfBytesRead = newInputStreamFile.read(&buffer, maxLength : maxReadLength)
-                self.curentFileSendingBytes = self.curentFileSendingBytes + numberOfBytesRead
+               
                 if(numberOfBytesRead < maxReadLength){
                     let result = self.fileOutputstream?.write(buffer.dropLast(maxReadLength-numberOfBytesRead), maxLength: numberOfBytesRead)
+                    self.curentFileSendingBytes = self.curentFileSendingBytes + numberOfBytesRead
                 }else{
                     let result = self.fileOutputstream?.write(buffer, maxLength: numberOfBytesRead)
+                    self.curentFileSendingBytes = self.curentFileSendingBytes + numberOfBytesRead
+            
                 }
                 if counter % 50 == 0{
                     DispatchQueue.main.async {
@@ -590,8 +630,10 @@ extension SendingFilesToAndroidFromIphon {
 extension SendingFilesToAndroidFromIphon {
     func sendAllFilesToAndroid(){
         switch (self.sendingType) {
+            
         case self.sendingImages:
             if (sendingImagesFirst && self.ImageListAssest?.count != 0) {
+                
                 print("images numbers \(self.ImageListAssest?.count)")
                 sendingImagesFirst = false
                 Comunicator.shared.sendFileTypeToAndroid(msgType: Constants.fileTypeImage)
@@ -632,6 +674,8 @@ extension SendingFilesToAndroidFromIphon {
                     }else{
                         sendingType = 5
                     }
+                    
+                    
                     sendAllFilesToAndroid()
                 }
             }
