@@ -12,6 +12,8 @@ class SplashScreenViewController: UIViewController {
     @IBOutlet weak var gifPhoneCloneImage: UIImageView!
     override func viewDidLoad() {
         super.viewDidLoad()
+        let screenSize: CGFloat = UIScreen.main.bounds.width
+        Constants.screenSize = screenSize
         let imageGif = UIImage.gifImageWithName("green")
         gifPhoneCloneImage.image = imageGif
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 5) {

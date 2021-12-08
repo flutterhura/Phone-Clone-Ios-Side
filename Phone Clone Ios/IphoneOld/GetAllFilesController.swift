@@ -11,6 +11,7 @@ import Lottie
 import Contacts
 import MobileCoreServices
 import UniformTypeIdentifiers
+import NetworkExtension
 import MediaPlayer
 
 class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
@@ -92,6 +93,8 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             Comunicator.shared.fileInputstream?.close()
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
+
+            NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
             self.performSegue(withIdentifier: "getAllFilesFromIphoneToMain", sender: self)
         },handlerNo: {_ in
             
@@ -613,6 +616,8 @@ extension GetAllFilesController : ConnectionProtocol {
                 action in
                 Comunicator.shared.inputstream?.close()
                 Comunicator.shared.outputstream?.close()
+       
+                NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
                 self.performSegue(withIdentifier: "getAllFilesFromIphoneToMain", sender: self)
             })
             
@@ -644,7 +649,7 @@ extension GetAllFilesController : MsgFromAndroid{
     func SocketFromAndroidForFile(host: String, port: Int32) {
         
     }
-    
+   
     func transferCompleted() {
         
     }

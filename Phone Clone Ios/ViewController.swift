@@ -58,6 +58,7 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         self.ScreenSizesAll()
       
         self.SideNavigationBackground.isHidden=true
+        
     }
     
     func HideSideNavigation() {
@@ -130,53 +131,91 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
     
     
     func ScreenSizesAll() {
-        // iphone 5s,SE screen width 320
-        if (self.view.frame.width == 320) {
-            makeCurveAndShadowCenterViews(cornerRadius: 12, borderWidth: 2, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
-            makeCurveAndShadowBottomViews(cornerRadius: 12, borderWidth: 3)
-            AllText(toolbarHeadingValue: 23, toolbarSubHeadingValue: 11, NewOldValue: 15, HowAboutValue: 14)
-            UiElimentsSettings(stackViewSetting: 10, OldViewLeading: 10, OldViewTop: 10, NewViewTop: 10, NewViewLeading: 10,textConstrain: 12,arrowConstrain: 12)
-        }
-        // iphone 6,6s,7,etc width 375 390 iphone 12
-        else if (self.view.frame.width == 375 || self.view.frame.width == 390)
-        {
-            makeCurveAndShadowCenterViews(cornerRadius: 12, borderWidth: 2, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
-            makeCurveAndShadowBottomViews(cornerRadius: 12, borderWidth: 3)
-            AllText(toolbarHeadingValue: 23, toolbarSubHeadingValue: 11, NewOldValue: 15, HowAboutValue: 14)
-            UiElimentsSettings(stackViewSetting: 10, OldViewLeading: 10, OldViewTop: 10, NewViewTop: 10, NewViewLeading: 10,textConstrain: 12,arrowConstrain: 12)
-        }
-        // iphone 7 plus, 8 plus, xs max,etc width 414
-        else if (self.view.frame.width == 414 || self.view.frame.width == 428 || self.view.frame.width == 476) {
-            makeCurveAndShadowCenterViews(cornerRadius: 12, borderWidth: 2, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
-            makeCurveAndShadowBottomViews(cornerRadius: 12, borderWidth: 3)
-            AllText(toolbarHeadingValue: 24, toolbarSubHeadingValue: 12, NewOldValue: 17, HowAboutValue: 16)
-            UiElimentsSettings(stackViewSetting: 10, OldViewLeading: 10, OldViewTop: 10, NewViewTop: 10, NewViewLeading: 10,textConstrain: 12,arrowConstrain: 12)
-        }
+        let cornerRadius = Float(Constants.screenSize! * 0.04)
+        let borderWidth = Float(Constants.screenSize! * 0.01)
+        let WidthHeight = Float(Constants.screenSize! * 0.005)
+        let shadowOpacity = Float(Constants.screenSize! * 0.001)
+        let shadowRadius = Float(Constants.screenSize! * 0.002)
+        let toolbarHeadingValue = Float(Constants.screenSize! * 0.07) // 22.4
+        let toolbarSubHeadingValue = Float(Constants.screenSize! * 0.035) // 11.2
+        let NewOldValue = Float(Constants.screenSize! * 0.045)// 14.4
+        let HowAboutValue = Float(Constants.screenSize! * 0.042)// 13.4
+        // ui setting
+        let stackViewSettingOldNvt = Float(Constants.screenSize! * 0.032)// 13.4
+        let tA = Float(Constants.screenSize! * 0.035)//11.2
+
         
-        // ipad pro 10.5
-        else if (self.view.frame.width == 834 || self.view.frame.width == 820 ||
-                 self.view.frame.width == 810) {
-            
-            makeCurveAndShadowCenterViews(cornerRadius: 18, borderWidth: 5, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
-            makeCurveAndShadowBottomViews(cornerRadius: 18, borderWidth: 7)
-            AllText(toolbarHeadingValue: 34, toolbarSubHeadingValue: 18, NewOldValue: 22, HowAboutValue: 21)
-            UiElimentsSettings(stackViewSetting: 80, OldViewLeading: 10, OldViewTop: 20, NewViewTop: 20, NewViewLeading: 10,textConstrain: 20,arrowConstrain: 12)
-        }
-        // ipad pro 9.7 , ipad air 2, ipad mini 4
-        else if (self.view.frame.width == 768) {
-            
-            makeCurveAndShadowCenterViews(cornerRadius: 18, borderWidth: 5, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
-            makeCurveAndShadowBottomViews(cornerRadius: 18, borderWidth: 7)
-            AllText(toolbarHeadingValue: 34, toolbarSubHeadingValue: 18, NewOldValue: 22, HowAboutValue: 21)
-            UiElimentsSettings(stackViewSetting: 80, OldViewLeading: 10, OldViewTop: 20, NewViewTop: 20, NewViewLeading: 10,textConstrain: 20,arrowConstrain: 12)
-        }
-        // ipad pro 12.9
-        else if (self.view.frame.width == 1024) {
-            makeCurveAndShadowCenterViews(cornerRadius: 20, borderWidth: 7, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
-            makeCurveAndShadowBottomViews(cornerRadius: 20, borderWidth: 9)
-            AllText(toolbarHeadingValue: 40, toolbarSubHeadingValue: 24, NewOldValue: 28, HowAboutValue: 27)
-            UiElimentsSettings(stackViewSetting: 80, OldViewLeading: 20, OldViewTop: 20, NewViewTop: 20, NewViewLeading: 20,textConstrain: 40,arrowConstrain: 12)
-        }
+        makeCurveAndShadowCenterViews(cornerRadius: cornerRadius, borderWidth: borderWidth, shadowOpacity: shadowOpacity, widthHeight: WidthHeight, shawdowRadius: shadowRadius)
+      
+        makeCurveAndShadowBottomViews(cornerRadius: cornerRadius, borderWidth: borderWidth)
+      
+        AllText(toolbarHeadingValue: toolbarHeadingValue, toolbarSubHeadingValue: toolbarSubHeadingValue, NewOldValue: NewOldValue, HowAboutValue: HowAboutValue)
+       
+        UiElimentsSettings(stackViewSetting: stackViewSettingOldNvt, OldViewLeading: stackViewSettingOldNvt, OldViewTop: stackViewSettingOldNvt, NewViewTop: stackViewSettingOldNvt, NewViewLeading: stackViewSettingOldNvt,textConstrain: tA,arrowConstrain: tA)
+        // iphone 5s,SE screen width 320
+//        if (self.view.frame.width == 320) {
+//            let cornerRadius = Float(Constants.screenSize! * 0.04)
+//            let borderWidth = Float(Constants.screenSize! * 0.01)
+//            let WidthHeight = Float(Constants.screenSize! * 0.005)
+//            let shadowOpacity = Float(Constants.screenSize! * 0.001)
+//            let shadowRadius = Float(Constants.screenSize! * 0.002)
+//            let toolbarHeadingValue = Float(Constants.screenSize! * 0.07) // 22.4
+//            let toolbarSubHeadingValue = Float(Constants.screenSize! * 0.035) // 11.2
+//            let NewOldValue = Float(Constants.screenSize! * 0.045)// 14.4
+//            let HowAboutValue = Float(Constants.screenSize! * 0.042)// 13.4
+//            // ui setting
+//            let stackViewSettingOldNvt = Float(Constants.screenSize! * 0.032)// 13.4
+//            let tA = Float(Constants.screenSize! * 0.035)//11.2
+//
+//
+//            makeCurveAndShadowCenterViews(cornerRadius: cornerRadius, borderWidth: borderWidth, shadowOpacity: shadowOpacity, widthHeight: WidthHeight, shawdowRadius: shadowRadius)
+//
+//            makeCurveAndShadowBottomViews(cornerRadius: cornerRadius, borderWidth: borderWidth)
+//
+//            AllText(toolbarHeadingValue: toolbarHeadingValue, toolbarSubHeadingValue: toolbarSubHeadingValue, NewOldValue: NewOldValue, HowAboutValue: HowAboutValue)
+//
+//            UiElimentsSettings(stackViewSetting: stackViewSettingOldNvt, OldViewLeading: stackViewSettingOldNvt, OldViewTop: stackViewSettingOldNvt, NewViewTop: stackViewSettingOldNvt, NewViewLeading: stackViewSettingOldNvt,textConstrain: tA,arrowConstrain: tA)
+//        }
+//        // iphone 6,6s,7,etc width 375 390 iphone 12
+//        else if (self.view.frame.width == 375 || self.view.frame.width == 390)
+//        {
+//            makeCurveAndShadowCenterViews(cornerRadius: 12, borderWidth: 2, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
+//            makeCurveAndShadowBottomViews(cornerRadius: 12, borderWidth: 3)
+//            AllText(toolbarHeadingValue: 23, toolbarSubHeadingValue: 11, NewOldValue: 15, HowAboutValue: 14)
+//            UiElimentsSettings(stackViewSetting: 10, OldViewLeading: 10, OldViewTop: 10, NewViewTop: 10, NewViewLeading: 10,textConstrain: 12,arrowConstrain: 12)
+//        }
+//        // iphone 7 plus, 8 plus, xs max,etc width 414
+//        else if (self.view.frame.width == 414 || self.view.frame.width == 428 || self.view.frame.width == 476) {
+//            makeCurveAndShadowCenterViews(cornerRadius: 12, borderWidth: 2, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
+//            makeCurveAndShadowBottomViews(cornerRadius: 12, borderWidth: 3)
+//            AllText(toolbarHeadingValue: 24, toolbarSubHeadingValue: 12, NewOldValue: 17, HowAboutValue: 16)
+//            UiElimentsSettings(stackViewSetting: 10, OldViewLeading: 10, OldViewTop: 10, NewViewTop: 10, NewViewLeading: 10,textConstrain: 12,arrowConstrain: 12)
+//        }
+//
+//        // ipad pro 10.5
+//        else if (self.view.frame.width == 834 || self.view.frame.width == 820 ||
+//                 self.view.frame.width == 810) {
+//
+//            makeCurveAndShadowCenterViews(cornerRadius: 18, borderWidth: 5, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
+//            makeCurveAndShadowBottomViews(cornerRadius: 18, borderWidth: 7)
+//            AllText(toolbarHeadingValue: 34, toolbarSubHeadingValue: 18, NewOldValue: 22, HowAboutValue: 21)
+//            UiElimentsSettings(stackViewSetting: 80, OldViewLeading: 10, OldViewTop: 20, NewViewTop: 20, NewViewLeading: 10,textConstrain: 20,arrowConstrain: 12)
+//        }
+//        // ipad pro 9.7 , ipad air 2, ipad mini 4
+//        else if (self.view.frame.width == 768) {
+//
+//            makeCurveAndShadowCenterViews(cornerRadius: 18, borderWidth: 5, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
+//            makeCurveAndShadowBottomViews(cornerRadius: 18, borderWidth: 7)
+//            AllText(toolbarHeadingValue: 34, toolbarSubHeadingValue: 18, NewOldValue: 22, HowAboutValue: 21)
+//            UiElimentsSettings(stackViewSetting: 80, OldViewLeading: 10, OldViewTop: 20, NewViewTop: 20, NewViewLeading: 10,textConstrain: 20,arrowConstrain: 12)
+//        }
+//        // ipad pro 12.9
+//        else if (self.view.frame.width == 1024) {
+//            makeCurveAndShadowCenterViews(cornerRadius: 20, borderWidth: 7, shadowOpacity: 0.3, widthHeight: 2, shawdowRadius: 0.4)
+//            makeCurveAndShadowBottomViews(cornerRadius: 20, borderWidth: 9)
+//            AllText(toolbarHeadingValue: 40, toolbarSubHeadingValue: 24, NewOldValue: 28, HowAboutValue: 27)
+//            UiElimentsSettings(stackViewSetting: 80, OldViewLeading: 20, OldViewTop: 20, NewViewTop: 20, NewViewLeading: 20,textConstrain: 40,arrowConstrain: 12)
+//        }
     }
     func UiElimentsSettings(stackViewSetting:Float,OldViewLeading:Float,OldViewTop:Float,NewViewTop:Float,NewViewLeading:Float,textConstrain:Float,arrowConstrain:Float) {
         StackViewCenter.spacing=CGFloat(stackViewSetting)

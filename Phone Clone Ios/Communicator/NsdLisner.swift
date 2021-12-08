@@ -12,37 +12,43 @@ class NsdLisner :NSObject{
     let bonjourBrowser = NetServiceBrowser()
     var discoveredService: NetService?
     var serviceLisnerCall : serviceLisner?
+    var bonjourServices = [NetService]()
     var firstTime = true
     static let shared = NsdLisner()
     private let queue =
     DispatchQueue(label: "com.hura.phonecloneios.project.nsd",
                   attributes: .concurrent)
-      func startDiscovery() {
-          if firstTime {
-              queue.async {
-                  print("first time")
-                  self.bonjourBrowser.delegate = self
-                  self.bonjourBrowser.searchForServices(ofType: "_http._tcp.", inDomain: "local")
-              }
-              firstTime = false
-          }
-          
-          print("every time")
-      }
+    func startDiscovery() {
+        if firstTime{
+            queue.async {
+                print("first time")
+                self.bonjourBrowser.delegate = self
+                self.bonjourBrowser.searchForServices(ofType: "_http._tcp.", inDomain: "local")
+                self.discoveredService?.startMonitoring()
+            }
+        }
+            firstTime = false
+        
+        print("every time")
+    }
+
+    
+    
 }
 extension NsdLisner : NetServiceBrowserDelegate, NetServiceDelegate {
     
     func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
         discoveredService = service
         discoveredService?.delegate = self
-        discoveredService?.resolve(withTimeout: 3)
+        discoveredService?.resolve(withTimeout: 40)
+        print("discoveredService \(discoveredService)")
     }
     func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String : NSNumber]) {
-        print(errorDict)
+        print("errorDict \(errorDict)")
     }
     func netServiceBrowser(_ browser: NetServiceBrowser, didRemove service: NetService, moreComing: Bool) {
-        print(service)
-        //        self.discovered.removeAll { $0.name == service.name }
+        print("service \(service)")
+        self.bonjourServices.removeAll { $0.name == service.name }
     }
     func netServiceDidResolveAddress(_ sender: NetService) {
         var hostname = [CChar](repeating: 0, count: Int(NI_MAXHOST))
@@ -69,6 +75,7 @@ extension NsdLisner : NetServiceBrowserDelegate, NetServiceDelegate {
         if sender.name=="phoneClone"{
             print(ipAddress)
             print(sender.port)
+       
             print("in the singolton class")
             self.serviceLisnerCall?.getIpAndPort(ip: ipAddress, port: sender.port)
             //            initNetworkCommunication(ip: ipAddress, portshost: sender.port)

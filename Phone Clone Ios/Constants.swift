@@ -4,8 +4,9 @@
 //
 //  Created by Hura Technologies on 16/10/2021.
 //
-
+import UIKit
 import Foundation
+
 class Constants{
     static let FileMetaData : UInt8 = 3
     static let FilePathIsComming : UInt8 = 4
@@ -42,6 +43,10 @@ class Constants{
     static let newClick :UInt8 = 21
     // sent iphone storage agin to android
     static let sentMsgAgainToAndroid :UInt8 = 22
+    // screen width
+    static var screenSize: CGFloat?
+    // ssid
+    static var ssid: String?
     
     
 }

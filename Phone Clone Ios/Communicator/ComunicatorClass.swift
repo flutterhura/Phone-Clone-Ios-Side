@@ -54,7 +54,7 @@ class Comunicator : NSObject,StreamDelegate{
     var counterDelegate:Int32 = 0,counterWrite:Int32=0
     static let shared = Comunicator()
     private override init(){}
-   
+    
   
     func initMsgSocket(ip:String , portshost:Int)
     {
@@ -75,6 +75,7 @@ class Comunicator : NSObject,StreamDelegate{
         
         
     }
+   
     func stream(_ aStream: Stream, handle eventCode: Stream.Event)
     {
         
@@ -148,58 +149,69 @@ class Comunicator : NSObject,StreamDelegate{
                 }
                 if aStream === self.inputstream
                 {
-                    
-                    print("Input:hasBytesAvailable\n")
-                    var buffer = [UInt8](repeating: 0, count: 1) //this breaks the bytes into groups of
-                    self.inputstream?.read(&buffer, maxLength: 1)
-                    let dataa = Data(_: buffer)
-                    for data in dataa {
-                        print("type \(data)")
-                        switch data {
-                        case Constants.sentMsgAgainToAndroid:
-                            self.MsgDelegate?.sentIphoneStorageAgainToAndroid()
-                            break
-                        case Constants.androidTotalStorageType:
-                            do{self.MsgDelegate?.storageFromAndroid(data: self.resolveLong())
+                    if ((self.inputstream?.hasBytesAvailable) != nil){
+                        print("Input:hasBytesAvailable\n")
+                        var buffer = [UInt8](repeating: 0, count: 1) //this breaks the bytes into groups of
+                        self.inputstream?.read(&buffer, maxLength: 1)
+                        let dataa = Data(_: buffer)
+                        for data in dataa {
+                            print("type \(data)")
+                            switch data {
+                            case Constants.sentMsgAgainToAndroid:
+                                self.MsgDelegate?.sentIphoneStorageAgainToAndroid()
+                                break
+                            case Constants.androidTotalStorageType:
+                                do{
+                                    if ((self.inputstream?.hasBytesAvailable) != nil){
+                                        self.MsgDelegate?.storageFromAndroid(data: self.resolveLong())
+                                    }
+                                }
+                                catch{}
+                                break
+                            case Constants.readyFileSocketFromAndroid:
+                                do{
+                                    if ((self.inputstream?.hasBytesAvailable) != nil){
+                                        self.MsgDelegate?.SocketFromAndroidForFile(host: self.host!,port: self.resolveInt())
+                                    }
+                                    
+                                }catch{}
+                             
+                                break
+                                //file reciving msg
+                            case Constants.complete:
+                                self.MsgDelegate?.transferCompleted()
+                                break
+                            case Constants.numberOfFiles:
+                                if ((self.inputstream?.hasBytesAvailable) != nil){
+                                    self.MsgDelegate?.numberOfFiles(noFiles: self.resolveInt())
+                                }
+                                break
+                            case Constants.fileTypeImage:
+                                self.MsgDelegate?.fileFolder(folderName: Constants.imageFolder)
+                                break
+                            case Constants.fileTypeDocuments:
+                                self.MsgDelegate?.fileFolder(folderName: Constants.documentsFolder)
+                                break
+                            case Constants.fileTypeVideo:
+                                self.MsgDelegate?.fileFolder(folderName: Constants.videoFolder)
+                                break
+                            case Constants.fileTypeAudio:
+                                self.MsgDelegate?.fileFolder(folderName: Constants.audioFolder)
+                                break
+                            case Constants.oldClick:
+                                self.clickTransfer?.oldPhoneClickFromAndroid()
+                                break
+                            case Constants.newClick:
+                                self.clickTransfer?.newPhoneClickFromAndroid()
+                                break
+                            default :
+                                print("in the default")
+                                break
                             }
-                            catch{}
-                            break
-                        case Constants.readyFileSocketFromAndroid:
-                            do{
-                                self.MsgDelegate?.SocketFromAndroidForFile(host: self.host!,port: self.resolveInt())
-                            }catch{}
-                         
-                            break
-                            //file reciving msg
-                        case Constants.complete:
-                            self.MsgDelegate?.transferCompleted()
-                            break
-                        case Constants.numberOfFiles:
-                            self.MsgDelegate?.numberOfFiles(noFiles: self.resolveInt())
-                            break
-                        case Constants.fileTypeImage:
-                            self.MsgDelegate?.fileFolder(folderName: Constants.imageFolder)
-                            break
-                        case Constants.fileTypeDocuments:
-                            self.MsgDelegate?.fileFolder(folderName: Constants.documentsFolder)
-                            break
-                        case Constants.fileTypeVideo:
-                            self.MsgDelegate?.fileFolder(folderName: Constants.videoFolder)
-                            break
-                        case Constants.fileTypeAudio:
-                            self.MsgDelegate?.fileFolder(folderName: Constants.audioFolder)
-                            break
-                        case Constants.oldClick:
-                            self.clickTransfer?.oldPhoneClickFromAndroid()
-                            break
-                        case Constants.newClick:
-                            self.clickTransfer?.newPhoneClickFromAndroid()
-                            break
-                        default :
-                            print("in the default")
-                            break
                         }
+                   
                     }
+                
                 }
                 
                 
@@ -259,7 +271,6 @@ class Comunicator : NSObject,StreamDelegate{
         }
     }
     func resolveLong() -> Int64 {
-        
         var buffer = [UInt8](repeating: 0, count: 8) //this breaks the bytes into groups of
         self.inputstream?.read(&buffer, maxLength: 8)
         print("buffer \(buffer)")

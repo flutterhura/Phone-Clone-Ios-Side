@@ -44,6 +44,7 @@ class QrCodeScannerViewController: UIViewController {
     var satisfiedConnection = false
     override func viewDidLoad() {
         super.viewDidLoad()
+        self.SSIDname = "0"
         print("in the view controller")
         avCaptureSession = AVCaptureSession()
         NsdLisner.shared.startDiscovery()
@@ -126,17 +127,7 @@ class QrCodeScannerViewController: UIViewController {
             
         }
     }
-    func startDiscovery() {
-        bonjourBrowser.delegate = self
-        self.bonjourBrowser.searchForServices(ofType: "_http._tcp.", inDomain: "local")
-    }
-    func stopDiscovery() {
-        if self.bonjourBrowser != nil {
-            self.bonjourBrowser.stop()
-            print("nsd stoped")
-        }
-        
-    }
+   
     @IBAction func backButton(_ sender: UIButton) {
         showAlert(title: "Warning", msg: "Are you sure to turn off", handlerOK: {
             action in
@@ -144,6 +135,7 @@ class QrCodeScannerViewController: UIViewController {
             Comunicator.shared.fileInputstream?.close()
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
+           
             self.dismiss(animated: true, completion: nil)
         },handlerNo: {_ in
             
@@ -338,7 +330,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                         self.makeAConnectionWithHotSpot(password: Password)
                     }else{
                         DispatchQueue.main.async {
-                            self.showAlert(title: "Warning", msg: "Transferning role is not be same on both devices", handlerOK: {
+                            self.showAlert(title: "Warning", msg: "Please Join the hotsport try again", handlerOK: {
                                 _ in
                                 self.dismiss(animated: true, completion: nil)
                             })
@@ -380,6 +372,13 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
     }
     func makeAConnectionWithHotSpot (password:String){
         let configuration = NEHotspotConfiguration.init(ssid: self.SSIDname!, passphrase: password, isWEP: false)
+        NEHotspotConfigurationManager.shared.getConfiguredSSIDs { (wifiList) in
+            wifiList.forEach {
+                NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: $0)
+                print("in the loop \(wifiList)")
+            }
+            // ... from here you can use your usual approach to autoconnect to your network
+        }
         NEHotspotConfigurationManager.shared.apply(configuration, completionHandler: {
             (error) in
             print("NEHotspotConfigurationManager error > \(String(describing: error))")
@@ -396,12 +395,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     print(self.SSIDname!)
                     if self.getWiFiSsid() == self.SSIDname! {
                         self.connectedWithAndroid = true
-//                        self.monitorWifi()
-                        //                                      OperationQueue().addOperation {
-                        //                                print("in the if")
-                        //                                self.startDiscovery()
-                        
-                        //                            }
+                        Constants.ssid = self.SSIDname
                     }
                     
                 }
@@ -422,6 +416,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                 print(self.getWiFiSsid())
                 print(self.SSIDname!)
                 if self.getWiFiSsid() == self.SSIDname! {
+                    Constants.ssid = self.SSIDname
                     self.connectedWithAndroid = true
                     print("in the if")
                     DispatchQueue.main.async {
@@ -471,13 +466,11 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                                     Comunicator.shared.initMsgSocket(ip: self.host, portshost: self.port)
                                     Comunicator.shared.connectionDelegate = self
                                     Comunicator.shared.MsgDelegate = self
-                                    Comunicator.shared.clickTransfer = self
                                 }else{
                                     self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
                                         _ in
                                         
                                             self.navigationController!.viewControllers.removeAll()
-
                                         self.dismiss(animated: true, completion: nil)
                                     })
                                 }
@@ -490,7 +483,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     else{
                         self.showAlert(title: "Error", msg: "HotsPort Is Closed On Android Side Re try Again", handlerOK: {
                             _ in
-                            self.dismiss(animated: true, completion: nil)
+                             self.dismiss(animated: true, completion: nil)
                         })
                     }
                 }
@@ -521,75 +514,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
     
     
 }
-extension QrCodeScannerViewController: NetServiceBrowserDelegate, NetServiceDelegate {
-    func netServiceBrowser(_ browser: NetServiceBrowser, didFind service: NetService, moreComing: Bool) {
-        self.discoveredService = service
-        self.discoveredService?.delegate = self
-        self.discoveredService?.resolve(withTimeout: 3)
-    }
-    func netServiceBrowser(_ browser: NetServiceBrowser, didNotSearch errorDict: [String : NSNumber]) {
-        print(errorDict)
-    }
-    func netServiceBrowser(_ browser: NetServiceBrowser, didRemove service: NetService, moreComing: Bool) {
-        print(service)
-        //        self.discovered.removeAll { $0.name == service.name }
-    }
-    func netServiceDidResolveAddress(_ sender: NetService) {
-        var hostname = [CChar](repeating: 0, count: Int(NI_MAXHOST))
-        guard let data = sender.addresses?.first else { return }
-        data.withUnsafeBytes { ptr in
-            guard let sockaddr_ptr = ptr.baseAddress?.assumingMemoryBound(to: sockaddr.self) else {
-                // handle error
-                return
-            }
-            var sockaddr = sockaddr_ptr.pointee
-            guard getnameinfo(sockaddr_ptr, socklen_t(sockaddr.sa_len), &hostname, socklen_t(hostname.count), nil, 0, NI_NUMERICHOST) == 0 else {
-                return
-            }
-        }
-        let ipAddress = String(cString:hostname)
-        
-        //this is ip address
-        print(ipAddress)
-        // this is service name use this is the condition
-        print(sender.name)
-        
-        print(sender.port)
-        print(sender.txtRecordData()?.base64EncodedString())
-        
-        if sender.name=="phoneClone"{
-            print(ipAddress)
-            self.host = ipAddress
-            self.port = sender.port
-            self.stopDiscovery()
-            self.monitorWifi()
-            print(sender.port)
-            
-            
-        }
-    }
-}
-extension QrCodeScannerViewController : clickForTransfer{
-    func oldPhoneClickFromAndroid() {
-        print("in the old")
-        if self.checkForDestination == Constants.newClick{
-            DispatchQueue.main.async {
-                self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
-                
-            }
-            
-        }
-    }
-    
-    func newPhoneClickFromAndroid() {
-        print("in the new")
-        if self.checkForDestination == Constants.oldClick{
-            
-        }
-    }
-    
-    
-}
+
 extension QrCodeScannerViewController : ConnectionProtocol {
     func failed(host: String, port: Int) {
         print("failed")
@@ -599,11 +524,12 @@ extension QrCodeScannerViewController : ConnectionProtocol {
     func connectionFailed() {
         self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
             _ in
+          
             self.dismiss(animated: true, completion: nil)
         })
     }
     func connected() {
-  
+        self.SSIDname = "0"
         if self.checkForDestination == Constants.newClick{
             DispatchQueue.main.async {
                 self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
@@ -616,11 +542,13 @@ extension QrCodeScannerViewController : ConnectionProtocol {
         print("disconnected")
         self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
             _ in
+          
             self.dismiss(animated: true, completion: nil)
         })
     }
     
 }
+
 extension QrCodeScannerViewController : MsgFromAndroid{
     func sentIphoneStorageAgainToAndroid() {
         
@@ -676,11 +604,13 @@ extension QrCodeScannerViewController : MsgFromAndroid{
     
     
 }
+
 extension QrCodeScannerViewController : serviceLisner{
     func getIpAndPort(ip: String, port: Int) {
         self.host = ip
         self.port = port
         self.portsRecived = true
+       
         print("the ip \(ip) port \(port)")
         
     }

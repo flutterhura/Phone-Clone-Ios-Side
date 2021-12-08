@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import NetworkExtension
 
 class DoneController: UIViewController {
 
@@ -19,6 +20,7 @@ class DoneController: UIViewController {
     @IBAction func GoToMainScrenn(_ sender: Any) {
         Comunicator.shared.outputstream?.close()
         Comunicator.shared.inputstream?.close()
+        NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
         self.performSegue(withIdentifier: "doneToMainScreen", sender: self)
     }
 }

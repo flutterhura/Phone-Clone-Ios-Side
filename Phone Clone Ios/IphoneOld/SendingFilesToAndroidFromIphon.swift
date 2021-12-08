@@ -7,6 +7,7 @@
 
 import UIKit
 import Photos
+import NetworkExtension
 
 class SendingFilesToAndroidFromIphon: UIViewController{
     // these are for the ui view
@@ -99,6 +100,8 @@ class SendingFilesToAndroidFromIphon: UIViewController{
             Comunicator.shared.fileInputstream?.close()
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
+
+            NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
             self.performSegue(withIdentifier: "sendingFilesToAndroidToMain", sender: self)
         },handlerNo: {_ in
             
@@ -399,6 +402,8 @@ extension SendingFilesToAndroidFromIphon : ConnectionProtocol{
                 action in
                 Comunicator.shared.inputstream?.close()
                 Comunicator.shared.outputstream?.close()
+   
+                NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
                 self.performSegue(withIdentifier: "sendingFilesToAndroidToMain", sender: self)
             })
             

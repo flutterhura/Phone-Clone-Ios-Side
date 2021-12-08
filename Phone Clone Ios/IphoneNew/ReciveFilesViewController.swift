@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import NetworkExtension
 
 
 
@@ -65,10 +66,7 @@ class ReciveFilesViewController: UIViewController {
     //reciving file size
     var recivingFileSize = 0
     var counterOfLoop = 0
-    
-    
-    
-    
+  
     override func viewDidLoad() {
         super.viewDidLoad()
         UIApplication.shared.isIdleTimerDisabled = true
@@ -99,8 +97,6 @@ class ReciveFilesViewController: UIViewController {
         totalProgressBar.fonttitle = UIFont(name: "Poppins", size: 12)!
         totalProgressBar.title = "Used Data"
         totalProgressBar.percentLabelFormat = "%.1f%%"
-        
-        
         Comunicator.shared.connectionDelegate = self
         Comunicator.shared.MsgDelegate = self
     }
@@ -126,7 +122,8 @@ class ReciveFilesViewController: UIViewController {
             action in
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
-            
+    
+            NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
             self.performSegue(withIdentifier: "recivingFromAndroidToMain", sender: self)
             
         },handlerNo: {_ in
@@ -509,6 +506,8 @@ extension ReciveFilesViewController : ConnectionProtocol{
             action in
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
+    
+            NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
             self.performSegue(withIdentifier: "recivingFromAndroidToMain", sender: self)
         })
     }
