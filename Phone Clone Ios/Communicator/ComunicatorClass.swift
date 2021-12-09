@@ -32,10 +32,6 @@ class Comunicator : NSObject,StreamDelegate{
     var connectionDelegate : ConnectionProtocol?
     var clickTransfer : clickForTransfer?
     var MsgDelegate : MsgFromAndroid?
-    
-    
-
-    
     private let queue =
     DispatchQueue(label: "com.hura.phonecloneios.project",
                   attributes: .concurrent)
@@ -43,19 +39,14 @@ class Comunicator : NSObject,StreamDelegate{
     var inputstream: InputStream?
     var outputstream: OutputStream?
     // file sending socket
-    
     var fileInputstream: InputStream?
     var fileOutputstream: OutputStream?
-    
-    
     var host: String?
     var port: Int?
     var completeFile : Data?
     var counterDelegate:Int32 = 0,counterWrite:Int32=0
     static let shared = Comunicator()
     private override init(){}
-    
-  
     func initMsgSocket(ip:String , portshost:Int)
     {
         print("msg socket thread \(Thread.current)")
@@ -286,8 +277,12 @@ class Comunicator : NSObject,StreamDelegate{
     }
     func resolveInt() -> Int32 {
         
-        var buffer = [UInt8](repeating: 0, count: 4) //this breaks the bytes into groups of
-        self.inputstream?.read(&buffer, maxLength: 4)
+        var buffer = [UInt8](repeating: 0, count: 4)
+        
+    //this breaks the bytes into groups of
+        if self.inputstream != nil{
+            self.inputstream?.read(&buffer, maxLength: 4)
+        }
         var dataa = Data(_: buffer)
         dataa.reverse()
         let number = dataa.withUnsafeBytes( {(pointer: UnsafeRawBufferPointer) -> Int32 in

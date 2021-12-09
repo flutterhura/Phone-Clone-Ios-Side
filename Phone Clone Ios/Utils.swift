@@ -37,7 +37,7 @@ class Utils {
 
     static func fileMetaData(fileUrl : URL) -> String
     {
-        return fileUrl.lastPathComponent + ":" + String(fileUrl.fileSize) + ":" + fileUrl.path
+        return fileUrl.lastPathComponent + ":-=" + String(fileUrl.fileSize) + ":-=" + fileUrl.path
     }
 }
 extension UIViewController{

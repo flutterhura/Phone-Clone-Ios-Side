@@ -135,12 +135,12 @@ class QrCodeScannerViewController: UIViewController {
             Comunicator.shared.fileInputstream?.close()
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
-           
             self.dismiss(animated: true, completion: nil)
         },handlerNo: {_ in
             
         })
     }
+    
     func createScanningIndicator() {
         
         let height: CGFloat = 15
@@ -172,6 +172,7 @@ class QrCodeScannerViewController: UIViewController {
         
         layer.add(animation, forKey: nil)
     }
+    
     func createScanningFrame() {
         
         let lineLength: CGFloat = 15
@@ -212,30 +213,36 @@ class QrCodeScannerViewController: UIViewController {
         
         self.animationView.layer.insertSublayer(shape, at: 0)
     }
+    
     func failedTheQrCode() {
         let ac = UIAlertController(title: "Scanner not supported", message: "Please use a device with a camera. Because this device does not support scanning a code", preferredStyle: .alert)
         ac.addAction(UIAlertAction(title: "OK", style: .default))
         present(ac, animated: true)
         avCaptureSession = nil
     }
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         if (avCaptureSession?.isRunning == false) {
             avCaptureSession.startRunning()
         }
     }
+    
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         if (avCaptureSession?.isRunning == true) {
             avCaptureSession.stopRunning()
         }
     }
+    
     override var prefersStatusBarHidden: Bool {
         return true
     }
+    
     override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
         return .portrait
     }
+    
     func hexStringToUIColor (hex:String) -> UIColor {
         var cString:String = hex.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         
@@ -257,6 +264,7 @@ class QrCodeScannerViewController: UIViewController {
             alpha: CGFloat(1.0)
         )
     }
+    
     //make network in ios and android using stream
     // or with other device using sockets
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {

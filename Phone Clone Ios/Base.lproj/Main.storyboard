@@ -2742,11 +2742,11 @@ to new phone.</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="Ud8-UR-4eQ"/>
-        <segue reference="37a-bl-thh"/>
+        <segue reference="RdV-Q0-YXa"/>
+        <segue reference="kxJ-V3-BoH"/>
         <segue reference="E17-DX-ypV"/>
         <segue reference="MZm-gq-pfb"/>
-        <segue reference="hD7-K4-gdh"/>
+        <segue reference="KUb-J3-rf4"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="Done_Image" width="322" height="322"/>

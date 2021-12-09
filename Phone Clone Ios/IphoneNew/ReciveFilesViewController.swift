@@ -8,8 +8,6 @@
 import UIKit
 import NetworkExtension
 
-
-
 class ReciveFilesViewController: UIViewController {
     // these 2 variables are for the stream of socket
   
@@ -22,7 +20,7 @@ class ReciveFilesViewController: UIViewController {
     var endOfFile = false
     var folderUrl : URL?
 
-    
+    var firstMsgFlops = false
     var msgFromUser = ""
     //this variable is for checking the file is comming or not
     var fileIsComming : Bool = false
@@ -122,7 +120,6 @@ class ReciveFilesViewController: UIViewController {
             action in
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
-    
             NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
             self.performSegue(withIdentifier: "recivingFromAndroidToMain", sender: self)
             
@@ -161,7 +158,10 @@ class ReciveFilesViewController: UIViewController {
 extension ReciveFilesViewController : StreamDelegate {
     
     func makeFolderTree(mainFolder : String) ->URL {
-        var filePath = fileMetaData![3].components(separatedBy: "/")
+        var countOfMeta = 2
+       
+        print("count of meta data\(fileMetaData?.count)")
+        var filePath = fileMetaData![countOfMeta].components(separatedBy: "/")
         print("file path \(filePath)")
         var count = 4
         var folderPath :URL?
@@ -356,10 +356,10 @@ extension ReciveFilesViewController : StreamDelegate {
                             self.recivingFileSize = self.recivingFileSize + dataa.count
                             if self.counterDelegate == 0 {
                                 self.folderUrl = self.makeFolderTree(mainFolder: self.inComingFileType!)
-                                self.writeToFile(data: dataa, fileName: self.fileMetaData![1],folderURL: self.folderUrl!)
+                                self.writeToFile(data: dataa, fileName: self.fileMetaData![0],folderURL: self.folderUrl!)
                             }else{
                                 
-                                self.writeToFile(data: dataa, fileName: self.fileMetaData![1],folderURL: self.folderUrl!)
+                                self.writeToFile(data: dataa, fileName: self.fileMetaData![0],folderURL: self.folderUrl!)
                             }
                             self.counterDelegate += 1
                             if self.counterDelegate % 50 == 0{
@@ -392,37 +392,43 @@ extension ReciveFilesViewController : StreamDelegate {
                             do{
                                 
                                 if !self.fileMetaData!.isEmpty {
-                                    let resources = try self.fileURL?.resourceValues(forKeys:[.fileSizeKey])
-                                    let fileSize = resources?.fileSize!
-                                    let incommingFile :Int = Int(self.fileMetaData![2])!
-                                    print("incoming \(incommingFile) file \(fileSize) ")
-                                    if  incommingFile == fileSize {
-                                        self.fileCorrepted = false
-                                        runTask.cancelAllOperations()
-                                        print("File Recived")
-                                        self.numberOfFilesRecived+=1
-                                        print("file = endEncountered mean socket input is closed\n")
-                                        print("file = endEncountered mean socket input is closed\n")
-                                        self.fileMetaData?.removeAll()
-                                        self.metaDataRecives = false
-                                        self.recingFilesSize = self.recingFilesSize + self.recivingFileSize
-                                        var persentage = Float(self.recingFilesSize) / Float(self.sizeOfCommingData)
-                                        
-                                        DispatchQueue.main.async {
-                                            self.inCommingDataProgress.progress = persentage
-                                            persentage = persentage * 100
-                                            self.recivingPersentage.text = "\( String(format: "%.1f", persentage)) %"
-                                            self.dataRecivedInMb.text = "\(Utils.converByteToHumanReadable(bytes: Int64(self.recingFilesSize))) / \(Utils.converByteToHumanReadable(bytes: self.sizeOfCommingData))"
+                                    do{
+                                        let resources = try self.fileURL?.resourceValues(forKeys:[.fileSizeKey])
+                                        let fileSize = resources?.fileSize!
+                                        let incommingFile :Int = Int(self.fileMetaData![1])!
+                                        print("incoming \(incommingFile) file \(fileSize) ")
+                                        if  incommingFile == fileSize {
+                                            self.fileCorrepted = false
+                                            runTask.cancelAllOperations()
+                                            print("File Recived")
+                                            self.numberOfFilesRecived+=1
+                                            print("file = endEncountered mean socket input is closed\n")
+                                            print("file = endEncountered mean socket input is closed\n")
+                                            self.fileMetaData?.removeAll()
+                                            self.metaDataRecives = false
+                                            self.recingFilesSize = self.recingFilesSize + self.recivingFileSize
+                                            var persentage = Float(self.recingFilesSize) / Float(self.sizeOfCommingData)
                                             
+                                            DispatchQueue.main.async {
+                                                if self.sizeOfCommingData == self.recivingFileSize{
+                                                            self.performSegue(withIdentifier: "fileRecivingToDone", sender: self)
+                                                }
+                                                self.inCommingDataProgress.progress = persentage
+                                                persentage = persentage * 100
+                                                self.recivingPersentage.text = "\( String(format: "%.1f", persentage)) %"
+                                                self.dataRecivedInMb.text = "\(Utils.converByteToHumanReadable(bytes: Int64(self.recingFilesSize))) / \(Utils.converByteToHumanReadable(bytes: self.sizeOfCommingData))"
+                                                
+                                            }
+                                            print("numberOfFilesRecived = \(self.numberOfFilesRecived)")
+                                            var type :Int8 = 5
+                                            withUnsafePointer(to: type) {
+                                                let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
+                                                self.fileOutputStream?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
+                                                // INT 8 SENT ONLY ONE BYTE
+                                            }
                                         }
-                                        print("numberOfFilesRecived = \(self.numberOfFilesRecived)")
-                                        var type :Int8 = 5
-                                        withUnsafePointer(to: type) {
-                                            let unsafePointer8 = $0.withMemoryRebound(to: UInt8.self, capacity: 1, {$0})
-                                            self.fileOutputStream?.write(unsafePointer8, maxLength: MemoryLayout<Int8>.size)
-                                            // INT 8 SENT ONLY ONE BYTE
-                                        }
-                                    }
+                                    }catch{}
+                          
                                 }
                                 
                             }
@@ -452,7 +458,7 @@ extension ReciveFilesViewController : StreamDelegate {
                                     msg = msg + String(UnicodeScalar(UInt32(bytes))!)
                                 }
                             }
-                            fileMetaData = msg.components(separatedBy: ":")
+                            fileMetaData = msg.components(separatedBy: ":-=")
                             metaDataRecives = true
                             self.counterDelegate = 0
                             self.recivingFileSize = 0
@@ -529,6 +535,7 @@ extension ReciveFilesViewController : MsgFromAndroid {
     
     func storageFromAndroid(data: Int64) {
         self.iosMsgConter += 1
+        print("ios count \(self.iosMsgConter)")
         if self.iosMsgConter == 1{
             self.sizeOfCommingData = data
             
@@ -558,6 +565,7 @@ extension ReciveFilesViewController : MsgFromAndroid {
                 Comunicator.shared.requestToAndroidToSentMsgAgain()
             }
         }else if self.iosMsgConter == 3{
+            self.firstMsgFlops = true
             print("Android total storage in iphone reciving side")
             // sending file iphone storage to android
             self.sizeOfCommingData = data
@@ -579,6 +587,114 @@ extension ReciveFilesViewController : MsgFromAndroid {
                 print("no data is not able to transfering")
             }
         }
+        
+        // for secound time
+        if firstMsgFlops{
+            print("first time floap")
+            if self.iosMsgConter == 3{
+                self.sizeOfCommingData = data
+                
+            }else if self.iosMsgConter == 4{
+                if self.sizeOfCommingData == data{
+                    print("Android total storage in iphone reciving side")
+                    // sending file iphone storage to android
+                    self.sizeOfCommingData = data
+                    print("incomming \(sizeOfCommingData) phone used \(self.phoneFreeStorage) total \(totalStorage)")
+                    let Persentage :Float?
+                    if self.phoneFreeStorage > self.sizeOfCommingData {
+                        print("totalStorage \(self.sizeOfCommingData) avalable space \(self.phoneFreeStorage)")
+                        Persentage = Float((self.sizeOfCommingData + self.usedStorage!)) / Float( self.totalStorage!)
+                        DispatchQueue.main.async {
+                            self.userProgressBar.setProgress(progress: CGFloat(Persentage!), animated: true)
+                            
+                        }
+                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                    }
+                    else {
+                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                        print("no data is not able to transfering")
+                    }
+                }else{
+                    Comunicator.shared.requestToAndroidToSentMsgAgain()
+                }
+            }else if self.iosMsgConter == 5{
+                print("Android total storage in iphone reciving side")
+                // sending file iphone storage to android
+                self.sizeOfCommingData = data
+                print("incomming \(sizeOfCommingData) phone used \(self.phoneFreeStorage) total \(totalStorage)")
+                let Persentage :Float?
+                if self.phoneFreeStorage > self.sizeOfCommingData {
+                    print("totalStorage \(self.sizeOfCommingData) avalable space \(self.phoneFreeStorage)")
+                    Persentage = Float((self.sizeOfCommingData + self.usedStorage!)) / Float( self.totalStorage!)
+                    DispatchQueue.main.async {
+                        self.userProgressBar.setProgress(progress: CGFloat(Persentage!), animated: true)
+                        
+                    }
+                    Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                    Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                }
+                else {
+                    Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                    Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                    print("no data is not able to transfering")
+                }
+            }
+            
+        }else{
+            if self.iosMsgConter == 4{
+                self.sizeOfCommingData = data
+                
+            }else if self.iosMsgConter == 5{
+                if self.sizeOfCommingData == data{
+                    print("Android total storage in iphone reciving side")
+                    // sending file iphone storage to android
+                    self.sizeOfCommingData = data
+                    print("incomming \(sizeOfCommingData) phone used \(self.phoneFreeStorage) total \(totalStorage)")
+                    let Persentage :Float?
+                    if self.phoneFreeStorage > self.sizeOfCommingData {
+                        print("totalStorage \(self.sizeOfCommingData) avalable space \(self.phoneFreeStorage)")
+                        Persentage = Float((self.sizeOfCommingData + self.usedStorage!)) / Float( self.totalStorage!)
+                        DispatchQueue.main.async {
+                            self.userProgressBar.setProgress(progress: CGFloat(Persentage!), animated: true)
+                            
+                        }
+                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                    }
+                    else {
+                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                        Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                        print("no data is not able to transfering")
+                    }
+                }else{
+                    Comunicator.shared.requestToAndroidToSentMsgAgain()
+                }
+            }else if self.iosMsgConter == 6{
+                print("Android total storage in iphone reciving side")
+                // sending file iphone storage to android
+                self.sizeOfCommingData = data
+                print("incomming \(sizeOfCommingData) phone used \(self.phoneFreeStorage) total \(totalStorage)")
+                let Persentage :Float?
+                if self.phoneFreeStorage > self.sizeOfCommingData {
+                    print("totalStorage \(self.sizeOfCommingData) avalable space \(self.phoneFreeStorage)")
+                    Persentage = Float((self.sizeOfCommingData + self.usedStorage!)) / Float( self.totalStorage!)
+                    DispatchQueue.main.async {
+                        self.userProgressBar.setProgress(progress: CGFloat(Persentage!), animated: true)
+                        
+                    }
+                    Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                    Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                }
+                else {
+                    Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                    Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: phoneFreeStorage)
+                    print("no data is not able to transfering")
+                }
+            }
+        }
+        
         
     }
     
