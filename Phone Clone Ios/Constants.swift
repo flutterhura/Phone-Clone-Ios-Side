@@ -36,9 +36,9 @@ class Constants{
     static let readyToReciveAFile : Int8 = 16
     static let readyFileSocketFromAndroid : UInt8 = 17
     
-
+    
     // click from android and iphone
-
+    
     static let oldClick :UInt8 = 20
     static let newClick :UInt8 = 21
     // sent iphone storage agin to android
@@ -47,6 +47,12 @@ class Constants{
     static var screenSize: CGFloat?
     // ssid
     static var ssid: String?
+    // ads
+    static var intersitialTestId: String = "ca-app-pub-3940256099942544/4411468910"
     
+    static var intersitialId: String = ""
     
+    static var bannerTestId: String = "ca-app-pub-3940256099942544/2934735716"
+    
+    static var bannerId: String = ""
 }

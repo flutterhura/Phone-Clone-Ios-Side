@@ -52,6 +52,7 @@
 		46725D3126E360A70073768F /* Poppins-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D1F26E360A70073768F /* Poppins-Italic.ttf */; };
 		46725D3226E360A70073768F /* Poppins-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */; };
 		46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */; };
+		46BF9E102763836E001FC7E0 /* AdsClassForAll.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BF9E0F2763836E001FC7E0 /* AdsClassForAll.swift */; };
 		46CCAFA72748C70F000C75D2 /* SplashScreenViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46CCAFA62748C70F000C75D2 /* SplashScreenViewController.swift */; };
 		46CCAFAA2748C82C000C75D2 /* green.gif in Resources */ = {isa = PBXBuildFile; fileRef = 46CCAFA92748C82C000C75D2 /* green.gif */; };
 		46CCAFAC2748C8F5000C75D2 /* loadingGif.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46CCAFAB2748C8F5000C75D2 /* loadingGif.swift */; };
@@ -132,6 +133,7 @@
 		46725D1F26E360A70073768F /* Poppins-Italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Italic.ttf"; sourceTree = "<group>"; };
 		46725D2026E360A70073768F /* Poppins-MediumItalic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-MediumItalic.ttf"; sourceTree = "<group>"; };
 		46BB141C26E2512100CA4F69 /* GetAllFilesController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetAllFilesController.swift; sourceTree = "<group>"; };
+		46BF9E0F2763836E001FC7E0 /* AdsClassForAll.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdsClassForAll.swift; sourceTree = "<group>"; };
 		46CCAFA62748C70F000C75D2 /* SplashScreenViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenViewController.swift; sourceTree = "<group>"; };
 		46CCAFA92748C82C000C75D2 /* green.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; name = green.gif; path = "../../../../Downloads/New folder/green.gif"; sourceTree = "<group>"; };
 		46CCAFAB2748C8F5000C75D2 /* loadingGif.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = loadingGif.swift; sourceTree = "<group>"; };
@@ -248,6 +250,7 @@
 		466C49F226E231FC00590A56 /* Phone Clone Ios */ = {
 			isa = PBXGroup;
 			children = (
+				46BF9E0C276382F6001FC7E0 /* Ads Folders */,
 				46CCAFA82748C81C000C75D2 /* Gif */,
 				46222B6127365CA6008D5FA0 /* Communicator */,
 				467012D72734F50A0010F066 /* IphoneNew */,
@@ -336,6 +339,14 @@
 			path = Connectivity;
 			sourceTree = "<group>";
 		};
+		46BF9E0C276382F6001FC7E0 /* Ads Folders */ = {
+			isa = PBXGroup;
+			children = (
+				46BF9E0F2763836E001FC7E0 /* AdsClassForAll.swift */,
+			);
+			path = "Ads Folders";
+			sourceTree = "<group>";
+		};
 		46CCAFA82748C81C000C75D2 /* Gif */ = {
 			isa = PBXGroup;
 			children = (
@@ -377,6 +388,7 @@
 				466C49EC26E231FC00590A56 /* Sources */,
 				466C49ED26E231FC00590A56 /* Frameworks */,
 				466C49EE26E231FC00590A56 /* Resources */,
+				C720772BB2DFFDB3D285F7D2 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -417,6 +429,7 @@
 				466C4A0D26E231FE00590A56 /* Sources */,
 				466C4A0E26E231FE00590A56 /* Frameworks */,
 				466C4A0F26E231FE00590A56 /* Resources */,
+				091890FBB22E1B0F0DB012A2 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -523,6 +536,23 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		091890FBB22E1B0F0DB012A2 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Phone Clone Ios-Phone Clone IosUITests/Pods-Phone Clone Ios-Phone Clone IosUITests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		9489CD9A421BFC3840229FA7 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -589,6 +619,23 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		C720772BB2DFFDB3D285F7D2 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Phone Clone Ios/Pods-Phone Clone Ios-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Phone Clone Ios/Pods-Phone Clone Ios-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Phone Clone Ios/Pods-Phone Clone Ios-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -603,6 +650,7 @@
 				464F849A26ECDB52004B7A78 /* How3ViewController.swift in Sources */,
 				466C49F826E231FC00590A56 /* ViewController.swift in Sources */,
 				462CD61126EB66B5000F9EEA /* QrCodeScannerViewController.swift in Sources */,
+				46BF9E102763836E001FC7E0 /* AdsClassForAll.swift in Sources */,
 				4637BFC9272BD8EB00977F50 /* DoneController.swift in Sources */,
 				46F507EC272FCD3A00DA1402 /* Utils.swift in Sources */,
 				46545E4226E770D0004A37C6 /* FileDetailsModels.swift in Sources */,

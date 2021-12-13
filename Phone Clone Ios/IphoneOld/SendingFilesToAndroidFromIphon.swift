@@ -8,17 +8,19 @@
 import UIKit
 import Photos
 import NetworkExtension
+import GoogleMobileAds
 
 class SendingFilesToAndroidFromIphon: UIViewController{
     // these are for the ui view
-   
+    
     @IBOutlet weak var totalDataUIView: UIView!
     @IBOutlet weak var documentUiView: UIView!
     @IBOutlet weak var videoUiView: UIView!
     @IBOutlet weak var imageUiView: UIView!
     @IBOutlet weak var toolbarHeading: UILabel!
-
-
+    
+    // viewControllerFor banner
+    @IBOutlet weak var bannerViewController: UIView!
     var DocumnetUrl : Array<URL>?
     
     var totalDataInBytes :Int64 = 0
@@ -79,11 +81,15 @@ class SendingFilesToAndroidFromIphon: UIViewController{
         self.setTextToMbs()
         Comunicator.shared.connectionDelegate = self
         Comunicator.shared.MsgDelegate = self
-        
+        AdsClassForAll.shared.loadBannerAdd()
+        addBannerViewToView(AdsClassForAll.shared.bannerView)
         self.sendAllFilesToAndroid()
         
     }
-    
+    func addBannerViewToView(_ bannerView: GADBannerView) {
+        AdsClassForAll.shared.bannerView.rootViewController = self
+        self.bannerViewController.addSubview(AdsClassForAll.shared.bannerView)
+    }
     func setTextToMbs(){
         self.textTotalMbs.text = Utils.converByteToHumanReadable(bytes: self.totalDataInBytes)
         
@@ -100,7 +106,7 @@ class SendingFilesToAndroidFromIphon: UIViewController{
             Comunicator.shared.fileInputstream?.close()
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
-
+            
             NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
             self.performSegue(withIdentifier: "sendingFilesToAndroidToMain", sender: self)
         },handlerNo: {_ in
@@ -242,8 +248,8 @@ extension SendingFilesToAndroidFromIphon {
         case sendingImages:
             sendedImagesSize = sendedImagesSize + Int32(size)
             
-                print("image size \(sendedImagesSize) ")
-
+            print("image size \(sendedImagesSize) ")
+            
             numberOfSendedImage += 1
             print("in the image case \(numberOfSendedImage) sended file size \(self.sendedFileSize)")
             self.sendedFileSize = self.sendedFileSize + size
@@ -260,7 +266,7 @@ extension SendingFilesToAndroidFromIphon {
                     self.performSegue(withIdentifier: "SendingFileToDoneScreen", sender: self)
                 }
             }
-        
+            
             
             break
         case sendingVideo:
@@ -272,7 +278,7 @@ extension SendingFilesToAndroidFromIphon {
                 self.updateVideoProgressBar()
                 self.updateTotalProgressBar()
             }
-           
+            
             DispatchQueue.global(qos: .userInteractive).asyncAfter(deadline: .now() + 1) {
                 self.sendAllFilesToAndroid()
             }
@@ -281,7 +287,7 @@ extension SendingFilesToAndroidFromIphon {
                     self.performSegue(withIdentifier: "SendingFileToDoneScreen", sender: self)
                 }
             }
-        
+            
             break
         case sendingDocument:
             self.sendedDocumentsSize = self.sendedDocumentsSize + Int32(size)
@@ -293,13 +299,13 @@ extension SendingFilesToAndroidFromIphon {
                 self.updateTotalProgressBar()
                 self.sendAllFilesToAndroid()
             }
-         
+            
             DispatchQueue.main.async {
                 if self.totalDataInBytes == self.sendedFileSize{
                     self.performSegue(withIdentifier: "SendingFileToDoneScreen", sender: self)
                 }
             }
-        
+            
             break
         default:
             print("all files are sended")
@@ -402,7 +408,7 @@ extension SendingFilesToAndroidFromIphon : ConnectionProtocol{
                 action in
                 Comunicator.shared.inputstream?.close()
                 Comunicator.shared.outputstream?.close()
-   
+                
                 NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
                 self.performSegue(withIdentifier: "sendingFilesToAndroidToMain", sender: self)
             })
@@ -506,7 +512,7 @@ extension SendingFilesToAndroidFromIphon : StreamDelegate{
                 print("check details \(self.currentFileSendingSize)")
                 DispatchQueue.global().async {
                     self.fileSizeForUpdater = self.fileSizeForUpdater + Int32(self.curentFileSendingBytes)
-                  print("fileSize for update \(self.fileSizeForUpdater )")
+                    print("fileSize for update \(self.fileSizeForUpdater )")
                     var actualFileSize = self.currentFileSendingSize - Int64(self.fileSizeForUpdater)
                     actualFileSize = actualFileSize + Int64(self.curentFileSendingBytes)
                     print("file size update \(actualFileSize)")
@@ -606,14 +612,14 @@ extension SendingFilesToAndroidFromIphon {
                 counter += 1
                 var buffer = [UInt8](repeating: 0, count: maxReadLength) //this breaks the bytes into
                 let numberOfBytesRead = newInputStreamFile.read(&buffer, maxLength : maxReadLength)
-               
+                
                 if(numberOfBytesRead < maxReadLength){
                     let result = self.fileOutputstream?.write(buffer.dropLast(maxReadLength-numberOfBytesRead), maxLength: numberOfBytesRead)
                     self.curentFileSendingBytes = self.curentFileSendingBytes + numberOfBytesRead
                 }else{
                     let result = self.fileOutputstream?.write(buffer, maxLength: numberOfBytesRead)
                     self.curentFileSendingBytes = self.curentFileSendingBytes + numberOfBytesRead
-            
+                    
                 }
                 if counter % 50 == 0{
                     DispatchQueue.main.async {

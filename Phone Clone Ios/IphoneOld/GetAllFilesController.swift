@@ -13,6 +13,8 @@ import MobileCoreServices
 import UniformTypeIdentifiers
 import NetworkExtension
 import MediaPlayer
+import GoogleMobileAds
+
 
 class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     
@@ -41,6 +43,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     var ImageListSizes : Array<Int64>?
     var VideoListSizes : Array<Int64>?
     
+    @IBOutlet weak var bannerUiView: UIView!
     var DocumnetList : Array<FileDetailsModel>?
     
     var AudioList : Array<FileDetailsModel>?
@@ -71,6 +74,9 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
     var imageCheck = false , videoCheck = false ,documentCheck = false
     
     var androidIncommingData: Int64 = 0
+    
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         UIApplication.shared.isIdleTimerDisabled = true
@@ -80,11 +86,17 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
         Comunicator.shared.MsgDelegate = self
         Comunicator.shared.connectionDelegate = self
         self.LoadLottieAnimation(play: false)
+        AdsClassForAll.shared.loadBannerAdd()
+        addBannerViewToView(AdsClassForAll.shared.bannerView)
         OperationQueue().addOperation {
             self.getPhotos()
             self.fetchAllVideos()
             print("featching complete")
         }
+    }
+    func addBannerViewToView(_ bannerView: GADBannerView) {
+        AdsClassForAll.shared.bannerView.rootViewController = self
+        self.bannerUiView.addSubview(AdsClassForAll.shared.bannerView)
     }
     @IBAction func goBackButton(_ sender: UIButton) {
         showAlert(title: "Warning", msg: "Are you sure to turn off", handlerOK: {
@@ -93,7 +105,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
             Comunicator.shared.fileInputstream?.close()
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
-
+            
             NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
             self.performSegue(withIdentifier: "getAllFilesFromIphoneToMain", sender: self)
         },handlerNo: {_ in
@@ -494,7 +506,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                                 }
                                 Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                                 Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
-                              
+                                
                             }
                         }
                     }
@@ -558,7 +570,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                             self.buttonSent.isEnabled = true
                             
                             print("msg sent to android")
-                          
+                            
                             Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                             Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                             
@@ -573,7 +585,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                             DispatchQueue.main.async {
                                 self.buttonSent.isEnabled = false
                             }
-                        
+                            
                             Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                             Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                         }
@@ -581,7 +593,7 @@ class GetAllFilesController: UIViewController, UIDocumentPickerDelegate {
                             DispatchQueue.main.async {
                                 self.buttonSent.isEnabled = true
                             }
-                        
+                            
                             Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                             Comunicator.shared.sentIphoneSize(type: Constants.totalStorageOfIos, size: self.totalDataInBytes)
                         }
@@ -616,7 +628,7 @@ extension GetAllFilesController : ConnectionProtocol {
                 action in
                 Comunicator.shared.inputstream?.close()
                 Comunicator.shared.outputstream?.close()
-       
+                
                 NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
                 self.performSegue(withIdentifier: "getAllFilesFromIphoneToMain", sender: self)
             })
@@ -649,7 +661,7 @@ extension GetAllFilesController : MsgFromAndroid{
     func SocketFromAndroidForFile(host: String, port: Int32) {
         
     }
-   
+    
     func transferCompleted() {
         
     }

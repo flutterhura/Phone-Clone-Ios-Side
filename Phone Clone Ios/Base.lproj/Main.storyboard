@@ -1680,17 +1680,24 @@ new Phone.</string>
                                             <userDefinedRuntimeAttribute type="string" keyPath="animationName" value="loading"/>
                                         </userDefinedRuntimeAttributes>
                                     </view>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UiG-OH-NHV">
+                                        <rect key="frame" x="0.0" y="530.66666666666663" width="358" height="60"/>
+                                    </view>
                                 </subviews>
                                 <constraints>
                                     <constraint firstItem="GtY-Ob-FsC" firstAttribute="height" secondItem="ZZV-iu-Cw2" secondAttribute="height" multiplier="0.17" id="3SR-ke-qLP"/>
+                                    <constraint firstItem="UiG-OH-NHV" firstAttribute="height" secondItem="ZZV-iu-Cw2" secondAttribute="height" multiplier="0.1" id="4pZ-rx-D0a"/>
                                     <constraint firstItem="bL9-Su-mej" firstAttribute="height" secondItem="ZZV-iu-Cw2" secondAttribute="height" multiplier="0.17" id="ANk-o6-Sh6"/>
                                     <constraint firstAttribute="trailing" secondItem="GtY-Ob-FsC" secondAttribute="trailing" id="DfA-rQ-k8h"/>
                                     <constraint firstItem="xE3-U8-vCb" firstAttribute="leading" secondItem="ZZV-iu-Cw2" secondAttribute="leading" id="Jv0-xc-TsU"/>
                                     <constraint firstItem="cPC-rr-gcU" firstAttribute="centerX" secondItem="ZZV-iu-Cw2" secondAttribute="centerX" id="LEv-EZ-SdO"/>
+                                    <constraint firstItem="UiG-OH-NHV" firstAttribute="leading" secondItem="ZZV-iu-Cw2" secondAttribute="leading" id="LiS-ua-RN1"/>
                                     <constraint firstItem="xE3-U8-vCb" firstAttribute="top" secondItem="j41-B0-deZ" secondAttribute="bottom" id="RLc-of-RxF"/>
+                                    <constraint firstAttribute="bottom" secondItem="UiG-OH-NHV" secondAttribute="bottom" constant="10" id="SJc-R3-ITy"/>
                                     <constraint firstItem="xE3-U8-vCb" firstAttribute="height" secondItem="ZZV-iu-Cw2" secondAttribute="height" multiplier="0.17" id="Zx5-GL-cp7"/>
                                     <constraint firstItem="j41-B0-deZ" firstAttribute="height" secondItem="ZZV-iu-Cw2" secondAttribute="height" multiplier="0.17" id="gkG-gQ-Eiz"/>
                                     <constraint firstAttribute="trailing" secondItem="bL9-Su-mej" secondAttribute="trailing" id="gql-w3-7zT"/>
+                                    <constraint firstAttribute="trailing" secondItem="UiG-OH-NHV" secondAttribute="trailing" id="gsn-JX-vRn"/>
                                     <constraint firstItem="GtY-Ob-FsC" firstAttribute="top" secondItem="bL9-Su-mej" secondAttribute="bottom" id="gv8-uc-dzM"/>
                                     <constraint firstItem="j41-B0-deZ" firstAttribute="leading" secondItem="ZZV-iu-Cw2" secondAttribute="leading" id="hPZ-VD-IG7"/>
                                     <constraint firstItem="bL9-Su-mej" firstAttribute="top" secondItem="ZZV-iu-Cw2" secondAttribute="top" id="jD2-wd-Zq5"/>
@@ -1723,6 +1730,7 @@ new Phone.</string>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="bannerUiView" destination="UiG-OH-NHV" id="OqJ-A5-o5B"/>
                         <outlet property="buttonSent" destination="IMu-KK-BU2" id="YT8-mS-E9d"/>
                         <outlet property="documentCheckBox" destination="SGO-Ub-bXM" id="aXS-CC-SdT"/>
                         <outlet property="documentSizeText" destination="jJl-yO-coL" id="6s9-cs-pFy"/>
@@ -2183,15 +2191,22 @@ new Phone.</string>
                                             </view>
                                         </subviews>
                                     </stackView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zcT-Pt-3lM">
+                                        <rect key="frame" x="0.0" y="546.33333333333337" width="312" height="61.333333333333371"/>
+                                    </view>
                                 </subviews>
                                 <constraints>
                                     <constraint firstAttribute="trailing" secondItem="A82-1J-Hud" secondAttribute="trailing" id="96W-Pj-xmV"/>
                                     <constraint firstAttribute="trailing" secondItem="V9Y-Sv-xQU" secondAttribute="trailing" id="EaS-sO-XvA"/>
                                     <constraint firstItem="V9Y-Sv-xQU" firstAttribute="leading" secondItem="6EE-Ki-4gY" secondAttribute="leading" id="QpU-PF-5hc"/>
+                                    <constraint firstAttribute="bottom" secondItem="zcT-Pt-3lM" secondAttribute="bottom" id="SJj-Kp-8In"/>
                                     <constraint firstItem="V9Y-Sv-xQU" firstAttribute="top" secondItem="A82-1J-Hud" secondAttribute="bottom" constant="10" id="TfP-4c-NW4"/>
+                                    <constraint firstItem="zcT-Pt-3lM" firstAttribute="top" secondItem="V9Y-Sv-xQU" secondAttribute="bottom" constant="20" id="WrN-fS-aNe"/>
+                                    <constraint firstItem="zcT-Pt-3lM" firstAttribute="leading" secondItem="6EE-Ki-4gY" secondAttribute="leading" id="Xo4-ev-r3k"/>
                                     <constraint firstItem="V9Y-Sv-xQU" firstAttribute="height" secondItem="6EE-Ki-4gY" secondAttribute="height" multiplier="0.6" id="Y6j-N7-7mw"/>
                                     <constraint firstItem="A82-1J-Hud" firstAttribute="top" secondItem="6EE-Ki-4gY" secondAttribute="top" id="YcW-xn-r2P"/>
                                     <constraint firstItem="A82-1J-Hud" firstAttribute="leading" secondItem="6EE-Ki-4gY" secondAttribute="leading" id="dxh-OF-jos"/>
+                                    <constraint firstAttribute="trailing" secondItem="zcT-Pt-3lM" secondAttribute="trailing" id="gYG-v9-12N"/>
                                     <constraint firstItem="A82-1J-Hud" firstAttribute="height" secondItem="6EE-Ki-4gY" secondAttribute="height" multiplier="0.25" id="tMG-we-rfD"/>
                                 </constraints>
                             </view>
@@ -2210,6 +2225,7 @@ new Phone.</string>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="bannerViewController" destination="zcT-Pt-3lM" id="I1L-AH-lEV"/>
                         <outlet property="documentProgressBar" destination="DSq-f8-cA1" id="LOp-rV-4Uw"/>
                         <outlet property="documentUiView" destination="NsG-T9-gCD" id="f8z-Eh-pd1"/>
                         <outlet property="imagePersentageText" destination="nde-9a-fFa" id="nby-Q2-5ay"/>
@@ -2742,11 +2758,11 @@ to new phone.</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="RdV-Q0-YXa"/>
+        <segue reference="Ud8-UR-4eQ"/>
         <segue reference="kxJ-V3-BoH"/>
         <segue reference="E17-DX-ypV"/>
         <segue reference="MZm-gq-pfb"/>
-        <segue reference="KUb-J3-rf4"/>
+        <segue reference="iQD-qA-ahc"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="Done_Image" width="322" height="322"/>

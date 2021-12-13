@@ -10,7 +10,7 @@ import NetworkExtension
 
 class ReciveFilesViewController: UIViewController {
     // these 2 variables are for the stream of socket
-  
+    
     var host: String?
     var port: Int?
     var numberOfFilesRecived = 0
@@ -19,7 +19,7 @@ class ReciveFilesViewController: UIViewController {
     var currentConnectedIp: String?
     var endOfFile = false
     var folderUrl : URL?
-
+    
     var firstMsgFlops = false
     var msgFromUser = ""
     //this variable is for checking the file is comming or not
@@ -64,7 +64,7 @@ class ReciveFilesViewController: UIViewController {
     //reciving file size
     var recivingFileSize = 0
     var counterOfLoop = 0
-  
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         UIApplication.shared.isIdleTimerDisabled = true
@@ -73,7 +73,7 @@ class ReciveFilesViewController: UIViewController {
         self.recivingDataProgressUI.isHidden = true
         self.inCommingDataProgress.layer.cornerRadius = 10
         self.inCommingDataProgress.clipsToBounds = true
-      
+        
         phoneFreeStorage = UIDevice.current.freeDiskSpaceInBytes
         totalStorage = UIDevice.current.totalDiskSpaceInBytes
         usedStorage = UIDevice.current.usedDiskSpaceInBytes
@@ -129,7 +129,7 @@ class ReciveFilesViewController: UIViewController {
     }
     //make network in ios and android using stream
     // or with other device using sockets
-  
+    
     func MakeFileSocketConnection(){
         self.fileConnectionRequest += 1
         Stream.getStreamsToHost(withName: currentConnectedIp!, port: Int(portFile!), inputStream: &fileInputStream, outputStream: &fileOutputStream)
@@ -141,7 +141,7 @@ class ReciveFilesViewController: UIViewController {
         fileOutputStream?.delegate = self as? StreamDelegate
         
     }
-
+    
     func FileInCommingProgress() {
         UIView.animateKeyframes(withDuration: 1, delay: 0.0, options: [], animations: {
             self.totalData.transform = self.totalData.transform.translatedBy( x: 0.0, y: -25.0  )
@@ -159,7 +159,7 @@ extension ReciveFilesViewController : StreamDelegate {
     
     func makeFolderTree(mainFolder : String) ->URL {
         var countOfMeta = 2
-       
+        
         print("count of meta data\(fileMetaData?.count)")
         var filePath = fileMetaData![countOfMeta].components(separatedBy: "/")
         print("file path \(filePath)")
@@ -284,10 +284,10 @@ extension ReciveFilesViewController : StreamDelegate {
         switch (eventCode)
         {
         case Stream.Event.openCompleted:
-          
+            
             break
         case Stream.Event.errorOccurred:
-      
+            
             if aStream === self.fileInputStream {
                 //                print("error occure on the file socket")
                 //                if self.fileConnectionRequest < 3{
@@ -300,7 +300,7 @@ extension ReciveFilesViewController : StreamDelegate {
             break
             
         case Stream.Event.endEncountered:
-      
+            
             if aStream === self.fileOutputStream{
                 
                 print("file = endEncountered mean socket is closed\n")
@@ -314,16 +314,16 @@ extension ReciveFilesViewController : StreamDelegate {
                 
                 print("numberOfFilesRecived = \(numberOfFilesRecived)")
             }
-           
+            
             break
             
         case Stream.Event.hasSpaceAvailable:
-         
+            
             print("1Input = hasSpaceAvailable\n")
             break
             
         case Stream.Event.hasBytesAvailable:
-          
+            
             if aStream === self.fileOutputStream {
                 print("file outputstrem have data")
             }
@@ -411,7 +411,7 @@ extension ReciveFilesViewController : StreamDelegate {
                                             
                                             DispatchQueue.main.async {
                                                 if self.sizeOfCommingData == self.recivingFileSize{
-                                                            self.performSegue(withIdentifier: "fileRecivingToDone", sender: self)
+                                                    self.performSegue(withIdentifier: "fileRecivingToDone", sender: self)
                                                 }
                                                 self.inCommingDataProgress.progress = persentage
                                                 persentage = persentage * 100
@@ -428,7 +428,7 @@ extension ReciveFilesViewController : StreamDelegate {
                                             }
                                         }
                                     }catch{}
-                          
+                                    
                                 }
                                 
                             }
@@ -497,7 +497,7 @@ extension ReciveFilesViewController : StreamDelegate {
         }
         return dataString
     }
-
+    
 }
 
 // extentions for connection
@@ -512,7 +512,7 @@ extension ReciveFilesViewController : ConnectionProtocol{
             action in
             Comunicator.shared.inputstream?.close()
             Comunicator.shared.outputstream?.close()
-    
+            
             NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: Constants.ssid!)
             self.performSegue(withIdentifier: "recivingFromAndroidToMain", sender: self)
         })
@@ -733,7 +733,3 @@ extension ReciveFilesViewController : MsgFromAndroid {
         self.inComingFileType = folderName
     }
 }
-
-
-
-
