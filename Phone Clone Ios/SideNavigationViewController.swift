@@ -77,13 +77,14 @@ class SideNavigationViewController: UIViewController {
                 rateApp()
             }
             if aboutUsView == touch.view{
-                
+                performSegue(withIdentifier: "sideNavigationToAbout", sender: self)
             }
             if privacyPolicyView == touch.view{
-                
+                guard let url = URL(string: Constants.privacyPolicyLink) else { return }
+                UIApplication.shared.open(url)
             }
             if shareUsView == touch.view{
-                if let name = URL(string: "https://itunes.apple.com/us/app/myapp/idxxxxxxxx?ls=1&mt=8"), !name.absoluteString.isEmpty {
+                if let name = URL(string: Constants.appLink), !name.absoluteString.isEmpty {
                   let objectsToShare = [name]
                   let activityVC = UIActivityViewController(activityItems: objectsToShare, applicationActivities: nil)
                   self.present(activityVC, animated: true, completion: nil)
@@ -98,7 +99,7 @@ class SideNavigationViewController: UIViewController {
         if #available(iOS 10.3, *) {
             SKStoreReviewController.requestReview()
 
-        } else if let url = URL(string: "itms-apps://itunes.apple.com/app/" + "appId") {
+        } else if let url = URL(string: Constants.appLink) {
             if #available(iOS 10, *) {
                 UIApplication.shared.open(url, options: [:], completionHandler: nil)
 

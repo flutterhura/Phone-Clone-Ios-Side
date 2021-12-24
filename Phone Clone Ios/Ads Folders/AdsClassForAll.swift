@@ -20,7 +20,7 @@ class AdsClassForAll : NSObject{
     func loadInterstitial() {
         let request = GADRequest()
         GADInterstitialAd.load(
-            withAdUnitID: "ca-app-pub-3940256099942544/4411468910", request: request
+            withAdUnitID: Constants.intersitialId, request: request
         ) { (ad, error) in
             if let error = error {
                 print("Failed to load interstitial ad with error: \(error.localizedDescription)")
@@ -33,7 +33,7 @@ class AdsClassForAll : NSObject{
     static let shared = AdsClassForAll()
     func loadBannerAdd(){
         bannerView = GADBannerView(adSize: kGADAdSizeBanner)
-        bannerView.adUnitID = "ca-app-pub-3940256099942544/2934735716"
+        bannerView.adUnitID = Constants.bannerId
         bannerView.load(GADRequest())
         bannerView.delegate = self
         bannerView.translatesAutoresizingMaskIntoConstraints = false
