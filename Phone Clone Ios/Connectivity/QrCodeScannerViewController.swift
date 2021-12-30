@@ -55,7 +55,7 @@ class QrCodeScannerViewController: UIViewController {
         StartTheQrCodeScanner(firstTime: true)
         connectingDialogAnimation()
         self.monitorWifi()
-    
+        
     }
     func LoadLottieAnimation(start:Bool) {
         if start {
@@ -127,7 +127,7 @@ class QrCodeScannerViewController: UIViewController {
             
         }
     }
-   
+    
     @IBAction func backButton(_ sender: UIButton) {
         showAlert(title: "Warning", msg: "Are you sure to turn off", handlerOK: {
             action in
@@ -312,38 +312,50 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
             
             
             print("\(self.checkForDestination)")
-            if QrCodeSSPassword.count == 4 {
+            if QrCodeSSPassword.count == 5 {
                 self.SSIDname = QrCodeSSPassword[0]
                 let Password: String = QrCodeSSPassword[1]
                 let typeOfAndroidSelectedScreen : String = QrCodeSSPassword[2]
                 let sameAppOnAndroid : String = QrCodeSSPassword[3]
+                let platformSelectedOnAndroid : String = QrCodeSSPassword[4]
                 if sameAppOnAndroid == "phoneClone"{
-            
-                    if typeOfAndroidSelectedScreen == "new" && self.checkForDestination == Constants.oldClick{
-                        DispatchQueue.main.async {
-                            self.LoadLottieAnimation(start: false)
-                            self.viewForScanner.isHidden = true
-                            self.AllScrrenCameraView.isHidden = false
-                            self.animationView.isHidden = true
+                    if platformSelectedOnAndroid == "iphone"{
+                        if typeOfAndroidSelectedScreen == "new" && self.checkForDestination == Constants.oldClick{
+                            DispatchQueue.main.async {
+                                self.LoadLottieAnimation(start: false)
+                                self.viewForScanner.isHidden = true
+                                self.AllScrrenCameraView.isHidden = false
+                                self.animationView.isHidden = true
+                            }
+                            
+                            self.makeAConnectionWithHotSpot(password: Password)
+                        }else if typeOfAndroidSelectedScreen == "old" && self.checkForDestination == Constants.newClick {
+                            DispatchQueue.main.async {
+                                self.LoadLottieAnimation(start: false)
+                                self.viewForScanner.isHidden = true
+                                self.AllScrrenCameraView.isHidden = false
+                                self.animationView.isHidden = true
+                            }
+                            self.makeAConnectionWithHotSpot(password: Password)
                         }
-                        
-                        self.makeAConnectionWithHotSpot(password: Password)
-                    }else if typeOfAndroidSelectedScreen == "old" && self.checkForDestination == Constants.newClick {
-                        DispatchQueue.main.async {
-                            self.LoadLottieAnimation(start: false)
-                            self.viewForScanner.isHidden = true
-                            self.AllScrrenCameraView.isHidden = false
-                            self.animationView.isHidden = true
+                        else{
+                            DispatchQueue.main.async {
+                                self.showAlert(title: "Warning", msg: "Please Join the hotsport try again", handlerOK: {
+                                    _ in
+                                    self.dismiss(animated: true, completion: nil)
+                                })
+                            }
                         }
-                        self.makeAConnectionWithHotSpot(password: Password)
                     }else{
                         DispatchQueue.main.async {
-                            self.showAlert(title: "Warning", msg: "Please Join the hotsport try again", handlerOK: {
+                            self.showAlert(title: "Error", msg: "Plz Select Iphone On The Old Android Device", handlerOK: {
                                 _ in
                                 self.dismiss(animated: true, completion: nil)
                             })
                         }
                     }
+                    
+                    
                 }else{
                     self.showAlert(title: "Wrong Qr Code", msg: "Plz Select Qr Code On Android Side", handlerOK: {
                         _ in
@@ -414,7 +426,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                             self.dismiss(animated: true, completion: nil)
                         })
                     }
-                   
+                    
                     print("No Connected")
                 }
             }
@@ -428,12 +440,12 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     self.connectedWithAndroid = true
                     print("in the if")
                     DispatchQueue.main.async {
-                                            self.LoadLottieAnimation(start: true)
+                        self.LoadLottieAnimation(start: true)
                         self.viewForScanner.isHidden = true
                         self.AllScrrenCameraView.isHidden = false
                         self.animationView.isHidden = true
                     }
-                  
+                    
                     //                        OperationQueue().addOperation {
                     //                            self.startDiscovery()
                     //                        }
@@ -478,24 +490,24 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                                     self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
                                         _ in
                                         
-                                            self.navigationController!.viewControllers.removeAll()
+                                        self.navigationController!.viewControllers.removeAll()
                                         self.dismiss(animated: true, completion: nil)
                                     })
                                 }
                                 
                             }
                         }
-                       
+                        
                         
                     }
                     else{
                         self.showAlert(title: "Error", msg: "HotsPort Is Closed On Android Side Re try Again", handlerOK: {
                             _ in
-                             self.dismiss(animated: true, completion: nil)
+                            self.dismiss(animated: true, completion: nil)
                         })
                     }
                 }
-            
+                
             } else if p.status == .requiresConnection {
                 
                 print("ssid android \(self.SSIDname) curent \(self.getWiFiSsid()) require")
@@ -532,7 +544,7 @@ extension QrCodeScannerViewController : ConnectionProtocol {
     func connectionFailed() {
         self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
             _ in
-          
+            
             self.dismiss(animated: true, completion: nil)
         })
     }
@@ -550,7 +562,7 @@ extension QrCodeScannerViewController : ConnectionProtocol {
         print("disconnected")
         self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
             _ in
-          
+            
             self.dismiss(animated: true, completion: nil)
         })
     }
@@ -603,7 +615,7 @@ extension QrCodeScannerViewController : MsgFromAndroid{
                     self.performSegue(withIdentifier: "QrCodeToFilePicker", sender: self)
                 }
             }
-           
+            
         }else{
             
         }
@@ -618,7 +630,7 @@ extension QrCodeScannerViewController : serviceLisner{
         self.host = ip
         self.port = port
         self.portsRecived = true
-       
+        
         print("the ip \(ip) port \(port)")
         
     }
