@@ -58,22 +58,16 @@ class SendingFilesToAndroidFromIphon: UIViewController{
     var curentFileSendingBytes = 0
     var sendedFileSize: Int64 = 0, sendedImagesSize: Int32 = 0,fileSizeForUpdater: Int32 = 0, sendedVideosSize: Int32 = 0 ,sendedDocumentsSize: Int32 = 0
     var currentFileSendingSize: Int64 = 0
-    
     // persentage uiviews
     @IBOutlet weak var totalPersentageText: UILabel!
-    
     @IBOutlet weak var imagePersentageText: UILabel!
     @IBOutlet weak var textDocumentPersentage: UILabel!
     @IBOutlet weak var videosPersentageText: UILabel!
     // progress bar
     @IBOutlet weak var totalProgressBar: UIProgressView!
-    
     @IBOutlet weak var imageProgressBar: UIProgressView!
-    
     @IBOutlet weak var videosProgressBar: UIProgressView!
-    
     @IBOutlet weak var documentProgressBar: UIProgressView!
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         UIApplication.shared.isIdleTimerDisabled = true

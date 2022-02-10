@@ -23,19 +23,24 @@ class How2ViewController: UIViewController {
     
     @IBOutlet weak var nextButtonText: UIButton!
     
-
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
         ScreenSizesAll()
-       
+        AdsClassForAll.shared.loadInterstitial()
+        AdsClassForAll.shared.intersitalCallBacks = self
+        
     }
     
     @IBAction func How2ToHow1(_ sender: Any) {
         performSegue(withIdentifier: "How2ToHow1", sender: self)
     }
     @IBAction func NextHow2(_ sender: UIButton) {
-        performSegue(withIdentifier: "How2ToHow3", sender: self)
+        print("Ad wasn't ready")
+        self.performSegue(withIdentifier: "How2ToHow3", sender: self)
+        
+        
     }
     func ScreenSizesAll() {
         // iphone 5s,SE screen width 320
@@ -53,11 +58,11 @@ class How2ViewController: UIViewController {
         else if (self.view.frame.width == 768) {
             textSizeAccordingScreen(toolbarValue: 20, barHSValue: 16, imageVideoValue: 18, imageVideoSize: 12, cardRadius: 10, cardRadiusWidth: 3)        }       // ipad pro 10.5
         else if (self.view.frame.width == 834 || self.view.frame.width == 820 ||
-                    self.view.frame.width == 810) {
+                 self.view.frame.width == 810) {
             textSizeAccordingScreen(toolbarValue: 20, barHSValue: 16, imageVideoValue: 18, imageVideoSize: 12, cardRadius: 10, cardRadiusWidth: 3)           }   // ipad pro 12.9
         else if (self.view.frame.width == 1024) {
             textSizeAccordingScreen(toolbarValue: 28, barHSValue: 20, imageVideoValue: 22, imageVideoSize: 16, cardRadius: 10, cardRadiusWidth: 4)
-        
+            
         }
     }
     func textSizeAccordingScreen(toolbarValue:Float,barHSValue:Float,imageVideoValue:Float,imageVideoSize:Float,cardRadius:Float,cardRadiusWidth:Float){
@@ -108,5 +113,20 @@ class How2ViewController: UIViewController {
             alpha: CGFloat(1.0)
         )
     }
+    
+}
+extension How2ViewController : intersitialAdCallBacks{
+    func addLoadedOnFullScreen() {
+        
+    }
+    
+    func addIsClosed() {
+        performSegue(withIdentifier: "How2ToHow3", sender: self)
+    }
+    
+    func addFailedToLoad() {
+        performSegue(withIdentifier: "How2ToHow3", sender: self)
+    }
+    
     
 }

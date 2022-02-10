@@ -42,9 +42,17 @@ class QrCodeScannerViewController: UIViewController {
     var portsRecived = false
     var connectedWithAndroid = false
     var satisfiedConnection = false
+    var bonjureTrying = false
+    var tear1 = false
+    
+    var bonjureIphost : String = ""
+    var bonjurePort: Int = 0
+    var tear1Trying = true
+    var counter = 0
     override func viewDidLoad() {
         super.viewDidLoad()
         self.SSIDname = "0"
+        self.counter = 0
         print("in the view controller")
         avCaptureSession = AVCaptureSession()
         NsdLisner.shared.startDiscovery()
@@ -264,7 +272,37 @@ class QrCodeScannerViewController: UIViewController {
             alpha: CGFloat(1.0)
         )
     }
-    
+    func connectWithBonjure(){
+       
+            if(self.counter == 1){
+                
+                
+                Comunicator.shared.closeNetworkConnection()
+                sleep(2)
+                self.tear1Trying = false
+                
+                print("in the connection if")
+                DispatchQueue.main.async {
+                    if self.bonjurePort != 0{
+                        self.bonjureTrying = true
+                        Comunicator.shared.initMsgSocket(ip: self.bonjureIphost, portshost: self.bonjurePort)
+                        Comunicator.shared.connectionDelegate = self
+                        Comunicator.shared.MsgDelegate = self
+                    }else{
+                        self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
+                            _ in
+                            
+                            self.navigationController!.viewControllers.removeAll()
+                            self.dismiss(animated: true, completion: nil)
+                        })
+                    }
+                    
+                }
+                
+            
+                  
+                }
+    }
     //make network in ios and android using stream
     // or with other device using sockets
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
@@ -312,12 +350,21 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
             
             
             print("\(self.checkForDestination)")
-            if QrCodeSSPassword.count == 5 {
+            if QrCodeSSPassword.count == 7 {
                 self.SSIDname = QrCodeSSPassword[0]
                 let Password: String = QrCodeSSPassword[1]
                 let typeOfAndroidSelectedScreen : String = QrCodeSSPassword[2]
                 let sameAppOnAndroid : String = QrCodeSSPassword[3]
                 let platformSelectedOnAndroid : String = QrCodeSSPassword[4]
+                let port : String = QrCodeSSPassword[5]
+                let ipAddress: String = QrCodeSSPassword[6]
+      
+                    self.host = ipAddress
+                    self.port = Int(port)!
+                    self.portsRecived = true
+                
+              
+                print("port \(self.port) host \(self.host)")
                 if sameAppOnAndroid == "phoneClone"{
                     if platformSelectedOnAndroid == "iphone"{
                         if typeOfAndroidSelectedScreen == "new" && self.checkForDestination == Constants.oldClick{
@@ -477,8 +524,7 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                     if self.SSIDname == self.getWiFiSsid(){
                         
                         if self.portsRecived{
-                            
-                            self.mon.cancel()
+                            self.portsRecived=false
                             print("in the connection if")
                             
                             DispatchQueue.main.async {
@@ -497,6 +543,8 @@ extension QrCodeScannerViewController : AVCaptureMetadataOutputObjectsDelegate {
                                 
                             }
                         }
+                        
+                        
                         
                         
                     }
@@ -542,14 +590,28 @@ extension QrCodeScannerViewController : ConnectionProtocol {
     }
     
     func connectionFailed() {
-        self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
-            _ in
-            
-            self.dismiss(animated: true, completion: nil)
-        })
+        print("connection failded\(counter)")
+        counter = 1
+        if(!bonjureTrying){
+            self.connectWithBonjure()
+        }
+//        if (counter == 0){
+//            Comunicator.shared.closeNetworkConnection()
+//            sleep(1)
+//            counter += 1
+//            self.tear1 = true
+//        }
+//        else{
+//            self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
+//                _ in
+//                Comunicator.shared.closeNetworkConnection()
+//                self.dismiss(animated: true, completion: nil)
+//            })
+//        }
     }
     func connected() {
         self.SSIDname = "0"
+        self.mon.cancel()
         if self.checkForDestination == Constants.newClick{
             DispatchQueue.main.async {
                 self.performSegue(withIdentifier: "QrCodeToFileReciver", sender: self)
@@ -560,13 +622,14 @@ extension QrCodeScannerViewController : ConnectionProtocol {
     }
     func disconnected() {
         print("disconnected")
-        self.showAlert(title: "Un Known Error", msg: "Plz Reconnect With Android ", handlerOK: {
-            _ in
-            
-            self.dismiss(animated: true, completion: nil)
-        })
+        counter = 1
+        
+        if(!bonjureTrying){
+            self.connectWithBonjure()
+        }
+   
+       
     }
-    
 }
 
 extension QrCodeScannerViewController : MsgFromAndroid{
@@ -626,14 +689,13 @@ extension QrCodeScannerViewController : MsgFromAndroid{
 }
 
 extension QrCodeScannerViewController : serviceLisner{
+    
     func getIpAndPort(ip: String, port: Int) {
-        self.host = ip
-        self.port = port
-        self.portsRecived = true
-        
-        print("the ip \(ip) port \(port)")
-        
+        self.bonjureIphost = ip
+        self.bonjurePort = port
+        if(!bonjureTrying){
+            self.connectWithBonjure()
+        }
+       
     }
-    
-    
 }

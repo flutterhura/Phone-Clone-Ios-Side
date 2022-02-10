@@ -54,6 +54,8 @@ class Constants{
 
     
     static var bannerTestId: String = "ca-app-pub-3940256099942544/2934735716"
+    static var openAdd: String = "ca-app-pub-1287711503176079/8181484643"
+    static var openAddTest: String = "ca-app-pub-3940256099942544/5662855259"
     
     static var bannerId: String = "ca-app-pub-1287711503176079/3559713356"
     static var appId : String =  "1601949292"

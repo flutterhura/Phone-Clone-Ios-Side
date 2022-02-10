@@ -26,6 +26,8 @@
 		464F849826ECDB49004B7A78 /* How2ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464F849726ECDB49004B7A78 /* How2ViewController.swift */; };
 		464F849A26ECDB52004B7A78 /* How3ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464F849926ECDB52004B7A78 /* How3ViewController.swift */; };
 		46545E4226E770D0004A37C6 /* FileDetailsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46545E4126E770D0004A37C6 /* FileDetailsModels.swift */; };
+		4662BF4A27ABE28C00790380 /* ProgressDialogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4662BF4927ABE28C00790380 /* ProgressDialogView.swift */; };
+		4662BF5027ABFDFF00790380 /* AppOpenAdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4662BF4F27ABFDFE00790380 /* AppOpenAdManager.swift */; };
 		466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C49F326E231FC00590A56 /* AppDelegate.swift */; };
 		466C49F826E231FC00590A56 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466C49F726E231FC00590A56 /* ViewController.swift */; };
 		466C49FB26E231FC00590A56 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 466C49F926E231FC00590A56 /* Main.storyboard */; };
@@ -101,6 +103,8 @@
 		464F849726ECDB49004B7A78 /* How2ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = How2ViewController.swift; sourceTree = "<group>"; };
 		464F849926ECDB52004B7A78 /* How3ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = How3ViewController.swift; sourceTree = "<group>"; };
 		46545E4126E770D0004A37C6 /* FileDetailsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDetailsModels.swift; sourceTree = "<group>"; };
+		4662BF4927ABE28C00790380 /* ProgressDialogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressDialogView.swift; sourceTree = "<group>"; };
+		4662BF4F27ABFDFE00790380 /* AppOpenAdManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppOpenAdManager.swift; sourceTree = "<group>"; };
 		466C49F026E231FC00590A56 /* Phone Clone Ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Phone Clone Ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		466C49F326E231FC00590A56 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		466C49F726E231FC00590A56 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -274,6 +278,7 @@
 				46F507EB272FCD3A00DA1402 /* Utils.swift */,
 				46CCAFA62748C70F000C75D2 /* SplashScreenViewController.swift */,
 				46CCAFAB2748C8F5000C75D2 /* loadingGif.swift */,
+				4662BF4927ABE28C00790380 /* ProgressDialogView.swift */,
 			);
 			path = "Phone Clone Ios";
 			sourceTree = "<group>";
@@ -343,6 +348,7 @@
 			isa = PBXGroup;
 			children = (
 				46BF9E0F2763836E001FC7E0 /* AdsClassForAll.swift */,
+				4662BF4F27ABFDFE00790380 /* AppOpenAdManager.swift */,
 			);
 			path = "Ads Folders";
 			sourceTree = "<group>";
@@ -653,11 +659,13 @@
 				46BF9E102763836E001FC7E0 /* AdsClassForAll.swift in Sources */,
 				4637BFC9272BD8EB00977F50 /* DoneController.swift in Sources */,
 				46F507EC272FCD3A00DA1402 /* Utils.swift in Sources */,
+				4662BF5027ABFDFF00790380 /* AppOpenAdManager.swift in Sources */,
 				46545E4226E770D0004A37C6 /* FileDetailsModels.swift in Sources */,
 				46F507EA272D339000DA1402 /* SemiCircleProgress.swift in Sources */,
 				462CC0CE271AA92B00A905F6 /* ReciveFilesViewController.swift in Sources */,
 				461AFC14275B47D000711695 /* NsdLisner.swift in Sources */,
 				466C49F426E231FC00590A56 /* AppDelegate.swift in Sources */,
+				4662BF4A27ABE28C00790380 /* ProgressDialogView.swift in Sources */,
 				46BB141D26E2512100CA4F69 /* GetAllFilesController.swift in Sources */,
 				464F849326ECD661004B7A78 /* AboutViewController.swift in Sources */,
 				464F849826ECDB49004B7A78 /* How2ViewController.swift in Sources */,
@@ -840,9 +848,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = "Phone Clone Ios/Phone Clone Ios.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = LDKW7AUHLM;
 				INFOPLIST_FILE = "Phone Clone Ios/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 14.7;
@@ -850,7 +859,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hura.phonecloneios.project;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -864,9 +873,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = "Phone Clone Ios/Phone Clone Ios.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = LDKW7AUHLM;
 				INFOPLIST_FILE = "Phone Clone Ios/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 14.7;
@@ -874,7 +884,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 1.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.hura.phonecloneios.project;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;

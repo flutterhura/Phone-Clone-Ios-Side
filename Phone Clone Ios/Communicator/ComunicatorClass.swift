@@ -66,7 +66,13 @@ class Comunicator : NSObject,StreamDelegate{
         
         
     }
-   
+    func closeNetworkConnection() {
+        do{inputstream?.close()}catch{}
+        do{outputstream?.close()}catch{}
+        do{fileInputstream?.close()}catch{}
+        do{fileOutputstream?.close()}catch{}
+        
+    }
     func stream(_ aStream: Stream, handle eventCode: Stream.Event)
     {
         
@@ -166,7 +172,7 @@ class Comunicator : NSObject,StreamDelegate{
                                     }
                                     
                                 }catch{}
-                             
+                                
                                 break
                                 //file reciving msg
                             case Constants.complete:
@@ -200,9 +206,9 @@ class Comunicator : NSObject,StreamDelegate{
                                 break
                             }
                         }
-                   
+                        
                     }
-                
+                    
                 }
                 
                 
@@ -279,7 +285,7 @@ class Comunicator : NSObject,StreamDelegate{
         
         var buffer = [UInt8](repeating: 0, count: 4)
         
-    //this breaks the bytes into groups of
+        //this breaks the bytes into groups of
         if self.inputstream != nil{
             self.inputstream?.read(&buffer, maxLength: 4)
         }
@@ -309,7 +315,7 @@ class Comunicator : NSObject,StreamDelegate{
                 print(resultL)
             }
         }
-           
+        
     }
     func fileCompleted(type:Int8)  {
         queue.async {
@@ -321,7 +327,7 @@ class Comunicator : NSObject,StreamDelegate{
                 // INT 8 SENT ONLY ONE BYTE
             }
         }
-           
+        
     }
     func readyToReciveFile(type : Int8){
         print("in the readt funtion")

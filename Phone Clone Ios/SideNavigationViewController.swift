@@ -12,6 +12,7 @@ protocol SideNavigationViewControllerDelegate {
     func HideSideNavigation()
 }
 class SideNavigationViewController: UIViewController {
+ 
     var delegate : SideNavigationViewControllerDelegate?
     
     @IBOutlet weak var PhoneCloneText: UILabel!
@@ -29,7 +30,9 @@ class SideNavigationViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        ScreenSizesAll()         // Do any additional setup after loading the view.
+        ScreenSizesAll()
+    
+        // Do any additional setup after loading the view.
     }
     
     @IBAction func SideNavigationButton(_ sender: UIButton) {

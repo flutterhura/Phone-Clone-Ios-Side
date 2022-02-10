@@ -23,16 +23,21 @@ class How1ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         // worki9ng on the progress bar
-                ScreenSizesAll()        // Do any additional setup after loading the view.
+                ScreenSizesAll()
+        AdsClassForAll.shared.loadInterstitial()
+        AdsClassForAll.shared.intersitalCallBacks = self// Do any additional setup after loading the view.
     }
     
   
     
     @IBAction func backButtonHow1(_ sender: UIButton) {
         performSegue(withIdentifier: "how1ToView", sender: self)
+        
     }
     @IBAction func NextButton(_ sender: Any) {
-        performSegue(withIdentifier: "how1ToHow2", sender: self)
+        print("Ad wasn't ready")
+        self.performSegue(withIdentifier: "how1ToHow2", sender: self)
+       
     }
    
     func ScreenSizesAll() {
@@ -99,4 +104,19 @@ class How1ViewController: UIViewController {
             alpha: CGFloat(1.0)
         )
     }
+}
+extension How1ViewController : intersitialAdCallBacks{
+    func addLoadedOnFullScreen() {
+        
+    }
+    
+    func addIsClosed() {
+        performSegue(withIdentifier: "how1ToHow2", sender: self)
+    }
+    
+    func addFailedToLoad() {
+        performSegue(withIdentifier: "how1ToHow2", sender: self)
+    }
+    
+    
 }

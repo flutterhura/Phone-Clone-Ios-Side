@@ -11,6 +11,7 @@ import Photos
 import GoogleMobileAds
 
 class ViewController: UIViewController, SideNavigationViewControllerDelegate{
+    let progressDialog:ProgressDialogView = ProgressDialogView()
     
     @IBOutlet weak var AboutAppView: UIView!
     @IBOutlet weak var NewPhoneView: UIView!
@@ -52,10 +53,13 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
     
     var hereToQrCodeNewOrOld: UInt8?
     var countOfViewDidLoad = 0
+    var navigationIdentity :String?
     override func viewDidLoad() {
         super.viewDidLoad()
         AdsClassForAll.shared.loadInterstitial()
         AdsClassForAll.shared.intersitalCallBacks = self
+        
+        
         print("in the view controller method on load in main screen")
         self.LoadLottieAnimation()
         self.ScreenSizesAll()
@@ -63,6 +67,11 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         self.SideNavigationBackground.isHidden=true
         
     }
+    func showProgressDialog() {
+        self.view.addSubview(progressDialog)
+        self.progressDialog.show()
+    }
+    func hideProgressDialog() { self.progressDialog.hide() }
     
     func HideSideNavigation() {
         self.hideSideNavigationView()
@@ -324,31 +333,67 @@ class ViewController: UIViewController, SideNavigationViewControllerDelegate{
         {
             if OldPhoneView == touch.view{
                 self.hereToQrCodeNewOrOld = Constants.oldClick
-                if  AdsClassForAll.shared.interstitial != nil {
-                    AdsClassForAll.shared.interstitial!.present(fromRootViewController: self)
-                } else {
-                    print("Ad wasn't ready")
-                    performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
+                showProgressDialog()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0)  {
+                    self.hideProgressDialog()
+                    if  AdsClassForAll.shared.interstitial != nil {
+                        self.navigationIdentity = "ViewControllerToQrCode"
+                        AdsClassForAll.shared.interstitial!.present(fromRootViewController: self)
+                    } else {
+                        print("Ad wasn't ready")
+                        self.performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
+                    }
                 }
+                
             }
             if NewPhoneView == touch.view{
+                
+                showProgressDialog()
                 self.hereToQrCodeNewOrOld = Constants.newClick
-                if  AdsClassForAll.shared.interstitial != nil {
-                    AdsClassForAll.shared.interstitial!.present(fromRootViewController: self)
-                } else {
-                    print("Ad wasn't ready")
-                    performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    self.hideProgressDialog()
+                    if  AdsClassForAll.shared.interstitial != nil {
+                        self.navigationIdentity = "ViewControllerToQrCode"
+                        AdsClassForAll.shared.interstitial!.present(fromRootViewController: self)
+                    } else {
+                        print("Ad wasn't ready")
+                        
+                        self.performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
+                    }
                 }
+                
                 // performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
                 
             }
             if AboutAppView == touch.view{
                 
-                performSegue(withIdentifier: "ViewToAbout", sender: self)
+                showProgressDialog()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    self.hideProgressDialog()
+                    if  AdsClassForAll.shared.interstitial != nil {
+                        self.navigationIdentity = "ViewToAbout"
+                        AdsClassForAll.shared.interstitial!.present(fromRootViewController: self)
+                    } else {
+                        print("Ad wasn't ready")
+                        self.hideProgressDialog()
+                        self.performSegue(withIdentifier: "ViewToAbout", sender: self)
+                    }
+                }
             }
             if HowToUseAppView == touch.view{
+                showProgressDialog()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                    self.hideProgressDialog()
+                    if  AdsClassForAll.shared.interstitial != nil {
+                        self.navigationIdentity = "ViewToHow1"
+                        AdsClassForAll.shared.interstitial!.present(fromRootViewController: self)
+                    } else {
+                        self.hideProgressDialog()
+                        print("Ad wasn't ready")
+                        self.performSegue(withIdentifier: "ViewToHow1", sender: self)
+                    }
+                }
                 
-                performSegue(withIdentifier: "ViewToHow1", sender: self)
             }
         }
         if (isHamburgerMenuShown)
@@ -466,11 +511,11 @@ extension ViewController : intersitialAdCallBacks{
     }
     
     func addIsClosed() {
-        performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
+        performSegue(withIdentifier: navigationIdentity!, sender: self)
     }
     
     func addFailedToLoad() {
-        performSegue(withIdentifier: "ViewControllerToQrCode", sender: self)
+        performSegue(withIdentifier: navigationIdentity!, sender: self)
     }
     
     

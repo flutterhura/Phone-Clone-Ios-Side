@@ -8,11 +8,11 @@
 import UIKit
 
 class How3ViewController: UIViewController {
-
+    let progressDialog:ProgressDialogView = ProgressDialogView()
     @IBOutlet weak var okayButtonText: UIButton!
     @IBOutlet weak var toolbarText: UILabel!
     @IBOutlet weak var sendText: UILabel!
-
+    
     @IBOutlet weak var sendButtonText: UILabel!
     @IBOutlet weak var totalText: UILabel!
     @IBOutlet weak var totalDataText: UILabel!
@@ -29,15 +29,32 @@ class How3ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         ScreenSizesAll()
+        AdsClassForAll.shared.loadInterstitial()
+        AdsClassForAll.shared.intersitalCallBacks = self
         // Do any additional setup after loading the view.
     }
-    
+    func showProgressDialog() {
+        self.view.addSubview(progressDialog)
+        self.progressDialog.show()
+    }
+    func hideProgressDialog() { self.progressDialog.hide() }
     @IBAction func how3Tohow2(_ sender: UIButton) {
         performSegue(withIdentifier: "how3ToHow2", sender: self)
     }
     
     @IBAction func OkayButton(_ sender: UIButton) {
-        performSegue(withIdentifier: "how3ToViewModel", sender: self)
+        self.showProgressDialog()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { // Change `2.0` to the desired number of seconds.
+           // Code you want to be delayed
+            self.hideProgressDialog()
+            if  AdsClassForAll.shared.interstitial != nil {
+                AdsClassForAll.shared.interstitial!.present(fromRootViewController: self)
+            } else {
+                print("Ad wasn't ready")
+                self.performSegue(withIdentifier: "how3ToViewModel", sender: self)
+            }
+        }
+        
     }
     func ScreenSizesAll() {
         // iphone 5s,SE screen width 320
@@ -50,9 +67,9 @@ class How3ViewController: UIViewController {
         }   // iphone 7 plus, 8 plus, xs max,etc width 414
         else if (self.view.frame.width == 414 || self.view.frame.width == 428 || self.view.frame.width == 476) {
             ChangingUIElements(sentBackgroundValue: 6, ImageTotalValue: 12, ImageTotalWidthValue: 4, toolbar: 20, sentTotalText: 14, sentButton: 15, TotalText: 18, ThirtyGB: 11, Persentage: 10, imagesTextValue: 14)        }
-          // ipad pro 10.5
+        // ipad pro 10.5
         else if (self.view.frame.width == 834 || self.view.frame.width == 820 ||
-                    self.view.frame.width == 810) {
+                 self.view.frame.width == 810) {
             ChangingUIElements(sentBackgroundValue: 6, ImageTotalValue: 16, ImageTotalWidthValue: 6, toolbar: 24, sentTotalText: 22, sentButton: 20, TotalText: 28, ThirtyGB: 18, Persentage: 15, imagesTextValue: 23)
             
         }   // ipad pro 9.7 , ipad air 2, ipad mini 4
@@ -113,3 +130,18 @@ class How3ViewController: UIViewController {
             alpha: CGFloat(1.0)
         )
     }}
+extension How3ViewController : intersitialAdCallBacks{
+    func addLoadedOnFullScreen() {
+        
+    }
+    
+    func addIsClosed() {
+        performSegue(withIdentifier: "how3ToViewModel", sender: self)
+    }
+    
+    func addFailedToLoad() {
+        performSegue(withIdentifier:"how3ToViewModel", sender: self)
+    }
+    
+    
+}
